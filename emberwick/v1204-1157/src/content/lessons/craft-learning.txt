@@ -1,0 +1,41 @@
+LESSON craft-learning
+TITLE Am I Learning?
+MENTOR wren
+ART company-library
+
+# The strategy lesson for "Am I learning?": learning it, or just getting through it (Ted, 12/4).
+# Nobody is told off here. Three quick checks, each one a lamp.
+
+PART tell | Two ways to the end
+SHOT company-library still cam=700,430,1.16 bars=1 dark=.46 fade=1.2
+ILLUS craft
+MOTHS 4
+CAM to=800,450,1 in=5 e=soft nowait
+ENTER wren from=left at=250,880 h=540 pose=base in=1.8
+SAY wren pose=talk | There are two ways to reach the end of a lesson. One is to learn it.
+SAY wren pose=think | The other is to get through it. Race, press Next, guess until something works.
+SAY wren pose=base | Getting through feels fine while you do it. It leaves nothing behind. Everybody does it sometimes. I have.
+
+PART checks | Three quick checks
+DO lamps row at=850,200 n=3 gap=330 h=190
+SAY wren pose=point | Three quick checks. Each one takes a second.
+DO lamp row 1 | Am I racing?
+SAY wren pose=talk | One. Am I racing?
+DO lamp row 2 | The idea, or the Next button?
+SAY wren pose=talk | Two. Am I looking for the idea, or for the Next button?
+DO lamp row 3 | Could I say the last line?
+SAY wren pose=talk | Three. Could I say what the last line was about?
+
+PART do | Do the third one
+HAND x=1474 up=.9 power=0 wait
+EXPLAIN wren low gain=.5 min=12 | Do the third check now. Without looking back: what was the last thing you were told before you opened this?
+SAY wren pose=proud | Good. That took one breath, and now you know where you stand.
+SAY wren pose=talk | If it was hard, nothing is wrong with you. The last line went by without its move.
+SAY wren pose=point | Go back and do one move on the next line. Picture it, say it, or say why.
+
+PART keep | The move
+DO clear
+LAW | Notice the racing. Slow down for one line. Do its move.
+HAND flare power=1
+SAY wren pose=wave | That is all it takes. One line, done properly.
+DONE

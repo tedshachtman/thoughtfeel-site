@@ -1,0 +1,45 @@
+LESSON craft-close
+TITLE Close the Book and Say It
+MENTOR wren
+ART company-library st-bees
+
+# The strategy lesson for "Close the book and say it": pulling an idea out of your own head is what makes
+# it stay (Ted, 12/4). Captain Wren, in the Company's library.
+
+PART tell | Familiar is not known
+SHOT company-library still cam=900,430,1.16 bars=1 dark=.4 fade=1.2
+ILLUS craft
+MOTHS 4
+CAM to=800,450,1 in=5 e=soft nowait
+ENTER wren from=left at=250,880 h=540 pose=base in=1.8
+SAY wren pose=talk | Reading a page a second time feels like studying. The page looks familiar, and familiar feels like knowing.
+SAY wren pose=point | What makes an idea stay is pulling it out of your own head while the page is closed.
+
+PART read | A short page
+DO pic bees img=st-bees at=640,330 w=440 rot=-1.5 | how bees keep honey
+DO slip page at=1090,330 w=420 size=30 rot=1 | Bees make honey from flower nectar. They fan it with their wings until most of the water is gone. Then they seal it in wax, and it keeps all winter.
+SAY wren pose=book | A short page. Read it once. Before it closes, pick the two or three things that matter.
+BUTTON | I picked them. Close the page.
+
+PART say | Closed
+DO off page
+DO dim bees
+DARK .62 in=.8
+HAND x=1474 up=.9 power=0 wait
+EXPLAIN wren low gain=.5 min=20 | The page is closed. Say what it said, in your own words.
+- need: nectar|flower => What is honey made from? Say that part.
+- need: fan|wing|water|dry => What do the bees do to it with their wings? Say that part.
+- need: wax|seal|winter|keep => And how do they store it? Say that part.
+- hint: A friend asks, "What was that page about?" You wouldn't read it to them. You would tell them.
+DARK .4 in=.8
+DO undim bees
+DO slip page at=1090,330 w=420 size=30 rot=1 | Bees make honey from flower nectar. They fan it with their wings until most of the water is gone. Then they seal it in wax, and it keeps all winter.
+SAY wren pose=proud | Open again. Check yourself against the page.
+SAY wren pose=talk | Whatever you missed is the part to look at again, and now you know which part it is. Reading the whole page again would not have told you.
+
+PART keep | The move
+DO clear
+LAW | Pick what matters. Cover it. Say it. Check what you missed.
+HAND flare power=1
+SAY wren pose=wave | Close the book and say it. It is the oldest move the Company has.
+DONE
