@@ -608,3 +608,74 @@ body:has(.talk) .spot { pointer-events: none; }
 .touch .wk .npad { grid-template-columns: repeat(6, 88px); } .touch .wk .npad button, .touch .wk .npad button.bk { width: 88px; height: 72px; }
 .wk:has(.wstory:not(.hide)) .wprob:not(.words) { font-size: 40px; margin: 0 0 6px; }
 .wk:has(.wstory:not(.hide)) .wprob.words { font-size: 28px; }
+
+/* ---------- "What should I be doing?" the light bulb (LEARNING-DESIGN.md section 29) ---------- */
+.layer.tips { z-index: 30; }
+.bulb { position: absolute; left: 22px; top: 64px; height: 84px; min-width: 84px; padding: 0; border: 0; border-radius: 999px; display: flex; align-items: center; background: rgba(12,16,44,.72); box-shadow: inset 0 0 0 2px rgba(255,217,138,.6), 0 6px 22px rgba(0,0,0,.45); color: #ffe7b3; cursor: pointer; overflow: hidden; backdrop-filter: blur(6px); }
+.bulb .ic { width: 84px; height: 84px; display: grid; place-items: center; flex: none; }
+.bulb .lab { max-width: 0; opacity: 0; white-space: nowrap; font: 600 25px var(--serif); font-variation-settings: 'SOFT' 100; padding-right: 0; }
+.bulb.new { animation: bulbglow 1.6s ease-in-out 3; }
+.bulb.new .lab { animation: bulblab 7s ease both; }
+.bulb:hover .lab, .bulb:focus-visible .lab { max-width: 380px; opacity: 1; padding-right: 26px; transition: max-width .3s, opacity .3s, padding .3s; }
+@keyframes bulblab { 0% { max-width: 0; opacity: 0; padding-right: 0; } 8%, 86% { max-width: 380px; opacity: 1; padding-right: 26px; } 100% { max-width: 0; opacity: 0; padding-right: 0; } }
+@keyframes bulbglow { 0%, 100% { box-shadow: inset 0 0 0 2px rgba(255,217,138,.6), 0 6px 22px rgba(0,0,0,.45); } 50% { box-shadow: inset 0 0 0 3px #ffd98a, 0 0 34px rgba(255,200,90,.85); } }
+.bulbshade { position: absolute; inset: 0; background: rgba(5,7,24,.84); animation: fade .2s both; }
+.bulbshade.cover { background: #05071a; }
+.bulbcard { position: absolute; left: 50%; top: 18px; width: 1200px; max-height: 864px; overflow-y: auto; transform: translateX(-50%); padding: 26px 44px 22px; border-radius: 26px; background: linear-gradient(var(--page), var(--page-2)); box-shadow: 0 0 0 2px var(--page-edge), 0 30px 90px rgba(0,0,0,.6); color: var(--ink); animation: fade .22s both; scrollbar-width: thin; }
+.bkick { font: 700 19px var(--sans); letter-spacing: 1.6px; text-transform: uppercase; color: var(--ember); margin-bottom: 8px; }
+.bnow, .bask { font: 600 33px/1.32 var(--serif); font-variation-settings: 'SOFT' 100; color: var(--ink); margin-bottom: 12px; }
+.blead { margin: 2px 0 14px; padding: 14px 20px; border-radius: 16px; background: #fff6df; box-shadow: inset 0 0 0 2px #e3d2a4; font: 600 31px/1.5 var(--sans); }
+.btell { font: 30px/1.45 var(--sans); color: var(--ink); margin: 6px 0 12px; }
+.btell b { color: #5b3a8c; }
+.bsub { font-size: 23px; color: var(--ink-soft); margin: 4px 0 10px; }
+.bways { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.bway { text-align: left; padding: 14px 20px; border: 0; border-radius: 16px; background: linear-gradient(#fff, #f6ead0); box-shadow: 0 3px 0 #b9a67c, inset 0 0 0 2px #cdb98c; cursor: pointer; display: grid; grid-template-columns: 1fr auto; gap: 2px 14px; color: var(--ink); }
+.bway b { font: 600 30px var(--serif); font-variation-settings: 'SOFT' 100; }
+.bway span { grid-column: 1; font-size: 22px; color: var(--ink-soft); }
+.bway i { grid-column: 2; grid-row: 1 / span 2; align-self: center; font: 700 18px var(--sans); font-style: normal; color: #5b3a8c; background: #efe3f7; padding: 5px 12px; border-radius: 999px; }
+.bname { font: 600 46px var(--serif); font-variation-settings: 'SOFT' 100; margin: 0 0 2px; color: var(--ink); }
+.bcount { font-size: 21px; color: #5b3a8c; margin-bottom: 12px; }
+.bbox { padding: 12px 20px 14px; border-radius: 16px; background: #fff6df; box-shadow: inset 0 0 0 2px #e3d2a4; font: 29px/1.4 var(--sans); margin-bottom: 12px; }
+.bbox > b, .bhow > b { display: block; font: 700 18px var(--sans); letter-spacing: 1.2px; text-transform: uppercase; color: var(--ember); margin-bottom: 4px; }
+.bhow { font-size: 26px; line-height: 1.4; margin-bottom: 8px; }
+.bhow ol { margin: 0; padding-left: 34px; }
+.bwhy { font-size: 23px; line-height: 1.4; color: var(--ink-soft); }
+.bwhy b { color: var(--ink); }
+.bnote { font-size: 25px; line-height: 1.38; color: var(--ember); font-weight: 600; margin: 4px 0 10px; }
+.bnote.good { color: var(--good); }
+.bline { font-weight: 700; }
+.bfoot { display: flex; align-items: center; gap: 14px; margin-top: 18px; }
+.bfoot.in { margin-top: 8px; justify-content: flex-end; } .bfoot.in .bnote { flex: 1; margin: 0; }
+.bfoot .sp { flex: 1; }
+.ghost.dark { color: var(--ink); background: rgba(255,255,255,.5); border-color: #b9a67c; font-size: 22px; padding: 9px 20px; backdrop-filter: none; }
+.ghost.dark:hover { background: #fff; border-color: #8a7446; }
+.bulbcard .mstory { margin: 4px 0 12px; padding: 14px 20px; border-radius: 16px; background: #efe3f7; border-left: 8px solid var(--story); font-size: 27px; line-height: 1.36; color: #33224d; }
+.bulbcard .mstory b:first-child { display: block; font: 700 18px var(--sans); letter-spacing: 1.2px; text-transform: uppercase; color: var(--story); margin-bottom: 4px; }
+.bulbcard .fillwrap { flex-direction: row; justify-content: center; gap: 40px; margin: 14px 0 4px; }
+.bulbcard .fill { font-size: 34px; gap: 10px 30px; }
+.bulbcard .npad { display: grid; grid-template-columns: repeat(6, 70px); gap: 8px; flex: none; }
+.bulbcard .npad button.bk { width: 70px; padding: 0; font-size: 21px; }
+.touch .bulbcard .npad { grid-template-columns: repeat(6, 88px); } .touch .bulbcard .npad button, .touch .bulbcard .npad button.bk { width: 88px; height: 72px; }
+/* fractions on a line from 0 to 1 */
+.nline { margin: 10px 0 6px; }
+.nhow { font-size: 22px; color: var(--ink-soft); margin-bottom: 8px; }
+.nchips { display: flex; gap: 12px; margin-bottom: 78px; }
+.nchip { min-width: 78px; padding: 6px 16px; border: 0; border-radius: 14px; background: #fff; box-shadow: inset 0 0 0 3px #cdb98c; font: 700 30px var(--sans); color: var(--ink); cursor: pointer; }
+.nchip.on { box-shadow: inset 0 0 0 4px var(--amber-deep), 0 0 0 5px rgba(255,190,92,.4); }
+.nchip.put { opacity: .55; }
+.ntrack { position: relative; height: 84px; margin: 0 40px; cursor: pointer; touch-action: none; }
+.nline.shown .ntrack { margin-top: 84px; cursor: default; }
+.nbar { position: absolute; left: 0; right: 0; top: 38px; height: 8px; border-radius: 4px; background: var(--ink); }
+.nbar::before, .nbar::after { content: ''; position: absolute; top: -16px; width: 8px; height: 40px; border-radius: 4px; background: var(--ink); }
+.nbar::before { left: -4px; } .nbar::after { right: -4px; }
+.nticks i { position: absolute; top: 26px; width: 5px; height: 32px; margin-left: -2.5px; border-radius: 3px; background: #7d6a4a; }
+.nend { position: absolute; top: 60px; font: 700 28px var(--sans); color: var(--ink); } .nend.l { left: -8px; } .nend.r { right: -8px; }
+.npin { position: absolute; bottom: 58px; transform: translateX(-50%); padding: 2px 12px 4px; border-radius: 12px; background: #fff; box-shadow: inset 0 0 0 3px #7a4fb5; font: 700 26px var(--sans); color: var(--ink); pointer-events: none; }
+.npin::after { content: ''; position: absolute; left: 50%; bottom: -22px; width: 6px; height: 34px; margin-left: -3px; border-radius: 3px; background: #7a4fb5; }
+.npin.c1 { box-shadow: inset 0 0 0 3px #c2602a; } .npin.c1::after { background: #c2602a; }
+.npin.c2 { box-shadow: inset 0 0 0 3px #2d7d6b; } .npin.c2::after { background: #2d7d6b; }
+.npin.ok { background: #e9f7ee; } .npin.no { background: #f3e6cf; }
+.ncut { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 34px; font-size: 25px; color: var(--ink); }
+.ncut button { width: 62px; height: 56px; border: 0; border-radius: 14px; background: linear-gradient(#fff, #f1e3bf); box-shadow: 0 3px 0 #b9a67c, inset 0 0 0 2px #cdb98c; font: 700 34px var(--sans); color: var(--ink); cursor: pointer; }
+.ncut b { min-width: 44px; text-align: center; font: 700 36px var(--sans); }
+.touch .bulb { height: 96px; min-width: 96px; } .touch .bulb .ic { width: 96px; height: 96px; }

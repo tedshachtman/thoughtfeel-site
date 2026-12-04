@@ -15,6 +15,9 @@ import { setLive } from '../core/robot.mjs';
 const TOUCH = typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches;
 if (TOUCH) document.documentElement.classList.add('touch');
 
+// The light bulb's card can sit on top of a lesson's card. Keys go only to the one on top.
+export const onTop = (node) => document.documentElement.classList.contains('bulb-open') === !!node.closest?.('.bulbcard');
+
 // ---------- numbers in blanks ----------
 // template: "{3/4} = [9]/12 and {1/3} = [4]/12"   [9] is a blank whose answer is 9; [5]/[12] is a fraction with two.
 // check(values) may replace the plain "every blank equals its answer".
@@ -51,7 +54,7 @@ export function fillIn(template, check = null) {
     el('button', { type: 'button', class: 'bk', text: '⌫', 'aria-label': 'erase', onclick: () => type('back') }),
     cells.length > 1 ? el('button', { type: 'button', class: 'bk', text: 'next ▸', onclick: () => step(1) }) : null);
   const key = (e) => {
-    if (locked || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (locked || e.metaKey || e.ctrlKey || e.altKey || !onTop(w.el)) return;
     if (/^\d$/.test(e.key)) { type(e.key); e.preventDefault(); }
     else if (e.key === 'Backspace') { type('back'); e.preventDefault(); }
     else if (e.key === 'Tab' || e.key === '/' || e.key === 'ArrowRight' || e.key === 'ArrowDown') { step(e.shiftKey ? -1 : 1); e.preventDefault(); }
@@ -145,6 +148,47 @@ export function tiles(lines, bank = [], seed = 1) {
   return w;
 }
 
+// ---------- fractions put on a line from 0 to 1 ----------
+// fracs: [{ n, d }]. ticks: the line comes cut into that many jumps. cut: the kid cuts it (a - and + beside the line).
+export function lineIn(fracs, { ticks = 0, cut = false, shown = false, tol = 0.045 } = {}) {
+  const w = { onchange: null };
+  let cur = 0, locked = shown, cuts = ticks || 1;
+  const marks = fracs.map((f) => ({ f, at: shown ? f.n / f.d : null }));
+  const track = el('div', { class: 'ntrack' }), tickBox = el('div', { class: 'nticks' }), pins = el('div', { class: 'npins' });
+  const chips = el('div', { class: 'nchips' });
+  const cutN = el('b', { text: String(cuts) });
+  const cutter = cut ? el('div', { class: 'ncut' }, el('span', { text: 'Cut the line into' }),
+    el('button', { type: 'button', text: '−', 'aria-label': 'fewer jumps', onclick: () => setCuts(cuts - 1) }), cutN,
+    el('button', { type: 'button', text: '+', 'aria-label': 'more jumps', onclick: () => setCuts(cuts + 1) }), el('span', { text: 'equal jumps' })) : null;
+  function setCuts(n) { if (locked) return; cuts = Math.max(1, Math.min(12, n)); sfx.pick(); draw(); }
+  function draw() {
+    cutN.textContent = String(cuts);
+    tickBox.innerHTML = ''; for (let i = 1; i < cuts; i++) tickBox.appendChild(el('i', { style: { left: (i / cuts) * 100 + '%' } }));
+    pins.innerHTML = '';
+    marks.forEach((m, i) => { if (m.at == null) return; pins.appendChild(el('div', { class: 'npin c' + (i % 3) + (m.cls ? ' ' + m.cls : ''), style: { left: m.at * 100 + '%' }, html: rich(`{${m.f.n}/${m.f.d}}`) })); });
+    chips.innerHTML = '';
+    if (!shown) marks.forEach((m, i) => chips.appendChild(el('button', { type: 'button', class: 'nchip c' + (i % 3) + (i === cur && !locked ? ' on' : '') + (m.at != null ? ' put' : ''), html: rich(`{${m.f.n}/${m.f.d}}`), onclick: () => { if (locked) return; cur = i; draw(); } })));
+  }
+  track.addEventListener('pointerdown', (e) => {
+    if (locked) return;
+    const r = track.getBoundingClientRect(); let v = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
+    if (cuts > 1) { const near = Math.round(v * cuts) / cuts; if (Math.abs(near - v) < 0.022) v = near; }     // a tap near a cut lands on it
+    marks[cur].at = v; sfx.pick();
+    const next = marks.findIndex((m) => m.at == null); if (next >= 0) cur = next;
+    draw(); w.onchange?.();
+  });
+  track.append(el('div', { class: 'nbar' }), tickBox, pins, el('span', { class: 'nend l', text: '0' }), el('span', { class: 'nend r', text: '1' }));
+  Object.assign(w, {
+    el: el('div', { class: 'nline' + (shown ? ' shown' : '') }, shown ? null : el('div', { class: 'nhow', text: fracs.length > 1 ? 'Tap a fraction, then tap where it goes on the line.' : 'Tap where it goes on the line.' }), chips, track, cutter),
+    get: () => (marks.every((m) => m.at != null) ? marks.map((m) => m.at) : null),
+    ok: (v) => marks.every((m, i) => Math.abs(v[i] - m.f.n / m.f.d) <= tol),
+    focus() {}, lock() { locked = true; draw(); }, mark(ok) { marks.forEach((m) => { m.cls = ok ? 'ok' : 'no'; }); draw(); },
+    fill(right) { marks.forEach((m) => { m.at = right ? m.f.n / m.f.d : (m.f.n / m.f.d + 0.3) % 1; }); draw(); w.onchange?.(); }, dispose() {},
+  });
+  draw();
+  return w;
+}
+
 // ---------- the card an answer is made on ----------
 // Resolves { resp, ok, ms } when the kid presses the button. The caller says what happens next and closes it.
 let quick = 0;                                             // misses in a row that came too fast to have been read
@@ -166,7 +210,7 @@ export function card(L, { ask, sub = null, story = null, widget, button = 'Check
       widget.el,
       el('div', { class: 'mfoot' }, note, go));
     p.className = 'fpanel make ' + place;
-    const enter = (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); e.stopPropagation(); submit(); } };
+    const enter = (e) => { if (e.key === 'Enter' && !e.shiftKey && onTop(widget.el)) { e.preventDefault(); e.stopPropagation(); submit(); } };
     document.addEventListener('keydown', enter, true);
     function submit() {
       if (done || go.disabled) return;

@@ -16,8 +16,9 @@ import { sfx, hush } from '../core/audio.mjs';
 import { rich, rng, lcm, gcd, same, ths, F } from '../content/kit.mjs';
 import { log } from '../core/save.mjs';
 import { setLive } from '../core/robot.mjs';
+import { setTip } from './bulb.mjs';
 import { isAuto } from '../core/prefs.mjs';
-import { fillIn, tiles, sawMiss, sawHit } from './make.mjs';
+import { fillIn, tiles, sawMiss, sawHit, onTop } from './make.mjs';
 import { bars } from './pictures.mjs';
 
 const NEST = [[2, 4], [2, 6], [2, 8], [3, 6], [3, 9], [4, 8], [5, 10], [2, 10], [4, 12], [3, 12]];
@@ -63,7 +64,7 @@ const STORY = {
 };
 
 let host = null;
-export function closeWork() { hush(); if (host) { host.remove(); host = null; } }
+export function closeWork() { hush(); setTip(null, { engine: true }); if (host) { host.remove(); host = null; } }
 
 // Resolves { ok, lit, walked }. ok: right on the first try. lit: reached without being walked.
 export async function work(me, { kicker = '', op = '−', faded = 0, why = false, mixed = false, hard = 1, seed } = {}) {
@@ -83,8 +84,33 @@ export async function work(me, { kicker = '', op = '−', faded = 0, why = false
     prob.className = 'wprob' + (mixed ? ' words' : ''); prob.innerHTML = rich(text);
     lines.innerHTML = ''; story.classList.add('hide'); nowEl.innerHTML = '';
   };
+  // The light bulb, by itself: what a good learner would be doing at this point of a fraction problem.
+  const tip = (kind) => {
+    const A = F(P.a, P.b), C = F(P.c, P.d), ln = [{ n: P.a, d: P.b }, { n: P.c, d: P.d }], word = P.add ? 'join' : 'take away';
+    const T = {
+      why: { text: 'The working is on the page. It is easy to nod at a worked step and learn nothing from it.', ways: [
+        { id: 'why', now: `Stop at the second line. Say what it means: ${A} got a new name. Say why both had to change. Then say one thing the line didn't tell you.` },
+        { id: 'amount', now: `Check the new names. Is ${F(P.x, P.L)} the same amount as ${A}? The mark on a line should not move.` }] },
+      step: { text: `Part of this one is worked for you. The rest is yours: ${A} ${P.op} ${C}.`, line: ln, ways: [
+        { id: 'rule', now: `Say the rule before you type: "When I see two different bottom numbers, I rename both as the same size of piece. Then I ${word}."` },
+        { id: 'picture', now: `Put ${A} and ${C} on one line. Cut it into ${P.L} jumps and both marks land on a cut. Count the jumps to each.` },
+        { id: 'amount', now: `A new name is the same amount. ${A} in ${ths(P.L)} has to sit at the same place on the line as ${A}.` }] },
+      bare: { text: `Nothing is worked for you now: ${A} ${P.op} ${C}. Before you type anything, do one of these.`, line: ln, ways: [
+        { id: 'rule', now: `Say the rule out loud: "When I see two different bottom numbers, I rename both as the same size of piece. Then I ${word}."` },
+        { id: 'run', now: `Play it forward. Start at ${A} on the line. ${P.add ? 'Go on' : 'Go back'} by ${C}. About where do you land: near 0, near a half, near 1? Your answer has to be near there.` },
+        { id: 'picture', now: `Put ${A} and ${C} on one line and look at the gap between them.` },
+        { id: 'same', now: 'Think of the quarter and the dime. You can\'t take a dime from a quarter until both are cents. What are the "cents" here?' }] },
+      mixed: { text: 'This one is a story from the valley. It might join. It might take away. The numbers don\'t tell you which. The story does.', line: ln, ways: [
+        { id: 'picture', now: 'Make the movie first. Who has what? Does more arrive, or does some go away? Only then look at the numbers.' },
+        { id: 'run', now: 'Play it forward. At the end of the story, is there more than at the start, or less? That tells you whether to join or take away.' },
+        { id: 'rule', now: 'Different bottom numbers: rename both as the same size of piece first. That part is the same whether you join or take away.' }] },
+      story: { text: 'The coin story is on the page. The answer is not in it. Each step of the story is a step of this problem.', ways: [
+        { id: 'same', now: `Match the parts. The quarter and the dime are two kinds of coin: here that is ${ths(P.b)} and ${ths(P.d)}. Cents fit both coins: what fits both here? Then do to the pieces what the story does to the cents.` }] },
+    }[kind];
+    setTip({ check: null, line: null, ...T }, { engine: true });
+  };
   const line = (html, cls = '') => { const n = el('div', { class: 'wline ' + cls, html: rich(html) }); lines.appendChild(n); bottom(); return n; };
-  const showStory = (s, k = null) => { story.innerHTML = `<b>The same story: ${s.name}</b>` + (k == null ? rich(s.tell) : s.steps.map((t, i) => `<span class="${i === k ? 'now' : i < k ? 'was' : 'later'}">${rich(t)}</span>`).join(' ')); story.classList.remove('hide'); };
+  const showStory = (s, k = null) => { tip('story'); story.innerHTML = `<b>The same story: ${s.name}</b>` + (k == null ? rich(s.tell) : s.steps.map((t, i) => `<span class="${i === k ? 'now' : i < k ? 'was' : 'later'}">${rich(t)}</span>`).join(' ')); story.classList.remove('hide'); };
   // a line the kid has to read stays until Next
   const say = (html, cls = 'coach') => new Promise((res) => {
     nowEl.innerHTML = '';
@@ -101,7 +127,7 @@ export async function work(me, { kicker = '', op = '−', faded = 0, why = false
     const ready = () => { go.disabled = over || !w.get() || performance.now() - t0 < hold; };
     w.onchange = ready; if (hold) setTimeout(() => { note.textContent = ''; ready(); }, hold + 30);
     nowEl.innerHTML = ''; if (prompt) nowEl.append(el('div', { class: 'wsay', html: rich(prompt) })); nowEl.append(w.el, el('div', { class: 'mfoot' }, note, go));
-    const enter = (e) => { if (e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); submit(); } };
+    const enter = (e) => { if (e.key === 'Enter' && onTop(w.el)) { e.preventDefault(); e.stopPropagation(); submit(); } };
     document.addEventListener('keydown', enter, true); bottom();
     async function submit() {
       if (over || go.disabled) return; const resp = w.get(); if (!resp) return;
@@ -151,7 +177,7 @@ export async function work(me, { kicker = '', op = '−', faded = 0, why = false
   }
   // the bare problem: a try, the story, a second try, then the walk
   async function bare(s, title) {
-    setProb(title);
+    setProb(title); tip(mixed ? 'mixed' : 'bare');
     let r = await attempt(mixed ? 'Give your answer as a fraction.' : null, BARE(), 'Light it');
     log('answer', { kind: 'bare', ok: r.ok ? 1 : 0, how: 'first' });
     if (r.ok) return 'first';
@@ -170,7 +196,7 @@ export async function work(me, { kicker = '', op = '−', faded = 0, why = false
 
   let how, ok = false, lit = false;
   if (faded > 0) {
-    setProb();
+    setProb(); tip(why ? 'why' : 'step');
     const s = STORY.coins(P);
     await wait(500);
     for (let k = 0; k < faded; k++) { line(DONE[k](), 'shown'); await wait(900); }
@@ -185,6 +211,7 @@ export async function work(me, { kicker = '', op = '−', faded = 0, why = false
       }
       story.classList.add('hide');
     }
+    tip('step');
     for (let k = faded; k < 3; k++) await step(k, s);
     story.classList.add('hide');
     how = walked ? 'walked' : misses ? 'hint' : 'first'; ok = misses === 0; lit = !walked;
@@ -199,5 +226,6 @@ export async function work(me, { kicker = '', op = '−', faded = 0, why = false
     }
   }
   await say(lit ? (ok ? 'That\'s the one.' : 'That\'s the one. You used the story to get there.') : 'You got there with the story walked beside you. This one will come back, so you can do it alone.', lit ? 'good' : 'coach');
+  setTip(null, { engine: true });
   return { ok, lit, walked: !lit, how, misses };
 }

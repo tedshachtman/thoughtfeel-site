@@ -25,6 +25,7 @@ import { log, now, save } from '../core/save.mjs';
 import { rich, plain } from '../content/kit.mjs';
 import { GOLD } from './film.mjs';
 import { card, closeCard, fillIn, words, tiles, unheard, sawMiss, sawHit } from '../parts/make.mjs';
+import { setTip } from '../parts/bulb.mjs';
 
 export function read(b) {
   const o = { need: [], any: null, hint: null, map: [], more: [], story: null, frame: null, bank: [], then: null, fill: null, lead: null, good: null };
@@ -44,9 +45,13 @@ const reward = (L, gain) => { const h = L.film.hand; if (!gain || !h || h.up < 0
 const done = async (L, who, b, o, ok, how) => {
   L.vars.ok = ok; log('answer', { lesson: L.id, beat: b.line, kind: b.key.toLowerCase(), ok: ok ? 1 : 0, how });
   if (ok) reward(L, b.a.gain);
+  setTip(null, { engine: true });
   if (o.then) await L.say(who, o.then, { pose: ok ? b.a.yes : b.a.after });
 };
 async function tellHint(L, who, o, b) {
+  // the light bulb, by itself: a story has arrived, and what to do with a story is match its parts
+  setTip({ text: 'A story just arrived. The answer is not inside it. A same story helps when you match its parts to your problem.', check: null, line: null,
+    ways: [{ id: 'same', now: o.map.length ? `Start with "${plain(o.map[0][0])}". What in our problem does the same job? Then do the next part.` : 'Take the first thing in the story. What in our problem does the same job? Then do the next part.' }] }, { engine: true });
   await L.say(who, o.lead || 'Not yet. Here is the same story, in another place.', { pose: b.a.no });
   for (const part of o.hint.split(/\s*\/\/\s*/)) await L.say(who, part);
 }
@@ -187,6 +192,8 @@ export async function sayIt(L, idea, { bar, closeBook, openBook, showPoints, who
   const n = idea.points.length, got = idea.points.map(() => false), h = L.film.hand;
   let firstK = 0;
   for (let round = 0; ; round++) {
+    setTip({ text: 'The book is shut. This is the part that makes a page stay: pulling it back out of your own memory.', check: null, line: null,
+      ways: [{ id: 'close', now: round ? 'Say the part you missed. Think of where it sat on the page and what came just before it.' : 'Say the two or three things that mattered, in order: how the rock starts, what happens to it, how it ends up. Guess if you are not sure. A guess still helps.' }] }, { engine: true });
     await closeBook(round);
     L.capHide(); bar(round ? 'Say the part you missed. No peeking.' : 'Say what the page said. No peeking.');
     const w = words({ min: 6, placeholder: 'What did the page say?' });
@@ -203,6 +210,7 @@ export async function sayIt(L, idea, { bar, closeBook, openBook, showPoints, who
     await showPoints(got);
     if (k > before) { sfx.relight?.(); L.film.sparks.burst(h.x, h.pos(L.film.t).ringY + 150, 12 + 10 * (k - before), GOLD); h.flare = 0.4; }
     await L.tw(h, { power: Math.max(h.power, 0.08 + (round ? 0.55 : 0.92) * k / n) }, 0.7, 'out');
+    if (k === n) setTip(null, { engine: true });
     if (k === n) { await L.say(who, round ? 'All of it. The part you had to go back for is the part that will stay.' : 'All of it, with the book shut. That page is yours.'); break; }
     await L.say(who, k === 0 ? 'The page heard none of it yet. That is what a first try is for. Read it once more, then close it and say it.' : `The page heard ${k} of ${n}. Read the ${n - k === 1 ? 'one' : 'ones'} it marked. Then close the book and say ${n - k === 1 ? 'it' : 'them'}.`);
   }

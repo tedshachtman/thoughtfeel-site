@@ -23,10 +23,22 @@ CAM to=800,450,1 in=6 e=soft nowait
 NARR | The ferry landing, the next night. Six lamps burning.
 ENTER kofi from=left at=330,886 h=540 pose=cheer in=2.4
 SAY kofi pose=cheer | Lamplighter! Look at my crossing. Six lamps, and not one has gone out.
+TIP | Kofi just handed you two numbers. The tank is {3/4} full, and one crossing burns {1/3}. They are coming back. If you only read them, they will be gone. Pick a way to keep them.
+- picture: See a line from 0 to 1. Put {3/4} on it, far along. Put {1/3} on it, before the middle. Look at the gap between them.
+- line: 3/4 1/3
+- say: Say it out loud, twice: "Tank, three fourths. Crossing, one third."
+- story: One sentence where the numbers do something: "The tank was three fourths full until the river drank a third."
+- bubble: Bring up the tank as an idea, and add "three fourths full". Bring up one crossing, and add "burns a third". Say each part as you add it.
+- check: The tank is [3]/[4] full.   One crossing burns [1]/[3].
 SAY kofi pose=count | The tank is {3/4} full, the way I said it would be. And one crossing burns {1/3} of a tank.
 RECALL hook
 SAY kofi pose=talk if=hadhook | Last night I asked you if there'd be more than half a tank left after one crossing. You said: [[hook]].
 SAY kofi pose=talk unless=hadhook | So here's the question. After one crossing, is there more than half a tank left, or less?
+TIP | Kofi is asking you to try a problem nobody has taught you. That is on purpose. A try before the teaching makes the teaching stick, even when the try is wrong.
+- predict: Type your honest best answer. Don't wait to be sure. Later, when Marta shows the way, look for the place where your try and her way split.
+- run: Play it forward. A tank {3/4} full. Burn {1/3} of a tank. Is what's left more than {3/4}, or less? More than nothing? So about where?
+- picture: Put {3/4} on a line. Step back by {1/3}. Where do you land?
+- line: 3/4 1/3
 SAY kofi pose=cheer | I worked it out this morning. Before I tell you mine, you try it. Nobody has shown you how yet. Try anyway.
 PREDICT kofi key=mine nokeep pose=count | The tank holds {3/4}. One crossing burns {1/3}. What fraction of a tank is left?
 - fill: {3/4} − {1/3} = [5]/[12]
@@ -42,6 +54,10 @@ SAY marta pose=doubt | Kofi. Two nights in a row. Should I be worried?
 DO show
 SAY kofi pose=count | The tank is {3/4} full. One crossing burns {1/3}. Last night I added. Tonight I take away.
 DO count
+TIP | Kofi has an answer: 2 whole tanks. Before anyone tells you if it is right, check it yourself.
+- run: Play it forward. He starts with {3/4} of a tank and burns some. Can there be more oil after burning than before?
+- picture: Where is 2 on a line that runs from 0 to 1? Where did he start?
+- cause: The data: he got {2/1}. What did he do to get it? Look at what he took away from what.
 SAY kofi pose=cheer | Three take away one is two. Four take away three is one. Two over one. Two whole tanks left!
 SAY kofi pose=cheer | I burn oil and end up with more oil! I should have been crossing twice a day!
 PART tell | Marta's doubt
@@ -61,11 +77,19 @@ EXPLAIN marta pose=doubt | Lamplighter, help him. He starts with {3/4} of a tank
 SAY kofi pose=oops | It's last night's mistake, isn't it. It put on a different hat.
 DO uncount
 SAY marta pose=talk | The same one. The tank is marked in fourths. The measure is marked in thirds. Those are different size pieces.
+TIP | Marta just said tonight's big idea in one line: a third and a fourth are different size pieces. This is the line to keep.
+- why: Stop and say why. Why can't you take a third out of a pile of fourths? Say it in your own words before she goes on.
+- same: Kofi said last night's mistake "put on a different hat". What was last night's story? What is the same about tonight's?
+- rule: Turn it into a rule you can carry: "When I see different size pieces, I ___ first."
 SAY marta pose=point | You can't take a third out of a pile of fourths. There isn't a third in there to take.
 SAY marta pose=proud | So give them the same size marks first. Then take away.
 
 # ------------------------------------------------------------------ 3. by hand: marks, new names, predict, pour
 PART hand | Your turn
+TIP | You are about to choose how many marks to put on each glass. You can find it by trying. You can also work it out first.
+- predict: Before you type a number, say what will happen: will the oil sit on a mark, or between two?
+- rule: The tank is in fourths and the measure is in thirds. What kind of number do 4 and 3 both fit into?
+- same: A box of eggs that can be set out in rows of 4, and also in rows of 3. How many eggs is that?
 DO marks
 EXPLAIN marta pose=point | Twelve marks fit them both. Why twelve? Where did it come from?
 - need: 4|four => Say what 4 has to do with 12.
@@ -80,6 +104,10 @@ EXPLAIN marta pose=point | Twelve marks fit them both. Why twelve? Where did it 
 - frame: [4] goes into 12 three times, and [3] goes into 12 four times, so 12 marks fit [both] glasses.
 - bank: 5 / 7 / 8 / only one of the / none of the
 - then: Yes. Four goes into twelve, and three goes into twelve. Twelve is a number they both fit.
+TIP | Each amount is about to get a new name. The oil didn't move. Only the marks changed.
+- amount: Look at the oil in the tank. It was {3/4}. Count the twelfths up to the top of the oil. A new name, the same oil.
+- picture: The glass is the picture. Don't work it out in your head. Count the marks under the oil.
+- why: Say why the top number gets bigger when the oil stays the same.
 SAY marta pose=talk | The same oil as before, with new marks. So each amount gets a new name.
 TYPE marta low pose=point | Read the glass. What are the new names?
 - fill: {3/4} = [9]/12   and   {1/3} = [4]/12
@@ -90,6 +118,9 @@ TYPE marta low pose=point | Read the glass. What are the new names?
 - more: A different amount of oil / 12 tanks
 - then: Nine twelfths in the tank. One crossing burns four twelfths. The same oil, with new marks.
 DO named
+TIP | Marta said the name of the move: run it in your head. Nine twelfths in the tank. Four twelfths get poured off.
+- run: See the oil at the ninth mark. Take it down four marks, one at a time. Which mark is it on now?
+- predict: Say your number before the oil shows you. If the oil disagrees, ask what would have told you.
 SAY marta pose=talk | Now the pieces are the same size. Before he pours any off, run it in your head.
 DO predict
 SAY marta pose=proud if=ok | You ran it in your head, and the oil agreed with you.
@@ -98,6 +129,10 @@ TYPE marta low quiet unless=ok | Count what stayed in the tank.
 - fill: {9/12} − {4/12} = [5]/12
 - hint: You have 9 dollars. You spend 4 of them.
 - then: Five twelfths. The oil doesn't argue.
+TIP | That line is the whole problem, done. Now is the time to look back at your own first try from the landing.
+- predict: You tried this before anyone showed you. Where did your try and Marta's way split? That one spot is what you learned tonight.
+- close: Look away from the screen. Say the three things Marta did, in order. Then look back.
+- check: {3/4} − {1/3} = [5]/[12]
 SAY marta pose=point | {3/4} − {1/3} = {5/12}.
 SAY kofi pose=oops if=mineok | And the Lamplighter had {5/12} back at the landing, before anyone had shown a thing.
 SAY kofi pose=oops unless=mineok | At the landing you said [[mine]]. I said two whole tanks. Now we both know how it goes.
@@ -108,6 +143,10 @@ TYPE marta low pose=point | Look at the line on the glass. How many twelfths is 
 - hint: Half of a dozen eggs is 6 eggs. You have 5 eggs.
 - then: Less than half. Five twelfths is one short of six.
 SAY kofi pose=oops if=hadhook | Last night you said: [[hook]]. I said two whole tanks. One of us was closer.
+TIP | A new problem is hiding in what Kofi just said. He has {5/12} of a tank. The trip home burns another {1/3}.
+- run: Play it forward. Five twelfths, and the trip home burns some twelfths. Is there anything left? Much?
+- amount: {1/3} has another name in twelfths. You found it a minute ago. Pull it out of your memory before you look for it.
+- say: Say it out loud: "He has five twelfths. Home costs one third."
 SAY kofi pose=talk | Less than half. Hm. And the trip home burns another {1/3}.
 TYPE kofi low pose=count | Do I get home? Work it out.
 - fill: The trip home burns [4]/12.   After it I have [1]/12 left.
@@ -115,6 +154,9 @@ TYPE kofi low pose=count | Do I get home? Work it out.
 - then: Ha! One twelfth to spare. I've crossed on less.
 DO clear
 SAY marta pose=talk | It's the coins again. You have a quarter, and you owe a dime.
+TIP | Marta is telling a second story, about coins, and saying it is the same story as the oil. When two things are the same story, their parts match.
+- same: A quarter and a dime are two kinds of coin. What are the two kinds in the oil story? Cents fit both coins. What fits both glasses?
+- why: Say why "one coin take away one coin is nothing" is wrong. Then say the oil version of the same mistake.
 SAY marta pose=talk | You don't take "one coin from one coin" and call it nothing. You change both to cents. Twenty-five take away ten.
 SAY marta pose=point | That is the same story as the oil. When two things are the same story, you can match their parts. Do it.
 MATCH marta | Match each part of the coin story to the part of the oil story that does the same job.
@@ -148,6 +190,10 @@ RUN m2 if=lit
 ENTER pim over from=fly at=770,236 h=160 pose=fly start=1700,40
 SAY pim pose=ask | Kofi! Kofi! The duck! It's halfway across the river, and it's WALKING!
 CAM to=430,470,1.9 in=1.5
+TIP | Kofi is about to ask about last night's page, the one about why rivers bend. Nobody warned you. That is on purpose: pulling it back a day later is what makes it stay.
+- close: Before you look at anything, say what you remember of that page. Where does a river run fast? Where does it run slow? What does slow water do with its sand?
+- cause: The data: a duck is standing up in the middle of a river. What would have to be under it? What would put that there?
+- picture: See the bend from above. Fast water on the outside. Slow water on the inside. Where does the sand pile up?
 SAY kofi pose=oops | That's the one. That duck owes me four hundred fares.
 EXPLAIN kofi pose=talk | Walking, in the middle of my river. Lamplighter, you read the page last night. What is that duck standing on, and why is it there?
 - need: sand|sandbar|mud|gravel|dirt|a bar|the bar => What is under its feet?
@@ -164,6 +210,10 @@ EXPLAIN kofi pose=talk | Walking, in the middle of my river. Lamplighter, you re
 SAY kofi pose=count | So that side is the inside of the bend. I steer for the other side. Fast water. Deep water.
 CAM to=800,446,1.06 in=1.4
 SAY kofi pose=oops | Hold on. That duck can walk across. It never needed my ferry at all. It rides for fun!
+TIP | Pim has an answer: {5/6} − {1/2} = {4/4}. Finding someone else's mistake is one of the best ways to stop making it yourself.
+- run: Play it forward. Start at {5/6}. Take away a half. Can you end up with one whole?
+- cause: The data is {4/4}. How could Pim have got a 4 on top and a 4 on the bottom? Try taking tops from tops and bottoms from bottoms.
+- same: Who else made this mistake tonight? What did Marta tell him?
 SAY pim pose=joy | I did a taking-away one too! Five sixths take away one half. I got four fourths!
 EXPLAIN kofi pose=talk | Pim says {5/6} − {1/2} = {4/4}. That's one whole. What went wrong?
 - need: different|not the same|aren't the same|same size|size|kind|rename|change|both the top|bottoms|denominator
@@ -176,6 +226,10 @@ EXPLAIN kofi pose=talk | Pim says {5/6} − {1/2} = {4/4}. That's one whole. Wha
 - frame: Pim took away [different sizes] of piece. First rename them as [the same size].
 - bank: the same number / bigger pieces / whole tanks / fewer pieces
 - then: That's it. I made that mistake an hour ago, so I'd know it anywhere.
+TIP | You are about to teach Pim. Teaching is a test of yourself. People think they understand until they try to explain.
+- explain: Pretend Pim knows nothing. Say what has to change and why. Then do it. If you get stuck on a step, that step is the one to go back to.
+- rule: Say the rule the way you would say it to Pim: "When I see different size pieces, I rename them as the same size first."
+- amount: A half has another name in sixths. How many sixths make the same amount as one half?
 SAY pim pose=ask | But then how do I do it? Show me!
 TYPE kofi pose=count | Pim needs it shown. Rename the half, then take away.
 - fill: {1/2} = [3]/6.   Then {5/6} − [3]/6 = [2]/6.
@@ -199,6 +253,9 @@ SAY kofi pose=cheer | Across! Dry feet, lit lamps, and one twelfth more than I n
 # ------------------------------------------------------------------ 5. a page: river stones
 PART page | A page
 SAY kofi pose=talk | Look at this landing. The whole beach is stones, and every one of them is round as an egg.
+TIP | Kofi noticed something and never asked why. A page is coming that answers it. You will remember the answer better if you guess first.
+- predict: Why would every stone on a river beach be round? Make a guess now, before the page.
+- cause: The data: every stone is round, and they are all on a river beach. What could do that to a rock? What else would that cause do?
 SAY kofi pose=oops | Forty years I've tied up here. I never once asked why there isn't a sharp one in the lot.
 SAY kofi pose=base | The Captain's field book has a page on it. New page, new lantern. Here. Cold, the way they all start.
 HAND power=0 in=.6
@@ -209,15 +266,27 @@ TAP at=1090,430 r=150 | Tap the picture to step inside the page.
 ENTERPAGE dark=.08
 DO flow
 DO rock
+TIP | A page of the field book is open. The book will close, and you will be asked to say it back. So read each line as something to keep.
+- why: After each line, stop and say why. Why would a rock that just broke off have sharp corners?
+- picture: Make the movie: the cliff, the rock breaking off, its corners. Where does it go next?
+- bubble: Bring the rock up as an idea. Add "just broke off". Add "sharp corners". Notice it change as you add each part.
 READ 1
 DO fall
 PREDICT kofi key=stone nokeep | There it goes, into the stream. After a long trip down to the beach, what will it look like? Say your guess.
 - any: small|round|smooth|sharp|same|chip|broke|wet|tiny|sand|piece|big|flat|corner
 - then: We'll see. The page says how it gets there.
+TIP | That was the middle of the page: what the stream does to the rock.
+- why: Say why rolling and bumping would take the corners off first, and not the flat sides.
+- same: Where have you seen this before? A bar of soap. A piece of chalk. What happens to their corners?
+- story: Make the rock's trip one sentence: it breaks off, it rolls, and it ends up...
 READ 2
 DO floods
 DO labels
 SAY kofi | You said: [[stone]]. And there it sits. Half the size, and not a corner left on it.
+TIP | That was the last line of the page. The book closes next. Now is the time to get ready, not after.
+- close: Pick the three things that mattered: how the rock starts, what happens on the way, how it ends up. Say them once now.
+- say: Say the three things out loud, in order.
+- story: You already have the story: sharp rock, long bumpy trip, small round stone, sand. Tell it once, start to finish.
 READ 3
 SAY kofi | Sand. So my sandbar is made of the corners of rocks. Somebody should tell the duck what it's walking on.
 LEAVEPAGE
@@ -235,6 +304,10 @@ SAY kofi pose=base | I owe you another fact about the Beacon.
 SAY kofi pose=talk | I carried its oil. One barrel across this river, the first night of every month, for thirty years.
 CAM to=740,400,1.3 in=4 e=soft nowait
 SAY kofi pose=base | The month it was fading, I took the barrel up as always. The keeper showed me the tank. It was full.
+TIP | Kofi just gave you a second fact about the Beacon. A good guess has to fit every fact, not just the newest one.
+- cause: List the data: it faded for a month. Its tank was full. The oil was good. What one cause would explain all three?
+- predict: Make a guess, and say what else would be true if you are right. Tomorrow's fact will test it.
+- say: Say the facts out loud, so tomorrow's fact has something to join: "Faded a month. Tank full. Oil good."
 SAY kofi pose=talk | Full to the top. Good oil. And the light went on sinking, a little lower every night.
 CAM to=800,446,1.06 in=2 nowait
 RECALL beacon
@@ -246,10 +319,18 @@ PREDICT kofi key=beacon pose=talk | It faded for a month. And its tank was full.
 # ------------------------------------------------------------------ 7. the hook: tomorrow's question
 PART tomorrow | Tomorrow
 SAY kofi pose=count | One more thing. Tomorrow I fill up from two part-jars. One is {1/2} of a tank. One is {1/3} of a tank.
+TIP | Three numbers this time. One jar is {1/2} of a tank. One jar is {1/3}. The crossing burns {1/4}. Tomorrow starts with them.
+- picture: Put all three on one line. Then play it: start at {1/2}, go on by {1/3}, come back by {1/4}. Are you past the middle?
+- line: 1/2 1/3 1/4
+- say: Say it twice: "In, a half. In, a third. Out, a fourth."
+- story: One sentence: "Kofi poured in a half and a third, and the river took a fourth."
+- run: Two pours in, one crossing out. Is the tank fuller than when it started, or emptier?
+- check: Jar one: [1]/[2].   Jar two: [1]/[3].   The crossing burns [1]/[4].
 SAY kofi pose=count | Then I cross once, on the fast side, where the current does half the work. That burns {1/4} of a tank.
 PREDICT kofi key=hook pose=count | Two pours in, one crossing out. Will the tank be more than half full when I land, or less? Say your guess, and why.
 - any: more|less|half|same|full|empty|under|over
 - then: Hold on to that. Tomorrow we pour it and see.
+TIP off
 SAY kofi pose=cheer | Go on home. Two new lights tonight. And if the duck asks, the ferry is still not free.
 BUTTON | Carry them home
 KINDLE frac.sub-unlike page.stones

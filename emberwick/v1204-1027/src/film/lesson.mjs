@@ -19,6 +19,7 @@ import { ILLUS } from './illus/index.mjs';
 import { tend, keepGuess, guessBefore } from '../mind/nights.mjs';
 import { explain, typeIt, matchIt, predict, sayIt } from './coach.mjs';
 import { work, closeWork } from '../parts/work.mjs';
+import { setTip, readTip, bulbOpen, bulbOff } from '../parts/bulb.mjs';
 
 // where the two pages of the open field book sit in the painting
 export const PAGE_L = { x: 262, y: 66, w: 500, h: 716 }, PAGE_R = { x: 832, y: 56, w: 520, h: 740 };
@@ -496,6 +497,8 @@ export function lesson(id, { onDone, onLeave, text: given = null, plain = false,
       const words = (v) => (v == null ? null : String(v).replace(/_/g, ' '));
       await paper(root, { kicker: words(b.a.kicker) || '', title: b.text || null, lines: (b.opts || []).map((o) => o.text), sign: words(b.a.sign), button: words(b.a.button) || 'Keep it' });
     },
+    // TIP | what a good learner would be doing right now   - picture: ...   - say: ...   - check: a fill-in   (TIP off clears it)
+    async TIP(b) { if (b.pos[0] === 'off') setTip(null); else setTip(readTip(b, L.sub), { quiet: L.fast }); },
     async KINDLE(b) {
       if (onDone) { if (!plain) finish(); L.dead = true; return onDone(L.vars); }
       finish();
@@ -543,8 +546,8 @@ export function lesson(id, { onDone, onLeave, text: given = null, plain = false,
       L.fast = !!param('at');
       run(script.beats).then(() => { if (!L.dead) B.DONE(); });
     },
-    leave() { L.dead = true; hushVoice(); closeAsk(); closeWork(); },
-    key(e) { if (e.target.tagName === 'TEXTAREA' || e.target.tagName === 'INPUT') return; if (settingsOpen()) return; if (L.keys) L.keys(e); if ((e.key === ' ' || e.key === 'Enter' || e.key === 'ArrowRight') && e.target.tagName !== 'BUTTON') { e.preventDefault(); skip?.(); } },
+    leave() { L.dead = true; hushVoice(); closeAsk(); closeWork(); bulbOff(); },
+    key(e) { if (e.target.tagName === 'TEXTAREA' || e.target.tagName === 'INPUT') return; if (settingsOpen() || bulbOpen()) return; if (L.keys) L.keys(e); if ((e.key === ' ' || e.key === 'Enter' || e.key === 'ArrowRight') && e.target.tagName !== 'BUTTON') { e.preventDefault(); skip?.(); } },
     update(dt) {
       film.update(dt);
       for (const s of film.sprites) if (s.orbit) {

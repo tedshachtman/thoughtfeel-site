@@ -72,3 +72,4 @@ async function boot() {
 }
 boot();
 window.GAME = { state, reset, robot };
+import('./parts/bulb.mjs').then((m) => { window.GAME.learn = m.bulbLearn; });
