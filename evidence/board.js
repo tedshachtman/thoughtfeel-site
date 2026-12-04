@@ -2,6 +2,7 @@ import { slides } from './deck.js';
 import { renderBoard, updateTimer } from './view.js';
 import { connect, send } from './transport.js';
 import { assets } from './assets.js';
+import { voice } from './voice.js';
 
 const stage = document.querySelector('#stage');
 const overlay = document.querySelector('#connect');
@@ -20,8 +21,53 @@ function chooseRoom() {
 }
 const room = chooseRoom();
 const remaining = () => deadline === null ? pausedMs : Math.max(0, deadline - Date.now());
+
+// The voice: each narrated step plays once on Next; Repeat plays it again from the start.
+const player = new Audio();
+player.preload = 'auto';
+if (new URLSearchParams(location.search).has('muted')) player.muted = true;
+const soundHint = document.querySelector('#sound');
+let voiceTimer = null, blocked = false, swallowClick = false;
+const line = () => voice[slide + '-' + step];
+function voiceState() {
+  const v = line();
+  return {has: !!v?.src, playing: !player.paused && !player.ended, paused: player.paused && player.currentTime > 0 && !player.ended,
+    done: player.ended, blocked, at: Math.round(player.currentTime * 10) / 10, dur: v?.dur ?? 0};
+}
+function stopVoice() {
+  clearTimeout(voiceTimer);
+  player.pause();
+  player.removeAttribute('src');
+  player.load();
+}
+function playVoice(delay = 0) {
+  stopVoice();
+  const v = line();
+  if (!v?.src) { publish(); return; }
+  const target = slide + '-' + step;
+  voiceTimer = setTimeout(() => {
+    if (slide + '-' + step !== target) return;
+    player.src = v.src;
+    player.currentTime = 0;
+    player.play().then(() => { blocked = false; soundHint.hidden = true; }).catch(error => {
+      if (error.name === 'NotAllowedError') { blocked = true; soundHint.hidden = false; }
+      publish();
+    });
+  }, delay);
+}
+for (const type of ['play', 'pause', 'ended']) player.addEventListener(type, () => publish());
+function unlock(event) {
+  if (!blocked) return;
+  if (event.type === 'pointerdown') swallowClick = true; // this click only turns the sound on
+  blocked = false;
+  soundHint.hidden = true;
+  playVoice();
+}
+addEventListener('pointerdown', unlock, true);
+addEventListener('keydown', unlock, true);
+
 function publish(ack) {
-  send({ack,state:{slide,step,timer:{running:deadline !== null && remaining() > 0,remainingMs:remaining()}}});
+  send({ack,state:{slide,step,timer:{running:deadline !== null && remaining() > 0,remainingMs:remaining()},voice:voiceState()}});
 }
 function paintTimer() {
   if (deadline !== null && remaining() === 0) {
@@ -46,15 +92,25 @@ function go(s,k,animate=false) {
 }
 function apply(m) {
   switch (m.cmd) {
-    case 'next':
+    case 'next': {
+      const before = slide + '-' + step;
       if (step+1 < slides[slide].steps.length) go(slide,step+1,true);
       else if (slide+1 < slides.length) go(slide+1,0,true);
+      if (slide + '-' + step !== before) playVoice(350);
       break;
+    }
     case 'back':
+      stopVoice();
       if (step) go(slide,step-1);
       else if (slide) go(slide-1,slides[slide-1].steps.length-1);
       break;
-    case 'goto': go(m.slide,m.step ?? 0); break;
+    case 'goto': stopVoice(); go(m.slide,m.step ?? 0); break;
+    case 'repeat': playVoice(); break;
+    case 'pause':
+      if (!player.paused) player.pause();
+      else if (player.currentTime > 0 && !player.ended) player.play().catch(() => {});
+      else playVoice();
+      break;
     case 'timer':
       if (slide !== 7) break;
       if (m.action === 'start' && deadline === null && pausedMs > 0) deadline = Date.now()+pausedMs;
@@ -104,9 +160,12 @@ addEventListener('keydown',event=>{
     return;
   }
   const cmd=['arrowright',' ','pagedown','enter'].includes(key) ? 'next' : ['arrowleft','pageup'].includes(key) ? 'back' : '';
-  if(cmd){event.preventDefault();apply({cmd});}
+  if(cmd){event.preventDefault();apply({cmd});return;}
+  if (key==='r') apply({cmd:'repeat'});
+  if (key==='p') apply({cmd:'pause'});
 });
 stage.addEventListener('click',event=>{
+  if (swallowClick) { swallowClick = false; return; }
   const bounds=stage.getBoundingClientRect();
   apply({cmd:event.clientX < bounds.left+bounds.width/3 ? 'back' : 'next'});
 });

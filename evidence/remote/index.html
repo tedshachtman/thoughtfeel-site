@@ -26,7 +26,15 @@
   </header>
   <aside id="banner" role="status">Connecting to board…</aside>
   <div id="content" tabindex="-1">
-    <section id="scriptPanel"><p id="script"></p></section>
+    <details id="card"><summary>This lesson</summary>
+      <p><b>Point.</b> <span id="cardPoint"></span></p>
+      <p><b>They'll likely confuse.</b> <span id="cardConfusion"></span></p>
+      <p><b>Listen for.</b> <span id="cardListen"></span></p>
+    </details>
+    <section id="scriptPanel">
+      <div id="sayBlock"><p class="eyebrow" id="sayLabel">Voice</p><p id="say"></p></div>
+      <div id="liveBlock"><p class="eyebrow">You</p><p id="script"></p></div>
+    </section>
     <section id="timer" hidden>
       <div class="timer-row"><h2>Writing time</h2><output id="clock">6:00</output></div>
       <div class="timer-actions"><button id="toggleTimer">Start</button><button id="add">+1 min</button><button id="reset">Reset</button></div>
@@ -34,6 +42,7 @@
     <section id="prompts" hidden><h2>Conferring prompts</h2><div id="promptCards"></div></section>
     <aside id="preview" hidden><span class="eyebrow">Up next</span><p id="upcoming"></p></aside>
   </div>
+  <div id="voicebar" aria-label="Voice controls"><button id="repeat" class="voice">↻ Repeat</button><button id="pause" class="voice">❚❚ Pause</button><span id="voiceStatus" role="status"></span></div>
   <nav aria-label="Board controls"><button id="back"><span aria-hidden="true">←</span> Back</button><button id="next">Next <span aria-hidden="true">→</span></button></nav>
 </main>
 <dialog id="menu"><form method="dialog">

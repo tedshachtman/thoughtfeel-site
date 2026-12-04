@@ -4,3 +4,5 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#171b2b;fon
 #ready{width:6px;height:6px;border-radius:50%;background:#d5a24c}#ready.loaded{background:#a9e3b2}
 #connect{width:min(26rem,80vw);box-sizing:border-box;text-align:center;background:#fff4d9;color:#262236;border:3px solid #624f48;padding:1.4rem 2rem;border-radius:10px}
 #connect::backdrop{background:#151829dd}#connect h1{margin:.25rem 0}#connect p{margin:0 auto 1rem}#qr svg{height:160px;width:160px}#room,#phone{display:block;margin:.5rem 0}#room{font-size:2.3rem;letter-spacing:.18em}#phone{color:#404468}#dismiss{font:inherit;font-weight:bold;background:#293a45;color:white;border:none;border-radius:5px;padding:.7em 1.6em;cursor:pointer}
+
+#sound{position:fixed;left:50%;top:1.2vh;transform:translateX(-50%);margin:0;background:#fff4d9;color:#262236;border:2px solid #624f48;border-radius:8px;padding:.5em 1.1em;font:bold 18px/1.3 'Atkinson Hyperlegible',sans-serif;z-index:5;pointer-events:none}

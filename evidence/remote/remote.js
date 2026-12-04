@@ -1,5 +1,6 @@
 import { slides, prompts } from '../deck.js';
 import { connect, send } from '../transport.js';
+import { card, voice } from '../voice.js';
 
 const $ = id => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -19,12 +20,15 @@ if (!/^[A-Z]{4}$/.test(room)) {
 function startRemote() {
   const cacheKey = 'evidence.last.' + room;
   let state, receivedAt, heardAt = -Infinity, command, commandTimeout, wakeLock;
-  let online = false, verified = false, syncId;
+  let online = false, verified = false, syncId, cardAuto = true;
   $('remote').hidden = false;
   $('position').textContent = 'Room ' + room;
   for (const [index, slide] of slides.entries()) {
     $('slideSelect').add(new Option((index + 1) + ' · ' + slide.name, String(index)));
   }
+  $('cardPoint').textContent = card.point;
+  $('cardConfusion').textContent = card.confusion;
+  $('cardListen').textContent = card.listen;
   for (const [title, body] of prompts) {
     const details = document.createElement('details');
     const summary = document.createElement('summary');
@@ -47,18 +51,40 @@ function startRemote() {
     if (changed) {
       $('position').textContent = 'Slide ' + (slide + 1) + ' of ' + slides.length + ' · Step ' + (step + 1) + ' of ' + slides[slide].steps.length;
       $('name').textContent = slides[slide].name;
-      $('script').textContent = slides[slide].steps[step];
+      const line = voice[slide + '-' + step] ?? {say: '', live: slides[slide].steps[step]};
+      $('say').textContent = line.say;
+      $('script').textContent = line.live;
+      if (slide === 0) $('card').open = true;
+      else if (cardAuto) $('card').open = false;
+      cardAuto = slide === 0;
       $('timer').hidden = slide !== 7;
       $('prompts').hidden = slide !== 7;
-      let upcoming = slides[slide].steps[step + 1] ?? slides[slide + 1]?.steps[0];
-      if (upcoming === '' && slide === 6) upcoming = prompts[0].join(': ');
+      const nextId = slides[slide].steps[step + 1] !== undefined ? slide + '-' + (step + 1) : slide + 1 + '-0';
+      const nextLine = voice[nextId];
+      let upcoming = nextLine ? (nextLine.say ? 'Voice: ' + nextLine.say : nextLine.live ? 'You: ' + nextLine.live : '') : '';
+      if (!upcoming && slide === 6) upcoming = prompts[0].join(': ');
       $('preview').hidden = !upcoming;
       $('upcoming').textContent = upcoming || '';
       $('content').scrollTop = 0;
     }
     $('toggleTimer').textContent = timer.running ? 'Pause' : 'Start';
+    drawVoice();
     drawTime();
     controls();
+  }
+  function drawVoice() {
+    const v = state?.voice ?? {};
+    const line = state && voice[state.slide + '-' + state.step];
+    $('voicebar').dataset.has = String(!!v.has);
+    $('scriptPanel').classList.toggle('speaking', !!v.playing);
+    $('remote').classList.toggle('blocked', !!v.blocked);
+    $('pause').textContent = v.playing ? '❚❚ Pause' : v.paused ? '▶ Resume' : '▶ Play';
+    $('voiceStatus').textContent = !v.has ? (line?.live ? 'Your turn' : '')
+      : v.blocked ? 'Click the board once for sound'
+      : v.playing ? 'Voice playing'
+      : v.paused ? 'Paused'
+      : v.done ? (line?.live ? 'Your turn' : 'Done')
+      : 'Press Play';
   }
   function drawTime() {
     if (!state || state.slide !== 7) return;
@@ -77,6 +103,7 @@ function startRemote() {
     $('back').disabled = locked || (state.slide === 0 && state.step === 0);
     $('next').disabled = locked || (state.slide === slides.length - 1 && state.step === slides.at(-1).steps.length - 1);
     $('jump').disabled = $('go').disabled = $('reset').disabled = $('add').disabled = locked;
+    $('repeat').disabled = $('pause').disabled = locked || !state.voice?.has;
     $('toggleTimer').disabled = locked || (!state.timer.running && state.timer.remainingMs <= 0);
   }
   function askForState() { syncId = send({cmd:'sync'}); }
@@ -129,6 +156,8 @@ function startRemote() {
     issue({ cmd:'goto', slide:Number($('slideSelect').value), step:Number($('stepSelect').value) });
   };
   $('next').onclick = () => issue({cmd:'next'});
+  $('repeat').onclick = () => issue({cmd:'repeat'});
+  $('pause').onclick = () => issue({cmd:'pause'});
   $('back').onclick = () => issue({cmd:'back'});
   $('toggleTimer').onclick = () => issue({cmd:'timer', action:state.timer.running ? 'pause' : 'start'});
   $('add').onclick = () => issue({cmd:'timer', action:'add', seconds:60});
