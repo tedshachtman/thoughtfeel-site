@@ -22,7 +22,7 @@ export const STRATS = {
   run: { name: 'Run it in your head', tag: 'play it forward',
     why: 'If you play it forward before you answer, an answer that can\'t be true shows itself.',
     how: ['Start with what there is.', 'Do the thing to it, slowly, in your head.', 'Look at what is left. Is it more than you started with, or less? About how much?'] },
-  same: { name: 'Same story?', tag: 'match the parts',
+  same: { name: 'Same story?', tag: 'what an analogy is',
     why: 'A story you already know has the same parts as the new problem. Match the parts and it does the thinking with you.',
     how: ['Don\'t look in the story for the answer. It isn\'t in there.', 'Take one part of the story and find the part here that does the same job.', 'Do that for every part. Then say what the story says, about your problem.'] },
   why: { name: 'Stop and say why', tag: 'after each step',

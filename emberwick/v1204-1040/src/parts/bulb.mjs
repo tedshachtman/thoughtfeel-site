@@ -18,7 +18,7 @@ import { rich } from '../content/kit.mjs';
 import { fillIn, words, lineIn, tiles, unheard } from './make.mjs';
 import { STRATS, LEARN, KEEP, KEEPDO, keepLine, fracTerms } from '../content/strategies.mjs';
 
-let host = null, btn = null, shade = null, card = null, base = null, over = null, lastKey = '', isOpen = false, chosen = null, token = 0;
+let host = null, btn = null, shade = null, card = null, base = null, over = null, lastKey = '', isOpen = false, chosen = null, token = 0, backText = 'Back to the story', onClose = null;
 const ICON = '<svg viewBox="0 0 48 48" width="46" height="46" aria-hidden="true"><path d="M24 5c-8 0-14 6-14 13.500c0 5 2.600 8.400 5.400 11.200 1.600 1.600 2.600 3.400 2.600 5.300h12c0-1.900 1-3.700 2.600-5.300C35.400 26.900 38 23.500 38 18.500 38 11 32 5 24 5z" fill="#ffd98a" stroke="#7a4a10" stroke-width="2.400" stroke-linejoin="round"/><path d="M18.500 39h11M20 43h8" stroke="#7a4a10" stroke-width="2.800" stroke-linecap="round"/><path d="M20 26l4-7 4 7" fill="none" stroke="#7a4a10" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
 const rec = (id) => { const S = state(); S.strat ||= {}; return (S.strat[id] ||= { seen: 0, opened: 0, used: 0, learned: 0, row: 0, best: 0, level: 1 }); };
@@ -65,8 +65,8 @@ export function setTip(tip, { engine = false, quiet = false } = {}) {
 }
 export const bulbOpen = () => isOpen;
 // a strategy's own lesson, opened by name (the strategies shelf, and tests)
-export function bulbLearn(id) {
-  if (!LEARN[id] || isOpen) return; mount();
+export function bulbLearn(id, { back = 'Back', done = null } = {}) {
+  if (!LEARN[id] || isOpen) return; mount(); backText = back; onClose = done;
   isOpen = true; token++; document.documentElement.classList.add('bulb-open');
   shade = el('div', { class: 'bulbshade' }); card = el('div', { class: 'bulbcard', role: 'dialog', 'aria-label': STRATS[id].name });
   host.append(shade, card); btn.classList.add('hide');
@@ -88,6 +88,7 @@ function hide() {
   isOpen = false; token++; document.documentElement.classList.remove('bulb-open');
   shade?.remove(); card?.remove(); shade = card = null;
   btn?.classList.toggle('hide', !(over || base));
+  const f = onClose; onClose = null; backText = 'Back to the story'; f?.();
 }
 const kick = (t) => el('div', { class: 'bkick', text: t });
 const B = (text, on, cls = 'btn small') => el('button', { class: cls, type: 'button', text, onclick: () => { sfx.tap(); on(); } });
@@ -100,7 +101,7 @@ function viewTip(tip) {
     tip.ways.length ? el('div', { class: 'bsub', text: 'Ways to do it. Pick one:' }) : null,
     el('div', { class: 'bways' }, tip.ways.map((w) => { const S = STRATS[w.id], r = rec(w.id); return el('button', { class: 'bway', type: 'button', onclick: () => { sfx.pick(); viewWay(tip, w); } },
       el('b', { text: S.name }), el('span', { text: S.tag }), el('i', { text: r.used ? `used ${times(r.used)}` : r.opened ? `opened ${times(r.opened)}` : 'new' })); })),
-    foot(B('Back to the story', hide, 'ghost dark')));
+    foot(B(backText, hide, 'ghost dark')));
 }
 
 function viewWay(tip, w, fresh = false) {
@@ -125,7 +126,7 @@ function viewWay(tip, w, fresh = false) {
     el('div', { class: 'bbox' }, el('b', { text: 'Right now' }), el('div', { html: rich(w.now || tip.text) })), pic,
     el('div', { class: 'bhow' }, el('b', { text: 'How to do it' }), el('ol', {}, S.how.map((h) => el('li', { html: rich(h) })))),
     el('div', { class: 'bwhy', html: '<b>Why it works.</b> ' + rich(S.why) }),
-    foot(many ? B('Other ways', () => viewTip(tip), 'ghost dark') : null, B('Back to the story', hide, 'ghost dark'), el('span', { class: 'sp' }), act, lesson));
+    foot(many ? B('Other ways', () => viewTip(tip), 'ghost dark') : null, B(backText, hide, 'ghost dark'), el('span', { class: 'sp' }), act, lesson));
 }
 
 // the move, done on this moment: said or typed in the kid's own words. This is what counts as a use when there is nothing to cover.
@@ -136,7 +137,7 @@ async function doHere(tip, w) {
   const k = rec(w.id); k.used++; save(); log('tip', { way: w.id, here: 1, said: String(r.resp).slice(0, 200) }); sfx.relight?.();
   sheet(false, kick(S.name), el('div', { class: 'bask', html: `That is the move, done. You have used <b>${S.name}</b> ${times(k.used)}.` }),
     el('div', { class: 'bbox' }, el('b', { text: 'What you said' }), el('div', { text: String(r.resp) })),
-    foot(el('span', { class: 'sp' }), B('Back to the story', hide)));
+    foot(el('span', { class: 'sp' }), B(backText, hide)));
 }
 
 // an answer made on the bulb's card. Resolves { resp, ok } when the kid presses the button.
@@ -159,7 +160,7 @@ function made({ head, lead = null, ask, widget, button = 'Check', cover = false,
     sheet(cover, kick(head), lead ? el('div', { class: 'blead', html: rich(lead) }) : null, el('div', { class: 'bask', html: rich(ask) }), pic,
       story ? el('div', { class: 'mstory', html: '<b>The same story, in another place</b>' + rich(story) }) : null,
       note ? el('div', { class: 'bnote', html: rich(note) }) : null, widget?.el,
-      foot(B('Back to the story', () => { document.removeEventListener('keydown', enter, true); widget?.dispose?.(); hide(); }, 'ghost dark'), el('span', { class: 'sp' }), go));
+      foot(B(backText, () => { document.removeEventListener('keydown', enter, true); widget?.dispose?.(); hide(); }, 'ghost dark'), el('span', { class: 'sp' }), go));
     ready(); setTimeout(() => widget?.focus?.(), 80);
   });
 }
@@ -177,7 +178,7 @@ async function test(tip, w) {
   await pause(500); if (!alive(my)) return;
   sheet(r.ok, kick(S.name), el('div', { class: 'bask', html: r.ok ? `It held. You have used <b>${S.name}</b> ${times(rec(w.id).used)}.` : 'It slipped. That happens, and it is what the move is for.' }),
     r.ok ? null : el('div', { class: 'bbox' }, el('b', { text: 'What it said' }), el('div', { html: rich(tip.text) })),
-    foot(r.ok ? null : B('Do the move again', () => viewWay(tip, w), 'ghost dark'), LEARN[w.id] ? B(rec(w.id).learned ? 'Practice it' : 'Teach me how', () => learn(w.id, tip), 'ghost dark') : null, el('span', { class: 'sp' }), B('Back to the story', hide)));
+    foot(r.ok ? null : B('Do the move again', () => viewWay(tip, w), 'ghost dark'), LEARN[w.id] ? B(rec(w.id).learned ? 'Practice it' : 'Teach me how', () => learn(w.id, tip), 'ghost dark') : null, el('span', { class: 'sp' }), B(backText, hide)));
 }
 
 // one step of a strategy's own lesson, asked until it is right: a hint story after a miss, a plainer line after two
@@ -202,7 +203,7 @@ async function learn(id, tip) {
       const st = steps[i], head = `${S.name} · ${i + 1} of ${steps.length}`;
       if (st.tell) {
         const pic = st.show ? lineIn(frs(st.show), { ticks: st.ticks || 0, shown: true }) : null;
-        await new Promise((res) => sheet(false, kick(head), el('div', { class: 'btell', html: rich(st.tell) }), pic?.el, foot(B('Back to the story', hide, 'ghost dark'), el('span', { class: 'sp' }), B('Next', res))));
+        await new Promise((res) => sheet(false, kick(head), el('div', { class: 'btell', html: rich(st.tell) }), pic?.el, foot(B(backText, hide, 'ghost dark'), el('span', { class: 'sp' }), B('Next', res))));
       } else if (st.fill) { if (!await askStep(head, st, () => fillIn(st.fill))) return; }
       else if (st.line) { if (!await askStep(head, st, () => lineIn(frs(st.line), { ticks: st.ticks || 0, cut: !!st.cut }))) return; }
       else if ('words' in st) { if (!await askStep(head, { ...st, button: 'I said it' }, () => wordsWidget(st.words, st.min))) return; }
@@ -247,7 +248,7 @@ async function rounds(id, tip) {
       el('div', { class: 'bask', html: res.ok ? `It held. ${r.row} in a row.${r.best > r.row ? ` Your best is ${r.best}.` : ''}${up}` : 'It slipped.' }),
       res.ok ? null : el('div', { class: 'bbox' }, el('b', { text: 'What it said' }), el('div', { html: rich(L.line) })), res.ok ? null : el('div', { class: 'bnote', text: D.slip }),
       el('div', { class: 'bcount', text: counts(id) }),
-      foot(B('Back to the story', () => { resolve(false); hide(); }, 'ghost dark'), tip ? B('Other ways', () => { resolve(false); viewTip(tip); }, 'ghost dark') : null, el('span', { class: 'sp' }), B('One more', () => resolve(true)))));
+      foot(B(backText, () => { resolve(false); hide(); }, 'ghost dark'), tip ? B('Other ways', () => { resolve(false); viewTip(tip); }, 'ghost dark') : null, el('span', { class: 'sp' }), B('One more', () => resolve(true)))));
     if (!more || !alive(my)) return;
   }
 }

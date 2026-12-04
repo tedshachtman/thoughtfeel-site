@@ -8,6 +8,8 @@ import { state, flag, reset, param, now } from './core/save.mjs';
 import { robot } from './core/robot.mjs';
 import { parse } from './film/script.mjs';
 import { lesson } from './film/lesson.mjs';
+import { bulbLearn } from './parts/bulb.mjs';
+import { STRATS, LEARN } from './content/strategies.mjs';
 
 addEventListener('pointerdown', unlock, { once: false });
 addEventListener('keydown', unlock, { once: false });
@@ -38,7 +40,8 @@ function title(script) {
         el('p', { class: 'soft', html: 'You will <b>type or say</b> your answers. Nothing here is graded.' }),
         el('div', { class: 'row' }, el('button', { class: 'btn', text: 'Begin', onclick: () => { sfx.tap(); play(); } })),
         el('div', { class: 'jump' }, el('span', { text: 'Or start at a part:' }),
-          parts.map((p, i) => el('a', { href: `?at=${p.name}`, text: `${i + 1}. ${p.label}` }))))));
+          parts.map((p, i) => el('a', { href: `?at=${p.name}`, text: `${i + 1}. ${p.label}` }))),
+        el('div', { class: 'jump' }, el('a', { href: '?learn', text: 'The strategy lessons, one at a time' })))));
     },
     draw: backdrop,
   };
@@ -63,12 +66,35 @@ function ending() {
   };
 }
 
+// the strategy lessons by themselves (Ted, 12/4: "give me a link directly to the analogy lesson").
+//   ?learn          the shelf: every strategy's own lesson
+//   ?learn=same     that one lesson, straight away
+const ORDER = ['same', 'run', 'picture', 'say', 'story', 'bubble', 'predict', 'why', 'close', 'explain', 'rule', 'amount', 'cause', 'learning'].filter((k) => LEARN[k]);
+function shelf() {
+  return {
+    enter(root) {
+      const done = (k) => (state().strat?.[k]?.learned ? 'done once' : `${LEARN[k].length} steps`);
+      root.append(el('div', { class: 'solo-end' }, el('div', { class: 'card wide' },
+        el('div', { class: 'kick', text: 'Emberwick · the strategy lessons' }),
+        el('h2', { text: 'What should I be doing?' }),
+        el('p', { class: 'soft', text: 'One lesson for each strategy. In the game, a light bulb opens the one that fits the step you are on.' }),
+        el('div', { class: 'shelf' }, ORDER.map((k) => el('a', { class: 'sbook', href: `?learn=${k}` }, el('b', { text: STRATS[k].name }), el('span', { text: `${STRATS[k].tag} · ${done(k)}` })))),
+        el('div', { class: 'jump' }, el('a', { href: location.pathname, text: 'The Crossing, the whole evening' })))));
+    },
+    draw: backdrop,
+  };
+}
+function oneLesson(k) {
+  return { enter() { setTimeout(() => bulbLearn(k, { back: 'All the lessons', done: () => { location.href = location.pathname + '?learn'; } }), 250); }, draw: backdrop };
+}
+
 async function boot() {
   if (flag('reset')) reset();
   document.documentElement.classList.add('solo');
   await document.fonts.ready.catch(() => {});
   const [text] = await Promise.all([fetch(`src/content/lessons/${id}.txt`, { cache: 'no-store' }).then((x) => x.text()), load(['ferry-landing', 'lantern'])]);
-  if (param('at')) play(); else go(() => title(parse(text)), { fade: false });
+  if (flag('learn')) go(() => (LEARN[param('learn')] ? oneLesson(param('learn')) : shelf()), { fade: false });
+  else if (param('at')) play(); else go(() => title(parse(text)), { fade: false });
 }
 boot();
 window.GAME = { state, reset, robot };
