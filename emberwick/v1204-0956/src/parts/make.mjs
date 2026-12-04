@@ -112,7 +112,8 @@ export function tiles(lines, bank = [], seed = 1) {
     if (last < line.length) row.appendChild(el('span', { html: rich(line.slice(last)) }));
     return row;
   });
-  const chips = R.shuffle([...slots.map((s) => s.ans), ...bank]).map((t) => {
+  const mine = slots.map((s) => s.ans), extra = [...new Set(bank)].filter((t) => !mine.includes(t));   // a tile that doesn't belong is offered once
+  const chips = R.shuffle([...mine, ...extra]).map((t) => {
     const c = { text: t, slot: null };
     c.el = el('button', { class: 'tchip', type: 'button', html: rich(t), onclick: () => {
       if (locked) return; sfx.pick();

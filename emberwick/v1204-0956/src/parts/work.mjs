@@ -72,7 +72,7 @@ export async function work(me, { kicker = '', op = '−', faded = 0, why = false
   let P = gen(op, hard, R);
   if (!host) { host = layer('asking'); host.appendChild(el('div', { class: 'shade' })); }
   host.querySelectorAll('.page').forEach((n) => n.remove());
-  const pg = el('div', { class: 'page wide work' }); host.appendChild(pg); sfx.page();
+  const pg = el('div', { class: 'page wide wk' }); host.appendChild(pg); sfx.page();
   const head = el('div', { class: 'kicker' }, el('span', { class: 'dot' }), el('span', { text: kicker }));
   const prob = el('div', { class: 'wprob' }), lines = el('div', { class: 'wsteps' }), story = el('div', { class: 'wstory hide' }), nowEl = el('div', { class: 'wnow' });
   pg.append(head, prob, story, lines, nowEl);

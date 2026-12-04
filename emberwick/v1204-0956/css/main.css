@@ -507,8 +507,8 @@ body:has(.talk) .spot { pointer-events: none; }
 .make.low .mq { font-size: 31px; margin-bottom: 4px; }
 .make .msub { font-size: 25px; color: var(--ink-soft); margin: -2px 0 10px; }
 .make.low .msub { font-size: 23px; margin-bottom: 4px; }
-.make .mstory, .work .wstory { margin: 8px 0 14px; padding: 14px 20px; border-radius: 16px; background: #efe3f7; border-left: 8px solid var(--story); font-size: 28px; line-height: 1.36; color: #33224d; }
-.make .mstory b:first-child, .work .wstory b:first-child { display: block; font: 700 19px var(--sans); letter-spacing: 1.2px; text-transform: uppercase; color: var(--story); margin-bottom: 4px; }
+.make .mstory, .wk .wstory { margin: 8px 0 14px; padding: 14px 20px; border-radius: 16px; background: #efe3f7; border-left: 8px solid var(--story); font-size: 28px; line-height: 1.36; color: #33224d; }
+.make .mstory b:first-child, .wk .wstory b:first-child { display: block; font: 700 19px var(--sans); letter-spacing: 1.2px; text-transform: uppercase; color: var(--story); margin-bottom: 4px; }
 .make .mstory p { margin: 10px 0 0; padding-top: 10px; border-top: 2px solid rgba(122,79,181,.25); font-size: 28px; color: #33224d; }
 .make .mstory u { white-space: nowrap; font-weight: 700; text-decoration: underline; text-decoration-color: var(--story); text-decoration-thickness: 4px; text-underline-offset: 7px; }
 .mfoot { display: flex; align-items: center; justify-content: flex-end; gap: 18px; margin-top: 14px; }
@@ -558,22 +558,22 @@ body:has(.talk) .spot { pointer-events: none; }
 .tchip { padding: 10px 20px; border-radius: 14px; border: 0; background: linear-gradient(#fff, #f1e3bf); box-shadow: 0 3px 0 #b9a67c, inset 0 0 0 2px #cdb98c; font: 700 28px/1.25 var(--sans); color: var(--ink); cursor: pointer; }
 .tchip.used { opacity: .28; box-shadow: inset 0 0 0 2px #cdb98c; }
 /* the fraction page (parts/work.mjs) */
-.page.work { top: 24px; transform: translateX(-50%); width: 1240px; max-height: 852px; padding: 26px 46px 24px; }
-.work .wprob { font: 700 64px var(--sans); text-align: center; color: var(--ink); margin: 2px 0 10px; }
-.work .wprob.words { font: 600 34px/1.35 var(--serif); text-align: left; }
-.work .wsteps { display: grid; gap: 8px; margin-bottom: 10px; }
-.work .wline { padding: 10px 20px; border-radius: 14px; font: 600 31px/1.4 var(--sans); color: var(--ink); background: #fff6df; box-shadow: inset 0 0 0 2px #e3d2a4; white-space: pre-wrap; animation: fade .5s both; }
-.work .wline.mine { background: #e9f7ee; box-shadow: inset 0 0 0 2px #9fd3b5; }
-.work .wline.why { font-size: 26px; font-weight: 500; }
-.work .wstory span { display: inline; }
-.work .wstory span.now { background: #fff; border-radius: 8px; box-shadow: 0 0 0 4px #fff, 0 0 0 6px var(--story); }
-.work .wstory span.later { opacity: .45; }
-.work .wsay { font: 600 30px/1.38 var(--serif); color: var(--ink); margin: 8px 0 8px; }
-.work .wsay.coach { padding: 14px 20px; border-radius: 16px; background: #fff6df; }
-.work .wsay.good { color: var(--good); font-size: 36px; text-align: center; }
-.work .pic { max-width: 900px; margin: 0 auto; }
-.work .pic text { font: 700 26px var(--sans); fill: #2a2140; }
-.work .trow { font-size: 29px; }
+.page.wk { top: 24px; transform: translateX(-50%); width: 1240px; max-height: 852px; padding: 26px 46px 24px; }
+.wk .wprob { font: 700 64px var(--sans); text-align: center; color: var(--ink); margin: 2px 0 10px; }
+.wk .wprob.words { font: 600 34px/1.35 var(--serif); text-align: left; }
+.wk .wsteps { display: grid; gap: 8px; margin-bottom: 10px; }
+.wk .wline { padding: 10px 20px; border-radius: 14px; font: 600 31px/1.4 var(--sans); color: var(--ink); background: #fff6df; box-shadow: inset 0 0 0 2px #e3d2a4; white-space: pre-wrap; animation: fade .5s both; }
+.wk .wline.mine { background: #e9f7ee; box-shadow: inset 0 0 0 2px #9fd3b5; }
+.wk .wline.why { font-size: 26px; font-weight: 500; }
+.wk .wstory span { display: inline; }
+.wk .wstory span.now { background: #fff; border-radius: 8px; box-shadow: 0 0 0 4px #fff, 0 0 0 6px var(--story); }
+.wk .wstory span.later { opacity: .45; }
+.wk .wsay { font: 600 30px/1.38 var(--serif); color: var(--ink); margin: 8px 0 8px; }
+.wk .wsay.coach { padding: 14px 20px; border-radius: 16px; background: #fff6df; }
+.wk .wsay.good { color: var(--good); font-size: 36px; text-align: center; }
+.wk .pic { max-width: 900px; margin: 0 auto; }
+.wk .pic text { font: 700 26px var(--sans); fill: #2a2140; }
+.wk .trow { font-size: 29px; }
 .bookleft .point.heard { cursor: default; text-align: left; }
 .bookleft .point.heard.sel i { color: #fff; }
 /* the end card of a lesson put up by itself for testing */
@@ -600,3 +600,11 @@ body:has(.talk) .spot { pointer-events: none; }
 .touch .make.low .npad { grid-template-columns: repeat(6, 84px); }
 .touch .make.low .npad button { width: 84px; height: 62px; }
 .touch .make.low .npad button.bk { width: 84px; padding: 0; font-size: 22px; }
+
+/* the problem page: number keys beside the blanks, and a smaller problem once the story is open, so nothing scrolls away */
+.wk .fillwrap { flex-direction: row; justify-content: center; gap: 44px; }
+.wk .npad { display: grid; grid-template-columns: repeat(6, 70px); gap: 8px; flex: none; }
+.wk .npad button.bk { width: 70px; padding: 0; font-size: 21px; }
+.touch .wk .npad { grid-template-columns: repeat(6, 88px); } .touch .wk .npad button, .touch .wk .npad button.bk { width: 88px; height: 72px; }
+.wk:has(.wstory:not(.hide)) .wprob:not(.words) { font-size: 40px; margin: 0 0 6px; }
+.wk:has(.wstory:not(.hide)) .wprob.words { font-size: 28px; }
