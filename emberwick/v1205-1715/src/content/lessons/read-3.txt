@@ -1,0 +1,93 @@
+LESSON read-3
+TITLE Stop Where It Matters
+MENTOR wren
+ART company-library page-cave-1 page-cave-2 page-cave-3 page-cave-4
+
+# How am I supposed to read? Lesson 3: the three places a reader stops inside a part.
+#   sense   Does this make sense? A line that does not fit: find the spot, reread, think, read on
+#   why     Stop and say why: at a key fact with a reason behind it, about once a part. It takes longer, and it is worth it.
+#   movie   Make the movie: only for words that describe something you could see
+#   drill   "What do you do here?" on places in the cave article, mixed, nothing named first
+#   shut    the whole cave article, with the book closed
+
+PART sense | Does this make sense?
+SHOT company-library still cam=900,430,1.16 bars=1 dark=.4 fade=1.2
+ILLUS craft
+MOTHS 4
+CAM to=800,450,1 in=5 e=soft nowait
+ENTER wren from=left at=250,880 h=540 pose=base in=1.8
+SAY wren pose=talk | A reader who keeps a lot does not read at one speed. That reader stops, in three kinds of places. Here is the first.
+DO slip s1 at=900,240 w=500 size=30 rot=-1 | The pond froze solid in January.
+DO slip s2 at=1020,420 w=540 size=30 rot=1 | All month, the ducks swam across it every morning.
+SAY wren pose=think | Most readers go straight past that. Something is wrong, though. Ducks do not swim across ice.
+DO shake s2
+SAY wren pose=talk | A line that does not fit. When you meet one, do not push on. Ask: does this make sense?
+SAY wren pose=base | Then there is a fix, in order. Find the spot. Reread just that part. Think about what you already know. Then read on, because the next lines often clear it up.
+SAY wren pose=point | A line that does not fit is not the same as a new word. Every word in it may be easy. It is the meaning that does not fit.
+DO clear
+SAY wren pose=book | Here is the last part of the cave article. One line in it will seem not to fit.
+ARTICLE art.cave quiet
+SECTION 4
+MOVE sense teach stage=0 part=4
+
+PART why | Stop and say why
+SHOT company-library still cam=800,450,1 dark=.4 fade=.6
+ILLUS craft
+MOTHS 4
+ENTER wren at=250,880 h=540 pose=base in=.4
+SAY wren pose=talk | The second place to stop: a key fact that has a reason behind it. Stop there, and say why, starting with "because".
+SAY wren pose=base | Ines the clockmaker teaches this one, too. In a long reading, you do not say why after every line. You pick the key fact. About once a part.
+SAY wren pose=point | It takes longer than reading straight through. That is the cost, and it is worth paying. A fact with its reason is much harder to lose than a fact alone.
+DO slip g at=880,250 w=520 size=28 rot=-1 | A gist is about the whole part.
+DO slip y at=1020,430 w=520 size=28 rot=1 tint=gold | A why is about one fact.
+SAY wren pose=talk | A gist and a why are easy to mix up. A gist is about the whole part. A why is about one fact in it.
+DO clear
+ARTICLE art.cave quiet
+MOVE why teach stage=0 part=4
+
+PART movie | Make the movie
+SHOT company-library still cam=800,450,1 dark=.4 fade=.6
+ILLUS craft
+MOTHS 4
+ENTER wren at=250,880 h=540 pose=base in=.4
+SAY wren pose=talk | The third place to stop: words that describe something you could see. There, make the movie of it in your head.
+DO slip a at=900,230 w=560 size=28 rot=-1 tint=gold | A drop of water hangs from the roof. It leaves a speck of stone behind.
+SAY wren pose=base | A drop, a roof, a speck of stone. You could film that. So make the movie: what is there first, and what happens to it.
+DO slip b at=1020,440 w=520 size=28 rot=1 tint=blue | A fair trade leaves both people better off.
+SAY wren pose=think | You could not film that one. "Fair" and "better off" have nothing to look at. A movie only works for things you could see.
+SAY wren pose=talk | For the rest, you gist it, or you build a concept bubble. Hesper teaches that at the pond.
+SAY wren pose=base | People are different here. For some people no picture comes at all. Then say it in words: first this, then that. That works too.
+DO clear
+ARTICLE art.cave quiet
+MOVE movie teach stage=0 part=4
+
+PART drill | What do you do here?
+SHOT company-library still cam=800,450,1 dark=.4 fade=.6
+ILLUS craft
+MOTHS 4
+ENTER wren at=250,880 h=540 pose=base in=.4
+SAY wren pose=talk | Knowing a move is not the same as using it. The hard part is seeing, while you read, that this is the place for it.
+SAY wren pose=point | So here is how the valley practices. I show you a place in the cave article. You tell me what you do there. Nobody names the move for you.
+ARTICLE art.cave quiet
+DRILL art.cave n=5
+
+PART shut | The whole cave
+SHOT company-library still cam=800,450,1 dark=.4 fade=.6
+ILLUS craft
+MOTHS 4
+ENTER wren at=250,880 h=540 pose=base in=.4
+SAY wren pose=talk | You have now read the whole cave article, over three evenings. The bar has not moved.
+ARTICLE art.cave quiet
+AFTER art.cave all plain
+
+PART keep | Three stops
+SHOT company-library still cam=800,450,1 dark=.4 fade=.6
+ILLUS craft
+MOTHS 4
+ENTER wren at=250,880 h=540 pose=base in=.4
+HAND x=1474 up=.9 wait
+LAW | A line that does not fit: stop. A key fact: say why. Something you could see: make the movie.
+HAND flare power=1
+SAY wren pose=wave | Three stops. The rest of the time, you read on.
+TAUGHT sense why movie
+DONE

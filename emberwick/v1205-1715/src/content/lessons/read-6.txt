@@ -1,0 +1,40 @@
+LESSON read-6
+TITLE On Your Own
+MENTOR wren
+ART company-library page-owl-1 page-owl-2 page-owl-3
+
+# How am I supposed to read? Lesson 6: a whole article, start to finish. No move is named: at every stop the kid is
+# asked "What do you do here?" and then does it. After this the help fades move by move (film/reading.mjs).
+
+PART all | The whole routine
+SHOT company-library still cam=900,430,1.16 bars=1 dark=.4 fade=1.2
+ILLUS craft
+MOTHS 4
+CAM to=800,450,1 in=5 e=soft nowait
+ENTER wren from=left at=250,880 h=540 pose=base in=1.8
+SAY wren pose=talk | You have every move now. Here is the whole of it, once, in order.
+DO slip b at=900,200 w=640 size=27 rot=-1 | Before: set the bar. Look it over. Ask a question.
+SAY wren pose=base | Before the first line: set the bar, look it over, ask a question.
+DO slip d at=1000,370 w=680 size=27 rot=1 | During: gist each part. Find the shape. Stop where it matters. New word: stop or go? A teacher's question.
+SAY wren pose=base | While you read: gist each part, find the shape, stop where it matters, decide about new words, and save a teacher's question.
+DO slip a at=900,550 w=640 size=27 rot=-1 tint=gold | After: close and answer. Say the whole thing. Make the word stick. Come back.
+SAY wren pose=base | After the last line: close the book and answer, say the whole thing, make the word stick, and come back to it.
+SAY wren pose=point | Tonight you read a whole article on your own. I will not name a single move. At each stop, I will only ask what you do there.
+DO clear
+
+PART read | An article, on your own
+ROUTINE art.owl stage=1 stops=2
+
+PART keep | Every time you read
+SHOT company-library still cam=800,450,1 dark=.4 fade=.6
+ILLUS craft
+MOTHS 4
+ENTER wren at=250,880 h=540 pose=base in=.4
+SAY wren pose=talk | From here on, the help fades, one move at a time.
+SAY wren pose=base | First, the valley names the move. Then it only asks what you do. Then it says nothing at all, and afterward it checks whether you did the move by yourself.
+SAY wren pose=point | That is how a move turns into a habit. Every page of the field book works this way, and so does every reading night, all year.
+HAND x=1474 up=.9 wait
+LAW | Before. During. After. Every time you read.
+HAND flare power=1
+SAY wren pose=wave | Good reading to you.
+DONE

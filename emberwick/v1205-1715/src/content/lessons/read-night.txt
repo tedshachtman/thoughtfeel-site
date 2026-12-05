@@ -1,0 +1,25 @@
+LESSON read-night
+TITLE A Reading Night
+MENTOR wren
+ART company-library page-cave-1 page-cave-2 page-cave-3 page-cave-4 page-light-1 page-light-2 page-light-3 page-owl-1 page-owl-2 page-owl-3
+
+# A reading night: one whole article, read on your own with the reading coach. Each move is coached at its own
+# stage (named, asked, or quiet), so the help fades move by move across the year. The article is the one read
+# the fewest times. A question from an earlier reading comes first when one is due.
+
+PART read | Tonight's reading
+SHOT company-library still cam=900,430,1.16 bars=1 dark=.4 fade=1.2
+ILLUS craft
+MOTHS 4
+CAM to=800,450,1 in=5 e=soft nowait
+ENTER wren from=left at=250,880 h=540 pose=base in=1.8
+SAY wren pose=book | A reading night. One article, read on your own, the way you know how.
+ROUTINE night stops=2
+
+PART keep | Done
+SHOT company-library still cam=800,450,1 dark=.4 fade=.6
+ILLUS craft
+MOTHS 4
+ENTER wren at=250,880 h=540 pose=base in=.4
+SAY wren pose=proud | That is a reading night. The moves you did without being asked are the ones that are turning into habits.
+DONE

@@ -1,0 +1,76 @@
+LESSON read-5
+TITLE After the Last Line
+MENTOR wren
+ART company-library page-light-1 page-light-2 page-light-3 page-cave-1
+
+# How am I supposed to read? Lesson 5: what happens after the last line decides how much is still there next week.
+#   close   Close the book and answer, then open it and fix what was missed (the lighthouse article is finished here)
+#   tell    Say the whole thing, out loud, in a few sentences
+#   stick   Make it stick: a jotted word, in your own words, then covered and said again
+#   back    Come back to it: tomorrow and next week, answer before you look
+
+PART close | Close the book and answer
+SHOT company-library still cam=900,430,1.16 bars=1 dark=.4 fade=1.2
+ILLUS craft
+MOTHS 4
+CAM to=800,450,1 in=5 e=soft nowait
+ENTER wren from=left at=250,880 h=540 pose=base in=1.8
+SAY wren pose=talk | What you do after the last line decides how much is still there next week.
+DO slip a at=900,250 w=520 size=30 rot=-1 tint=blue | Read it again.
+SAY wren pose=base | Most people read it a second time. The page looks familiar, and familiar feels like knowing. It is not the same thing.
+DO slip b at=1020,440 w=560 size=30 rot=1 tint=gold | Close the book. Answer. Open it, and fix what you missed.
+SAY wren pose=point | You already know the move that works. Close the book and answer. Then open it, and fix what you missed.
+SAY wren pose=talk | Pulling an answer out of your own head is what makes it stay. And a miss tells you which part to go back to. Reading it all again tells you nothing.
+DO clear
+SAY wren pose=book | Finish the lighthouse article. One part is left.
+ARTICLE art.light quiet
+SECTION 3
+MOVE any part=3
+AFTER art.light all plain
+
+PART tell | Say the whole thing
+SHOT company-library still cam=800,450,1 dark=.4 fade=.6
+ILLUS craft
+MOTHS 4
+ENTER wren at=250,880 h=540 pose=base in=.4
+SAY wren pose=talk | Your answers are checked. One more thing, while the article is fresh. Say the whole thing, out loud, in a few sentences.
+SAY wren pose=base | Go part by part, one sentence for each. The gists you made are those sentences. The shape tells you what order they go in.
+ARTICLE art.light quiet
+MOVE tell teach stage=0
+
+PART stick | Make it stick
+SHOT company-library still cam=800,450,1 dark=.4 fade=.6
+ILLUS craft
+MOTHS 4
+ENTER wren at=250,880 h=540 pose=base in=.4
+SAY wren pose=talk | Now the word in your notebook. While you were reading, you only jotted it down. This is when you make it stick.
+DO slip one at=900,260 w=560 size=28 rot=-1 | Say what it means in your own words, and use it in a sentence.
+DO slip two at=1030,440 w=520 size=28 rot=1 tint=gold | Cover it, and say it again from memory.
+SAY wren pose=base | Two steps. Say what it means in your own words, and use it in a sentence about the article. Then cover it, and say it again from memory.
+DO clear
+ARTICLE art.light quiet
+MOVE stick teach stage=0
+
+PART back | Come back to it
+SHOT company-library still cam=800,450,1 dark=.4 fade=.6
+ILLUS craft
+MOTHS 4
+ENTER wren at=250,880 h=540 pose=base in=.4
+SAY wren pose=talk | The last move happens on another day. Tomorrow, and again next week, come back to it. Answer before you look at anything.
+SAY wren pose=base | It will feel harder than it did today. That is what makes it work. Each time you pull something back out, it stays longer.
+SAY wren pose=point | You read about caves on other evenings. Here is one question about it.
+ARTICLE art.light quiet
+MOVE back teach stage=0
+SAY wren pose=talk | From now on, when you open something to read in the valley, a question from an earlier reading may come first. That is this move.
+
+PART keep | Four moves
+SHOT company-library still cam=800,450,1 dark=.4 fade=.6
+ILLUS craft
+MOTHS 4
+ENTER wren at=250,880 h=540 pose=base in=.4
+HAND x=1474 up=.9 wait
+LAW | Close it and answer. Say the whole thing. Make the word stick. Come back tomorrow.
+HAND flare power=1
+SAY wren pose=wave | That is every move. One lesson is left, and in it you read a whole article on your own.
+TAUGHT close tell stick back
+DONE
