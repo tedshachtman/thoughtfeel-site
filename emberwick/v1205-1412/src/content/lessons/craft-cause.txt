@@ -64,4 +64,5 @@ DO clear
 LAW | List the data. Say one cause that fits all of it. Ask what else it would make happen, and check.
 HAND flare power=1
 SAY hale pose=talk | Data first. Then the cause. In that order, every time.
+SAY hale pose=base | These slips and threads are a causal model. Upstairs I keep one made of lamps, and you can light it yourself. Look for it on the shelf.
 DONE

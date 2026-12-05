@@ -43,6 +43,9 @@ export const STRATS = {
   cause: { name: 'What\'s the data? What\'s the cause?', tag: 'the best explanation',
     why: 'First collect what you saw. Then find the one cause that explains all of it.',
     how: ['List what you noticed. That is the data.', 'Say a cause.', 'Ask what else that cause would make happen, and check.'] },
+  model: { name: 'The causal model', tag: 'what lights it up?',
+    why: 'Causes are easier to think about when you can point at them. A causal model is lamps and threads: light what you notice, and see what it lights.',
+    how: ['Put what you noticed on the lamps below, and what it could be on the lamps above.', 'Forwards: light what you noticed. The lamp above that most of it lights is the best answer.', 'Backwards: something above is already lit. Ask what below would light it that much. If more than one fits, start with the thick thread: the one that happens the most.'] },
   learning: { name: 'Am I learning?', tag: 'or just getting through',
     why: 'Racing, clicking toward the end, and guessing all get you through and teach you nothing.',
     how: ['Ask: am I racing?', 'Ask: am I looking for the pattern, or for the Next button?', 'Slow down for one line and do its move.'] },
@@ -187,6 +190,17 @@ export const LEARN = {
     { ask: 'If the cold was the cause, what could Marta try tomorrow, and what should happen then?', words: [['warm', 'stove', 'sun', 'fire', 'heat', 'oven', 'hot']], min: 15, hint: 'If the plant drooped for lack of water, you water it and watch.', walk: 'Change the one thing you blamed: put the dough somewhere warm. If cold was the cause, the bread rises.' },
     { tell: 'That is the move. <b>List the data. Say one cause that fits all of it. Ask what else it would make happen, and check.</b>' },
   ],
+  // the causal model in words only: the fallback for the painted lesson (content/lessons/craft-model.txt), where the board can be played with
+  model: [
+    { tell: 'How do you know a cat is a cat? You <b>notice things</b>: whiskers, a purr, soft fur.<br><br>Picture a lamp for each thing you can notice, in a row. Above them, a lamp for what the thing could be: <b>a cat</b>. A thread runs from each lamp below up to the cat lamp.<br><br>That is a <b>causal model</b>. It shows what makes what light up.' },
+    { tell: 'Notice whiskers, and light climbs that thread. The cat lamp wakes up a little. A purr and soft fur, and it is bright.<br><br>Add a second lamp above: <b>a dragon</b>, with threads from a scaly tail, wings and fire breath.<br><br>A cat with a dragon\'s tail lights both. Three threads feed the cat lamp and one feeds the dragon lamp: mostly cat, a little dragon.' },
+    { ask: 'Each lamp below is a property. Build what that means.', tiles: ['A property is [something you can notice] about a thing.', 'What makes a cat is [every property that lights the cat lamp].'], bank: ['the name of a thing', 'the brightest lamp', 'one property by itself'], hint: 'A recipe card lists everything that goes into the soup. No one thing on the card is the soup. All of them together are.', walk: 'A property is something you can notice. A cat is all of the cat\'s properties together.' },
+    { tell: 'The model also runs <b>backwards</b>. A lamp above is already lit: the mill wheel has stopped. It happened, and nobody saw how.<br><br>So ask: <b>what could I light below that would light that lamp?</b> Rust, a miller who overslept, a frozen stream, beavers. All four would.' },
+    { ask: 'Two more lamps are lit: the millpond is nearly empty, and fresh wood chips are on the bank. Say the one cause that would light all three, and why the others would not.', words: [['beaver', 'dam']], min: 18, hint: 'Three kids come back from recess with wet hair on a sunny day. One thing explains all three: the sprinklers were on.', walk: 'Rust, sleep and ice would stop the wheel. Only beavers would also empty the pond and leave wood chips.' },
+    { tell: 'When more than one cause fits, start with the one that <b>happens the most</b>.<br><br>Marta\'s pie is gone. The duck has taken twelve pies, four have fallen off the sill, and a crow took one. All three would light the lamp.<br><br>In the model, a cause that happens a lot gets a <b>thick thread</b>. The thickness is its <b>weight</b>. The same light goes in, and the thick thread carries more of it up.' },
+    { ask: 'Build the rule for the threads.', tiles: ['When more than one cause fits, start with [the one that happens the most], because its thread is [the thickest].'], bank: ['the strangest one', 'the newest one', 'the thinnest'], hint: 'Three paths cross a field. The one the whole village walks every day is worn wide.', walk: 'The most marks, the thickest thread, the first guess. Then go and look.' },
+    { tell: 'That is the move. <b>What you notice goes below. What it could be goes above. Light the lamps and see what lights up.</b><br><br>A better answer is one that more of the evidence lights.' },
+  ],
   learning: [
     { tell: 'There are two ways to reach the end of a lesson. One is to learn it. The other is to <b>get through</b> it: race, press Next, guess until something works.<br><br>Getting through feels fine while you do it. It leaves nothing behind.' },
     { tell: 'Three quick checks.<br><br><b>Am I racing?</b><br><b>Am I looking for the idea, or for the Next button?</b><br><b>Could I say what the last line was about?</b>' },
@@ -211,6 +225,6 @@ export const FILM = {
   predict: { place: 'tower-weather', who: 'mirabel', img: 'mirabel-talk' }, why: { place: 'shop-clock', who: 'ines', img: 'ines-talk' },
   close: { place: 'company-library', who: 'wren', img: 'wren-book' }, explain: { place: 'pim-stump', who: 'pim', img: 'pim-ask' },
   rule: { place: 'shop-clock', who: 'ines', img: 'ines-glad' }, amount: { place: 'scales-table', who: 'marta', img: 'marta-point' },
-  cause: { place: 'study-hale', who: 'hale', img: 'hale-talk' }, learning: { place: 'company-library', who: 'wren', img: 'wren-think' },
+  cause: { place: 'study-hale', who: 'hale', img: 'hale-talk' }, model: { place: 'hale-loft', who: 'hale', img: 'hale-glad' }, learning: { place: 'company-library', who: 'wren', img: 'wren-think' },
 };
 export const FILMED = Object.keys(FILM);

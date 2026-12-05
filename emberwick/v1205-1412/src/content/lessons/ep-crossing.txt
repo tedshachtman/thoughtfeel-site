@@ -58,6 +58,7 @@ TIP | Kofi has an answer: 2 whole tanks. Before anyone tells you if it is right,
 - run: Play it forward. He starts with {3/4} of a tank and burns some. Can there be more oil after burning than before?
 - picture: Where is 2 on a line that runs from 0 to 1? Where did he start?
 - cause: The data: he got {2/1}. What did he do to get it? Look at what he took away from what.
+- model: Put his answer on top as a lamp that is already lit: {2/1}. Below it go the things he could have done. Which one would light that lamp?
 SAY kofi pose=cheer | Three take away one is two. Four take away three is one. Two over one. Two whole tanks left!
 SAY kofi pose=cheer | I burn oil and end up with more oil! I should have been crossing twice a day!
 PART tell | Marta's doubt
@@ -193,6 +194,7 @@ CAM to=430,470,1.9 in=1.5
 TIP | Kofi is about to ask about last night's page, the one about why rivers bend. Nobody warned you. That is on purpose: pulling it back a day later is what makes it stay.
 - close: Before you look at anything, say what you remember of that page. Where does a river run fast? Where does it run slow? What does slow water do with its sand?
 - cause: The data: a duck is standing up in the middle of a river. What would have to be under it? What would put that there?
+- model: The lamp on top is lit: a duck is standing in the middle of a river. Below go the things that could hold a duck up. Which of them does a river make by itself?
 - picture: See the bend from above. Fast water on the outside. Slow water on the inside. Where does the sand pile up?
 SAY kofi pose=oops | That's the one. That duck owes me four hundred fares.
 EXPLAIN kofi pose=talk | Walking, in the middle of my river. Lamplighter, you read the page last night. What is that duck standing on, and why is it there?
@@ -213,6 +215,7 @@ SAY kofi pose=oops | Hold on. That duck can walk across. It never needed my ferr
 TIP | Pim has an answer: {5/6} − {1/2} = {4/4}. Finding someone else's mistake is one of the best ways to stop making it yourself.
 - run: Play it forward. Start at {5/6}. Take away a half. Can you end up with one whole?
 - cause: The data is {4/4}. How could Pim have got a 4 on top and a 4 on the bottom? Try taking tops from tops and bottoms from bottoms.
+- model: Two lamps are lit on top: a 4 above the line, and a 4 below it. Light one mistake below that would make both.
 - same: Who else made this mistake tonight? What did Marta tell him?
 SAY pim pose=joy | I did a taking-away one too! Five sixths take away one half. I got four fourths!
 EXPLAIN kofi pose=talk | Pim says {5/6} − {1/2} = {4/4}. That's one whole. What went wrong?
@@ -256,6 +259,7 @@ SAY kofi pose=talk | Look at this landing. The whole beach is stones, and every 
 TIP | Kofi noticed something and never asked why. A page is coming that answers it. You will remember the answer better if you guess first.
 - predict: Why would every stone on a river beach be round? Make a guess now, before the page.
 - cause: The data: every stone is round, and they are all on a river beach. What could do that to a rock? What else would that cause do?
+- model: Two lamps are lit on top: every stone is round, and every stone is by the river. What one lamp below would light both?
 SAY kofi pose=oops | Forty years I've tied up here. I never once asked why there isn't a sharp one in the lot.
 SAY kofi pose=base | The Captain's field book has a page on it. New page, new lantern. Here. Cold, the way they all start.
 HAND power=0 in=.6
@@ -306,10 +310,39 @@ CAM to=740,400,1.3 in=4 e=soft nowait
 SAY kofi pose=base | The month it was fading, I took the barrel up as always. The keeper showed me the tank. It was full.
 TIP | Kofi just gave you a second fact about the Beacon. A good guess has to fit every fact, not just the newest one.
 - cause: List the data: it faded for a month. Its tank was full. The oil was good. What one cause would explain all three?
+- model: Each fact is a lamp on top, lit and cold. A cause goes below. A good guess turns every fact gold, not just the newest one.
 - predict: Make a guess, and say what else would be true if you are right. Tomorrow's fact will test it.
 - say: Say the facts out loud, so tomorrow's fact has something to join: "Faded a month. Tank full. Oil good."
 SAY kofi pose=talk | Full to the top. Good oil. And the light went on sinking, a little lower every night.
 CAM to=800,446,1.06 in=2 nowait
+# the Beacon's causal model: facts on top, already lit and cold; causes below; a guess has to turn every fact gold
+SAY kofi pose=base | Doctor Hale keeps a board of lamps for nights like this. She calls it a causal model. I have lamps and rope. Watch.
+ILLUS craft
+DO model b at=590,372 w=660 h=372 tgap=400 full=1 tfs=25 fs=23
+- low: the oil ran out / the oil went bad / the wick wore out / someone turned the flame down
+- top: The Beacon faded for a month. = the oil ran out, the oil went bad, the wick wore out, someone turned the flame down
+- top: Its tank stayed full. = the wick wore out, someone turned the flame down
+DO tops b
+DO held b
+SAY kofi pose=talk | What happened goes on top. The Beacon faded for a month. Its tank stayed full. Those two are lit already, and they burn cold until something explains them.
+DO lows b
+DO ties b
+SAY kofi pose=base | What could have caused it goes below. Light runs up the rope, from a cause to every fact that cause would make.
+DO light b | the oil ran out
+SAY kofi pose=count | Try the oil running out. The fading turns gold. The full tank stays cold. That guess fits one fact and leaves one out.
+DO out b | the oil ran out
+MODEL kofi b gain=.25 | Light ONE lamp below that turns both facts gold.
+- explain: all
+- count: 1
+- good: the wick wore out
+- bad: the oil went bad
+- hint: A key that opens the front door but not the back door is not the key to the whole house. // Which lamp below has a rope to both facts?
+- walk: Follow the ropes down from each cold lamp. Find a lamp below that has a rope to both.
+SAY kofi pose=talk | That one fits both. A weak flame burns less oil, so the tank stays full.
+SAY kofi pose=base | Here is the trouble. Another lamp down there fits both too. Two causes fit, and two facts can't choose between them.
+SAY kofi pose=talk | That is what the next fact is for. Tomorrow one of those lamps goes out.
+DO clear
+ILLUS off
 RECALL beacon
 SAY kofi pose=talk if=hadbeacon | Last night you said: [[beacon]]. Now you have two facts to fit.
 PREDICT kofi key=beacon pose=talk | It faded for a month. And its tank was full. What do you make of it now? Say your best guess.

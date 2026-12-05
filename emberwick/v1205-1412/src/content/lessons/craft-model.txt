@@ -1,0 +1,188 @@
+LESSON craft-model
+TITLE The Causal Model
+MENTOR hale
+ART hale-loft st-cat st-dragon st-catdragon st-beaver st-pie st-duckpie
+
+# The causal model (Ted, 12/5): causal reasoning on one object a kid can point at and play with.
+# It is a two-layer net of lamps and threads. It is never called anything but a causal model, and nobody
+# computes it. In his order: how do you know a cat (noticing lights it up), a cat with a dragon's tail (both
+# light), a property is something you can notice, backwards (it is lit; what below would light it), three
+# causes that all fit and the weights that pick one, and which of two answers is better.
+
+# ------------------------------------------------------------------ 1. how do you know?
+PART know | How do you know?
+SHOT hale-loft still cam=800,470,1.14 bars=1 dark=.46 fade=1.2
+ILLUS craft
+MOTHS 3
+CAM to=800,450,1 in=5 e=soft nowait
+ENTER hale from=left at=172,892 h=540 pose=base in=1.8
+SAY hale pose=talk | How do you know a cat is a cat? Nobody hands you a label.
+SAY hale pose=base | You notice things about it. Up here I keep a lamp for each thing a person can notice.
+DO model m at=795,397 w=710 h=398 tgap=400
+- low: whiskers / a purr / soft fur / a scaly tail / wings / fire breath
+- top: a cat = whiskers, a purr, soft fur
+- top: a dragon = a scaly tail, wings, fire breath
+- img: a cat = st-cat .405 .22 2.1
+- img: a dragon = st-dragon .5 .42 1.5
+DO lows m gap=.5 | whiskers / a purr / soft fur
+SAY hale pose=talk | Whiskers. A purr. Soft fur.
+DO tops m | a cat
+SAY hale pose=base | Above them hangs a lamp for what the thing could be. A cat.
+DO ties m | a cat
+SAY hale pose=talk | A thread runs from each thing you notice up to what it points to.
+SAY hale pose=base | Lamps below, lamps above, threads between. This is a causal model. It shows what makes what light up.
+DO light m | whiskers
+SAY hale pose=talk | Watch it work. I notice whiskers. The light climbs the thread, and the cat lamp wakes up a little.
+DO light m gap=.6 | a purr / soft fur
+SAY hale pose=glad | A purr. Soft fur. Now the cat lamp is bright. That is how you know a cat.
+
+# ------------------------------------------------------------------ 2. your hands
+PART play | Your hands
+DO out m | all
+DO lows m gap=.3 | a scaly tail / wings / fire breath
+DO tops m | a dragon
+DO ties m | a dragon
+SAY hale pose=talk | The valley has more in it than cats. A second lamp. A dragon. A scaly tail, wings, fire breath.
+HAND x=1474 up=.9 power=0 wait
+PLAY hale m taps=4 | The board is yours. Light some lamps. Put some out. Watch what wakes up on top.
+MODEL hale m gain=.25 | Now make the dragon lamp bright, and leave the cat lamp dark.
+- bright: a dragon
+- min: 3
+- dark: a cat
+- good: a scaly tail / wings / fire breath
+- bad: whiskers / wings
+- hint: Muddy boots by the door. A wet umbrella. A dripping coat. Three things, and they all point to one answer: somebody was out in the rain. // Which lamps all point to the dragon?
+- walk: Follow the three threads down from the dragon lamp and light the lamps they come from. Put out any lamp whose thread goes to the cat.
+SAY hale pose=glad | Scales, wings and fire. Nothing you lit points to a cat, so the cat lamp stays dark.
+
+# ------------------------------------------------------------------ 3. a cat with a dragon's tail
+PART both | A cat with a dragon's tail
+DO out m | all
+DO pic beast img=st-catdragon at=795,400 w=640 h=380 pop
+SAY hale pose=talk | Tomas swears this sat on the mill roof last night, purring. A cat. With the tail of a dragon.
+DO move beast to=168,214 s=.4
+SAY hale pose=base | Don't argue about what it is yet. First, light what you notice.
+MODEL hale m gain=.25 | Light a lamp for everything you can notice about the animal on the mill roof. Only those.
+- lit: whiskers / a purr / soft fur / a scaly tail
+- bad: whiskers / a purr / soft fur
+- hint: A doctor writes down everything about the patient: the cough, the fever, the green spots. Nothing gets left off the list for being strange. // What does this animal have? Leave nothing off.
+- walk: Whiskers. A purr. Soft fur. And that scaly tail. No wings, and no fire.
+SAY hale pose=talk | Both lamps woke up. Three threads feed the cat lamp. One thread feeds the dragon lamp.
+SAY hale pose=base | A causal model does not have to pick one. It shows how much of each. Mostly cat. A little dragon.
+EXPLAIN hale low gain=.2 min=10 | The dragon lamp is glowing a little. Say what made it light.
+- need: tail|scal => Follow the dragon lamp's one glowing thread down. Which lamp is at the bottom of it?
+- hint: A friend comes in with blue paint on one sleeve. One small thing, and it still points a little toward the art room.
+SAY hale pose=glad | The scaly tail. One thing you noticed, one thread, a little light.
+
+# ------------------------------------------------------------------ 4. properties
+PART property | Properties
+DO off beast
+DO band m | properties: things you can notice
+SAY hale pose=talk | Each lamp down here has a name. It is a property. A property is something you can notice about a thing.
+SAY hale pose=base | So what makes a cat? Every property that lights the cat lamp. Whiskers, a purr, soft fur.
+BUILD hale low gain=.25 | Build both sentences.
+- line: A property is [something you can notice] about a thing.
+- line: What makes a cat is [every property that lights the cat lamp].
+- bank: the name of a thing / the brightest lamp / one property by itself
+- hint: A recipe card lists everything that goes into the soup. No one thing on the card is the soup. All of them together are. // What is on the cat's card?
+- walk: A property is something you can notice. A cat is all of the cat's properties together: every lamp with a thread to the cat lamp.
+DO band m off
+
+# ------------------------------------------------------------------ 5. backwards
+PART back | Backwards
+DO clear
+SAY hale pose=talk | Now run the model backwards. This is the half that doctors and detectives use.
+DO model k at=795,412 w=690 h=384 tgap=290 full=1 tfs=24
+- low: the wheel rusted stuck / the miller overslept / beavers dammed the stream / the stream froze
+- top: The millpond is nearly empty. = beavers dammed the stream
+- top: The mill wheel has stopped. = the wheel rusted stuck, the miller overslept, beavers dammed the stream, the stream froze
+- top: Fresh wood chips are on the bank. = beavers dammed the stream
+DO tops k | The mill wheel has stopped.
+DO held k | The mill wheel has stopped.
+SAY hale pose=base | This lamp is already lit. The mill wheel has stopped. It happened. Nobody saw how.
+SAY hale pose=talk | Something below made it light. Somebody did it, or something did. The job is to work out how.
+DO lows k
+DO ties k | The mill wheel has stopped.
+SAY hale pose=base | So ask it backwards. What could I light down here that would light that lamp up there?
+SAY hale pose=talk | Rust in the wheel. A miller who overslept. Beavers. A frozen stream. Any one of the four would do it.
+DO tops k | The millpond is nearly empty. / Fresh wood chips are on the bank.
+DO held k | The millpond is nearly empty. / Fresh wood chips are on the bank.
+DO ties k
+SAY hale pose=base | Then I walked down to look. Two more lamps were lit. The millpond is nearly empty. Fresh wood chips are on the bank.
+MODEL hale k gain=.3 | Three lamps are lit on top. Light ONE lamp below that turns all three gold.
+- explain: all
+- count: 1
+- good: beavers dammed the stream
+- bad: the miller overslept
+- hint: Three kids come back from recess with wet hair on a sunny day. One thing explains all three: the sprinklers by the field were on. // What one thing explains all three lamps?
+- walk: Follow the threads down from each lit lamp. Only one lamp below has a thread to all three.
+SAY hale pose=glad | Beavers. One lamp below, and every lamp above turns gold. The best cause leaves nothing unexplained.
+DO pic beaver img=st-beaver at=795,400 w=620 h=360 pop
+SAY hale pose=glad | And there is the engineer.
+
+# ------------------------------------------------------------------ 6. weights
+PART weights | Weights
+DO clear
+SAY hale pose=talk | One more piece. It is the piece people forget.
+DO model w at=795,397 w=520 h=398 full=3 th=124
+- low: the duck took it / it fell off the sill / a crow took it
+- top: Marta's pie is gone. = the duck took it, it fell off the sill, a crow took it
+- img: Marta's pie is gone. = st-pie .5 .62 1.5
+DO tops w
+DO held w | all
+DO lows w
+DO ties w
+SAY hale pose=base | Marta's pie is gone from the windowsill. Three causes make sense. The duck. A fall. A crow.
+SAY hale pose=talk | All three would light this lamp. So which is the best guess?
+SAY hale pose=base | The one that happens the most. I keep count. Every time a pie goes missing in this valley, I write down why.
+DO tally w | the duck took it = 12 / it fell off the sill = 4 / a crow took it = 1
+SAY hale pose=talk | The duck, twelve times. A fall, four. A crow, once. The duck has never once been sorry.
+SAY hale pose=base | The model shows that with its threads. A cause that happens a lot gets a thick thread. The thickness is called its weight.
+MODEL hale w threads gain=.3 | Give each cause the weight it has earned. Tap a thread to make it thicker.
+- order: the duck took it > it fell off the sill > a crow took it
+- good: 3 2 1
+- bad: 1 1 3
+- hint: Three paths cross a field. The one the whole village walks every day is worn wide. The one a single goat took once is barely there. // Which cause has been walked the most?
+- walk: Count the marks under each lamp. The most marks gets the thickest thread. The fewest gets the thinnest.
+DO unheld w
+SAY hale pose=talk | Now watch. I light all three the same.
+DO light w gap=.05 | all
+SAY hale pose=base | The same light went in at the bottom of each. The thick thread carried the most of it up.
+SAY hale pose=glad | So the first guess is the duck. The others are not silly. The duck is what usually happens.
+DO pic duck img=st-duckpie at=795,400 w=620 h=360 pop
+SAY hale pose=glad | Then go and look. A first guess is where the looking starts.
+
+# ------------------------------------------------------------------ 7. which answer is better?
+PART better | Which answer is better?
+DO clear
+SAY hale pose=talk | Last use, and it is one for class. Two answers to one question. Which answer is better?
+DO slip q at=168,206 w=270 size=27 rot=-2 | Why is Pim hiding under the stump?
+DO model a at=795,412 w=690 h=384 tgap=400 full=3 tfs=24
+- low: Pim yawned. / The slate is cracked. / Pim will not look at Wren. / Pim said sorry twice.
+- top: Pim is sleepy. = Pim yawned.
+- top: Pim broke the slate and feels bad. = The slate is cracked., Pim will not look at Wren., Pim said sorry twice.
+DO tops a
+SAY hale pose=base | Why is Pim hiding under the stump? One answer: Pim is sleepy. Another: Pim broke the slate and feels bad.
+DO lows a
+DO ties a
+SAY hale pose=talk | The evidence goes on the lamps below. Pim yawned. The slate is cracked. Pim will not look at Wren. Pim said sorry twice.
+MODEL hale a gain=.2 | All four of those happened. Light all the evidence, and watch the two answers.
+- lit: The slate is cracked. / Pim will not look at Wren. / Pim said sorry twice. / Pim yawned.
+- bad: Pim yawned.
+- hint: A judge hears every witness before deciding, even the ones who disagree. // Which pieces of evidence happened? Light every one.
+- walk: All four happened. Light all four lamps below.
+EXPLAIN hale low gain=.3 min=18 | Both answers got some light. Which answer is better, and what on the board makes it better?
+- need: slate|broke|bad|second|sorry => Say which answer is the better one.
+- need: evidence|thread|more|three|3|light|lamp|most|bright => Say what on the board makes it better. Count what lights each answer.
+- hint: Two keys go into one lock. The first turns a little and sticks. The second turns all the way. // Which answer does more of the evidence turn?
+SAY hale pose=glad | Pim broke the slate. Three pieces of evidence light that answer. Only the yawn lights the other.
+SAY hale pose=base | A better answer is one that more of the evidence lights up. Now you can show that, and not only say it.
+
+# ------------------------------------------------------------------ 8. the move
+PART keep | The move
+DO clear
+LAW | What you notice goes below. What it could be goes above. Light the lamps and see what lights up.
+HAND flare power=1
+SAY hale pose=talk | Forwards: light what you notice, and see what it lights. Backwards: something is lit, so ask what would light it that much.
+SAY hale pose=base | And when more than one cause fits, start with the thick thread.
+DONE

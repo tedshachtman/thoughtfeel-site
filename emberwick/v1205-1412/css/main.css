@@ -780,3 +780,11 @@ body:has(.talk) .spot { pointer-events: none; }
 .bticket .ttext i { font: 22px var(--sans); font-style: normal; color: #5a3a10; }
 .bticket .tgo { font-size: 44px; color: #7a4a10; }
 @keyframes readyglow2 { 0%, 100% { box-shadow: 0 6px 0 #a86a12, 0 0 0 2px #7a4a10, 0 0 20px rgba(255,190,92,.4); } 50% { box-shadow: 0 6px 0 #a86a12, 0 0 0 2px #7a4a10, 0 0 44px rgba(255,190,92,.85); } }
+
+/* ---------- the causal model's lamp board (film/illus/model.mjs) ---------- */
+.make .mhow { font-size: 25px; color: var(--ink-soft); }
+.make .mhow b { color: var(--ink); }
+.make.low > .mhow { grid-row: 3; grid-column: 1; }
+.ring.lamptap { border: 0; background: none; box-shadow: none; animation: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.ring.lamptap::after { display: none; }
+.ring.lamptap:hover { background: radial-gradient(rgba(255,214,130,.16), rgba(255,214,130,0) 70%); }

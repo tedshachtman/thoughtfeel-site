@@ -85,7 +85,7 @@ export function words({ value = '', min = 2, placeholder = 'Your words go hereâ€
     el: el('div', { class: 'mtext' }, ta, mic),
     get: () => (ta.value.trim().length >= min ? ta.value.trim() : null), ok: () => true,
     focus() { if (!TOUCH) ta.focus({ preventScroll: true }); }, lock() { ta.readOnly = true; }, mark() {},
-    fill(right, good) { ta.value = right ? (good || 'yes') : 'zz qq'; w.onchange?.(); }, dispose() {},
+    fill(right, good) { ta.value = right ? (good || 'yes') : 'zz qq '.repeat(Math.ceil(min / 6) + 1).trim(); w.onchange?.(); }, dispose() {},
   });
   return w;
 }

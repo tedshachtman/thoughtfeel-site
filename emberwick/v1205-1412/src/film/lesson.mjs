@@ -17,7 +17,7 @@ import { ask, close as closeAsk } from '../parts/ask.mjs';
 import { speakLine, loadVoices, hushVoice } from './voice.mjs';
 import { ILLUS } from './illus/index.mjs';
 import { tend, keepGuess, guessBefore } from '../mind/nights.mjs';
-import { explain, typeIt, matchIt, predict, sayIt, buildIt, lineIt } from './coach.mjs';
+import { explain, typeIt, matchIt, predict, sayIt, buildIt, lineIt, modelIt, playIt } from './coach.mjs';
 import { work, closeWork } from '../parts/work.mjs';
 import { setTip, readTip, bulbOpen, bulbOff } from '../parts/bulb.mjs';
 
@@ -151,6 +151,7 @@ export function lesson(id, { onDone, onLeave, text: given = null, plain = false,
     if (hint) { lbarSet(hint); capHide(); }
     setLive(() => { seen(ring); ring.click(); });
   });
+  L.ringAt = ringAt; L.dropRing = dropRing;
   L.rings = (spots, { r = 60 } = {}) => new Promise((res) => {
     const rings = spots.map((sp, i) => ringAt(sp, r, { onclick: () => { sfx.tap(); res({ i, clear: () => rings.forEach(dropRing), ring: rings[i] }); } }));
     L.ringEls = rings;
@@ -324,6 +325,9 @@ export function lesson(id, { onDone, onLeave, text: given = null, plain = false,
     async MATCH(b) { await matchIt(L, b); },
     async BUILD(b) { await buildIt(L, b); },
     async LINE(b) { await lineIt(L, b); },
+    // the causal model (film/illus/model.mjs): MODEL is an answer made on the lamp board; PLAY is free and never marked
+    async MODEL(b) { await modelIt(L, b); },
+    async PLAY(b) { await playIt(L, b); },
     async PREDICT(b) { const t = await predict(L, b); if (t != null && !b.pos.includes('nokeep')) keepGuess(id, b.a.key, L.vars[b.a.key || 'guess']); },
     async RUN(b) { await run(script.blocks[b.pos[0]]); },
     async IF(b) { if (L.vars[b.pos[0]] ? !b.pos.includes('not') : b.pos.includes('not')) await run(script.blocks[b.a.run]); },

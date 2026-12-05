@@ -70,7 +70,7 @@ function ending() {
 // the strategy lessons by themselves (Ted, 12/4: "give me a link directly to the analogy lesson").
 //   ?learn          the shelf: every strategy's own lesson
 //   ?learn=same     that one lesson, straight away
-const ORDER = ['same', 'run', 'picture', 'say', 'story', 'bubble', 'predict', 'why', 'close', 'explain', 'rule', 'amount', 'cause', 'learning'].filter((k) => LEARN[k]);
+const ORDER = ['same', 'run', 'picture', 'say', 'story', 'bubble', 'predict', 'why', 'close', 'explain', 'rule', 'amount', 'cause', 'model', 'learning'].filter((k) => LEARN[k]);
 function shelf() {
   return {
     needs: ['valley-wide'],

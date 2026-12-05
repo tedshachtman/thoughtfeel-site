@@ -16,10 +16,12 @@
 //   DO slip s1 at=700,300 rot=3 | The floor is wet.                    a slip of paper, pinned
 //   DO cloud mind at=800,330 w=640 h=420 tail=1400,760                 a thought cloud
 //   DO waves voice at=1180,300                                         the rings of a voice
+//   DO model m ...                                                     the causal model: lamps, threads, light (model.mjs)
 //   DO glow name   DO dim name   DO shake name   DO move name to=x,y   DO spark name   DO off name   DO clear
 import { image } from '../../core/stage.mjs';
 import { glow, flick, AMBER, GOLD } from '../film.mjs';
 import { sfx } from '../../core/audio.mjs';
+import { modelKit } from './model.mjs';
 
 const SERIF = 'Fraunces, Georgia, serif';
 const INK = { chalk: '246,241,226', ink: '62,42,24', gold: '255,226,150', moon: '214,222,255', red: '196,66,44', green: '176,226,150' };
@@ -222,6 +224,7 @@ function make(L) {
       if (o.a < 0.02) continue;
       if (o.kind === 'orb' || o.kind === 'jar' || (o.kind === 'pic' && o.lit > 0.05)) { const [x, y, z] = f.screen(o.x, o.y - (o.kind === 'jar' ? o.h * 0.4 : 0), 1); lights.push({ x, y, r: (o.kind === 'orb' ? o.r * 3 : 330) * z, power: (o.kind === 'jar' ? 0.5 * o.level : 0.35 + 0.4 * o.lit) * o.a, color: AMBER, core: 0, veilOnly: true }); }
       if (o.kind === 'lamps') for (let i = 0; i < o.n; i++) if (o.lit_[i] > 0.05) { const [x, y, z] = f.screen(o.x + (i - (o.n - 1) / 2) * o.gap, o.y + o.h * 0.6, 1); lights.push({ x, y, r: 420 * z, power: o.lit_[i] * o.a, color: AMBER, core: 0, veilOnly: true }); }
+      if (o.kind === 'model') M.lights(o, f, lights);
       if (o.kind === 'rope') for (const p of o.pins) if (p.k > 0.5) { const [x, y, z] = f.screen(o.x + p.f * o.w, o.y + 50, 1); lights.push({ x, y, r: 260 * z, power: 0.7 * o.a, color: AMBER, core: 0, veilOnly: true }); }
     }
   }
@@ -234,7 +237,7 @@ function make(L) {
       g.restore();
     }
   }
-  function update(dt) { S.t += dt; for (const o of T) { if (o.kind === 'pic') { o.swingV += (-o.swing * 30 - o.swingV * 3.2) * dt; o.swing += o.swingV * dt; } if (o.kind === 'jar' && o.slosh > 0) o.slosh = Math.max(0, o.slosh - dt * 0.5); if (o.kind === 'orb' && o.pulse > 0) o.pulse = Math.max(0, o.pulse - dt * 1.6); if (o.kind === 'rope') for (const p of o.pins) p.swing = Math.max(0, p.swing - dt * 0.7); } }
+  function update(dt) { S.t += dt; for (const o of T) { if (o.kind === 'pic') { o.swingV += (-o.swing * 30 - o.swingV * 3.2) * dt; o.swing += o.swingV * dt; } if (o.kind === 'jar' && o.slosh > 0) o.slosh = Math.max(0, o.slosh - dt * 0.5); if (o.kind === 'orb' && o.pulse > 0) o.pulse = Math.max(0, o.pulse - dt * 1.6); if (o.kind === 'rope') for (const p of o.pins) p.swing = Math.max(0, p.swing - dt * 0.7); if (o.kind === 'model') M.update(o, dt); } }
 
   const need = (b) => { const o = by[b.pos[1]]; if (!o) console.warn(`craft: nothing called ${b.pos[1]} (line ${b.line})`); return o; };
   const burst = (o, n = 26) => { const [x, y] = film.screen(...anchor(o), 1); film.sparks.burst(x, y, n, GOLD); };
@@ -344,7 +347,10 @@ function make(L) {
     async clear() { const all = T.slice(); all.forEach((o) => tw(o, { a: 0 }, 0.4)); await L.wait(0.42); all.forEach(drop); },
   };
 
-  return { update, draw, over, steps, leave() { T.length = 0; } };
+  const M = modelKit({ L, film, add, by, wrap, measure });
+  D.model = M.draw; Object.assign(steps, M.steps);
+
+  return { update, draw, over, steps, modelWidget: M.widget, leave() { T.length = 0; } };
 }
 
 export default { make };

@@ -151,10 +151,10 @@ export async function typeIt(L, b, { check = null } = {}) {
 //   BUILD who | the question      - line: A sentence with [tiles] in it   (one or more)   - bank: wrong / more
 //   LINE who ticks=4 cut | the question      - put: 3/4 1/3
 //   under either:  - hint: the same story   - walk: a plainer line after two misses   - then: said when it's done
-async function madeIt(L, b, mk, button) {
+async function madeIt(L, b, mk, button, where = null) {
   const who = b.pos[0] || L.mentor, o = read(b), q = L.sub(b.text);
   if (L.fast) { L.vars.ok = true; return; }
-  const place = b.pos.includes('low') ? 'low' : 'top';
+  const place = where || (b.pos.includes('low') ? 'low' : 'top');
   let story = null, n = 0;
   const attempt = async () => {
     L.capHide();
@@ -177,6 +177,24 @@ async function madeIt(L, b, mk, button) {
 }
 export const buildIt = (L, b) => madeIt(L, b, (o, n) => tiles(o.lines.length ? o.lines : [o.frame], o.bank, n + 5), 'That\'s my sentence');
 export const lineIt = (L, b) => madeIt(L, b, (o) => lineIn(String(o.put).trim().split(/\s+/).map((f) => { const [n, d] = f.split('/').map(Number); return { n, d }; }), { ticks: b.a.ticks || 0, cut: b.pos.includes('cut') }), 'That\'s my mark');
+
+// ---------- MODEL and PLAY: the causal model's lamp board (film/illus/model.mjs) ----------
+//   MODEL who m [threads] | the question     - lit: a / b   - bright: a dragon   - dark: a cat   - explain: all   - count: 1
+//                                             - order: a > b > c   - good: / bad: (the robot)   - hint:   - walk:   - then:
+//   PLAY who m taps=4 | what to try          free play: nothing is marked, but the button waits for that many taps
+const boardMode = (b) => (b.pos.includes('threads') ? 'threads' : 'lamps');
+export const modelIt = (L, b) => madeIt(L, b, (o) => L.illus.modelWidget(b.pos[1], o, boardMode(b)), 'That\'s my model', 'low');
+export async function playIt(L, b) {
+  const who = b.pos[0] || L.mentor;
+  if (L.fast || !L.illus?.modelWidget) return;
+  if (b.text) await L.say(who, b.text, { keep: true, pose: b.a.pose });
+  L.capHide();
+  const w = L.illus.modelWidget(b.pos[1], { taps: b.a.taps ?? 3 }, boardMode(b));
+  w.ok = () => true;
+  await card(L, { ask: L.sub(b.text), sub: 'Try things. Nobody marks this.', widget: w, place: 'low', button: 'I tried it' });
+  log('play', { lesson: L.id, beat: b.line });
+  closeCard(L, w);
+}
 
 // ---------- MATCH: a same story, matched part to part (how to follow an analogy, taught out loud) ----------
 export async function matchIt(L, b) {
