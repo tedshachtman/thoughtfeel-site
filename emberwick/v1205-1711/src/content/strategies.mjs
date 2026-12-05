@@ -13,9 +13,12 @@ export const STRATS = {
   story: { name: 'Make it a story', tag: 'the numbers do something',
     why: 'Bare numbers slide off. Your mind keeps stories, so put the numbers in one.',
     how: ['Keep it to one short sentence.', 'Put every number in it.', 'Make something happen: someone drinks, drops, pours or runs.'] },
-  bubble: { name: 'Hold the idea', tag: 'no words, no picture',
-    why: 'Some thinking has no words in it and no picture. An idea held that way can carry a lot, and you can add to it.',
-    how: ['Bring the thing up as an idea, the way you think of your best friend without their face or their name.', 'Add what you know about it, one part at a time. Say each part as you add it.', 'Notice the idea change each time. That change means it went in.'] },
+  // Concept bubbles (Ted's technique; teaching-philosophy/concept-bubbles-teaching-brief-2026-12-05.md). The kind of
+  // thinking is unsymbolized thinking: the fourth way of thinking about your best friend. It is taught by its own
+  // lesson (craft-bubble), which starts with the four-ways question; people differ, and nobody is told what to have.
+  bubble: { name: 'Build a concept bubble', tag: 'the fourth way',
+    why: 'A concept bubble stays in front of you, the way a picture does, so you can look at it again. A sound is gone once you have heard it. People who build what they read this way find that it stays. No study has tested it yet.',
+    how: ['Say the name of the thing, and bring it up as a concept: the fourth way of thinking about your best friend. If something with shape, color or size comes up, set it down and bring up the concept.', 'Stay on the bubble, and say one thing about it out loud, in the text\'s own words. A whisper works. Feel the bubble change.', 'At a new thing, let go and switch to a new bubble. The words in between are the link: stay on the first bubble while you say them.'] },
   predict: { name: 'Predict, then check', tag: 'guess first',
     why: 'You learn the most when the world surprises you, and you can only be surprised if you guessed.',
     how: ['Before you are shown, say what you think will happen.', 'Look.', 'If you were off, ask: what would have told me?'] },
@@ -27,10 +30,10 @@ export const STRATS = {
     how: ['Don\'t look in the story for the answer. It isn\'t in there.', 'Take one part of the story and find the part here that does the same job.', 'Do that for every part. Then say what the story says, about your problem.'] },
   why: { name: 'Stop and say why', tag: 'after each step',
     why: 'Nodding along feels like learning and isn\'t. Saying why each step was done is what makes it yours.',
-    how: ['Stop after one line or one step.', 'Say what it means and why it was done.', 'Say one thing it didn\'t tell you. A wrong why is fine. The next line will fix it.'] },
-  close: { name: 'Close the book and say it', tag: 'from memory',
+    how: ['Stop at a key fact or a step. In a reading, that is about once a paragraph, not after every line.', 'Say why it is true or why it was done, starting with "because".', 'A wrong why is fine. The next line will fix it. It takes longer than reading straight through, and it is worth it.'] },
+  close: { name: 'Close the book and answer', tag: 'from memory',
     why: 'Pulling an idea out of your own memory is what makes it stay. Reading it again only feels that way.',
-    how: ['Before the page closes, pick the two or three things that matter.', 'Cover it.', 'Say them without looking. Then check what you missed.'] },
+    how: ['Before you read, save a question or two. While you read, add one more.', 'After the last line, close the book and answer them.', 'Open it and fix what you missed. Now you know which part to go back to.'] },
   explain: { name: 'Can I explain it?', tag: 'teach it',
     why: 'People think they understand until they try to explain. Explaining shows you the hole while you can still fill it.',
     how: ['Pretend the other person knows nothing.', 'Say what to do and why, in order.', 'Where you get stuck is the part to go back to.'] },
@@ -50,6 +53,47 @@ export const STRATS = {
     why: 'Racing, clicking toward the end, and guessing all get you through and teach you nothing.',
     how: ['Ask: am I racing?', 'Ask: am I looking for the pattern, or for the Next button?', 'Slow down for one line and do its move.'] },
 };
+// ---------- the reading routine (LEARNING-DESIGN.md section 31; the moves and their cues are in content/articles.mjs) ----------
+Object.assign(STRATS, {
+  bar: { name: 'Set the bar', tag: 'before you read',
+    why: 'Getting to the last line feels like having read it. The test is whether you can answer it with the book closed.',
+    how: ['Before the first line, tell yourself what "read it" means.', 'It means: I can answer questions about it with the book closed.', 'So you are reading to be ready for that.'] },
+  look: { name: 'Look it over', tag: 'before you read',
+    why: 'Ten seconds on the title, the headings and the bold words tells you where the article is going, so each part has a place to land.',
+    how: ['Read the title.', 'Read every heading.', 'Find the words in bold.'] },
+  ask: { name: 'Ask before you read', tag: 'a heading into a question',
+    why: 'A reader with a question is looking for something. A reader without one is only moving their eyes.',
+    how: ['Pick a heading.', 'Turn it into a question that starts with how, why or what.', 'Save it. You will answer it with the book closed.'] },
+  gist: { name: 'Gist it', tag: 'one sentence a part',
+    why: 'If you can squeeze a part into one sentence, you understood it, and one sentence is small enough to carry.',
+    how: ['At the end of a part, stop.', 'Say who or what it was about.', 'Say the most important thing about that. One sentence.'] },
+  shape: { name: 'Find the shape', tag: 'how it is built',
+    why: 'Articles are built in a few ways. Once you see which one, every new fact has a place to go.',
+    how: ['Cause and effect: one thing makes the next happen.', 'A comparison: two things side by side.', 'A problem and its fix.'] },
+  movie: { name: 'Make the movie', tag: 'only for things you could see',
+    why: 'Words that describe something you could see are easier to keep as a short film. It does not work for an idea you cannot see.',
+    how: ['Ask: could I see this?', 'If yes, play it: what is there first, and what happens to it.', 'If no, gist it or build a concept bubble.'] },
+  sense: { name: 'Does this make sense?', tag: 'when a line does not fit',
+    why: 'Most readers push on past a line that does not fit, and lose the thread right there. Good readers notice, and fix it.',
+    how: ['Find the spot.', 'Reread just that. Think about what you already know.', 'Read on. If it still does not fit, ask someone.'] },
+  word: { name: 'New word: stop or go?', tag: 'only key words get a stop',
+    why: 'Stopping for every new word breaks the reading. Skipping a key word loses the article. So you sort them.',
+    how: ['A key word is in the title, a heading, in bold, or said again and again.', 'Not a key word: guess, and keep reading.', 'A key word: find the text\'s own explanation, and jot the word down for after.'] },
+  tq: { name: 'Make a teacher\'s question', tag: 'how or why',
+    why: 'Writing the question a teacher would ask makes you find what matters, and it gives you something to answer when the book is closed.',
+    how: ['Find the most important thing in the part.', 'Ask about it, starting with how or why.', 'Save it in your notebook.'] },
+  tell: { name: 'Say the whole thing', tag: 'a few sentences',
+    why: 'Saying all of it in a few sentences ties the parts together.',
+    how: ['Close the book.', 'Say what the whole article was about, out loud, in a few sentences.', 'Go part by part: one sentence each.'] },
+  stick: { name: 'Make it stick', tag: 'after reading',
+    why: 'A new word learned in the middle of a reading breaks the reading. After the reading, it is worth the time.',
+    how: ['Take a word you jotted down.', 'Say what it means in your own words, and use it in a sentence.', 'Cover it and say it again.'] },
+  back: { name: 'Come back to it', tag: 'tomorrow and next week',
+    why: 'Something pulled out of memory a day later, and again a week later, stays far longer than something read twice in one night.',
+    how: ['The next day, do not look anything up.', 'Answer the questions from memory.', 'Then check, and fix what slipped.'] },
+});
+// the order of the reading routine, for the chapter shelf and the notebook
+export const READING = ['bar', 'look', 'ask', 'gist', 'shape', 'bubble', 'movie', 'sense', 'why', 'word', 'tq', 'close', 'tell', 'stick', 'back'];
 export const KEEP = ['picture', 'say', 'story', 'bubble'];
 
 // ---------- how a fraction might be said or written, for hearing it in a kid's sentence ----------
@@ -109,11 +153,11 @@ export const LEARN = {
     { tell: 'That is the move. <b>One short sentence. Every number in it. Something happens.</b><br><br>Now use it to keep numbers through a line that goes away.' },
   ],
   bubble: [
-    { tell: 'Some thinking has no words in it and no picture.<br><br>Think of your best friend. Not their face. Not their name. Just who they are.<br><br>If something came, that was an idea, held with no words and no picture.' },
-    { tell: 'People are different here. Some can do this easily, some a little, some not at all. Nobody is supposed to be one way.<br><br>If nothing came, use one of the other ways. They work just as well.' },
-    { tell: 'To keep what you were just told this way: bring the thing up as an idea. Then add what you know about it, <b>one part at a time</b>, and say each part as you add it.<br><br>"A tank." "It is three fourths full." "There is room at the top for one more fourth."<br><br>Each part you add changes the idea a little. That change is how you can tell it went in.' },
-    { ask: 'Try it on this: one crossing burns {1/3} of a tank. Bring up the crossing as an idea. Add a part. Say it as you add it. What part did you add?', words: null, min: 6 },
-    { tell: 'That is the move. <b>Bring it up as an idea. Add one part at a time. Notice it change.</b><br><br>Now use it to keep numbers through a line that goes away.' },
+    { tell: 'Think about your best friend. There are four ways people do it.<br><br><b>1. A picture.</b> It has shape, size and color, and it feels like looking at something.<br><b>2. A voice.</b> You hear your friend\'s voice in your head.<br><b>3. Just knowing.</b> You just know you are thinking about your friend. To feel this one, stare at something near you and pay attention to its color. You still know.<br><b>4.</b> It feels like looking at something, but it has no shape, no size and no color, and it is obviously your best friend.' },
+    { tell: 'The fourth way is called <b>unsymbolized thinking</b>. If you can do it, even "kind of", you can build concept bubbles.<br><br>People differ here, the way they differ in picturing things. If the fourth way sounds like nothing, use one of the other ways. They work.' },
+    { tell: 'A concept bubble: you do not see it. You can feel it change when you say something about it. And it stays in front of you, the way a picture does.<br><br>Bring up <b>a promise</b> that way. Not a picture of one. Not the sound of the word. If something with shape or color comes up, set it down and bring up the concept.' },
+    { ask: 'Stay on the bubble and say each of these out loud. Feel it change each time. "A promise is made to someone." "A promise is about the future." "A promise can be broken." Then look at the bubble and say into the box what is in it.', words: [['someone', 'somebody', 'person', 'to'], ['future', 'later', 'will', 'ahead'], ['broke', 'break']], min: 12, hint: 'You know your best friend without a list. Ask one thing about your friend and the answer is just there. Ask the bubble the same way.', walk: 'Three things went in: who a promise is made to, what time it is about, and what can happen to it.' },
+    { tell: 'That is the move. <b>Bring up the concept. Stay on it. Say it out loud. Feel it change.</b><br><br>Now use it to keep numbers through a line that goes away.' },
   ],
   // ---- one full lesson for every other strategy (Ted, 12/4: one copy of each, opened from a bulb where it helps) ----
   run: [
@@ -136,19 +180,19 @@ export const LEARN = {
     { tell: 'That is the move. <b>Find the sentence that is true of both. Match the parts by their jobs. Take the move, not the answer.</b><br><br>When a hint tells you a story from somewhere else, this is what to do with it.' },
   ],
   why: [
-    { tell: 'You can read a whole page, nod at every line, and keep none of it. Nodding feels like learning.<br><br>The fix is small. After one line, <b>stop and say why</b>.' },
+    { tell: 'You can read a whole page, nod at every line, and keep none of it. Nodding feels like learning.<br><br>The fix is small. At a line that matters, <b>stop and say why</b>.' },
     { tell: 'A line: "A rock that just broke off a cliff has sharp corners."<br><br>A nod: "Okay."<br><br>A why: <b>"Because it snapped, and nothing has rubbed against it yet."</b><br><br>A why can be wrong. That is fine. The next line fixes a wrong why. Nothing fixes a nod.' },
     { ask: 'Your turn. The line: "Rolling down a stream takes the corners off a rock first." Say why the corners would go first.', words: [['because', 'so', 'means', 'since', 'stick', 'hit', 'bump', 'edge', 'thin', 'point']], min: 18, hint: 'A new bar of soap has sharp edges. After a week of washing, which part of it is gone first?', walk: 'Start with "because". The corners stick out, so they get hit first and hardest.' },
     { tell: 'A why nearly always has one of these in it: <b>because</b>, <b>so</b>, or <b>that means</b>.<br><br>If you can\'t make one, you have found the part you don\'t get yet. Now you know where to look.' },
     { ask: 'One more, in math. The step: to take {1/3} from {3/4}, Marta first renamed both as twelfths. Say why Marta did that.', words: [['same', 'size', 'piece', 'kind', 'share', 'both', 'different', 'fit', 'match']], min: 18, hint: 'You can\'t pay a dime out of a quarter until both are pennies.', walk: 'Fourths and thirds are different size pieces. You can only take away pieces of the same size.' },
-    { tell: 'That is the move. <b>Stop after one line. Say why. Use "because".</b>' },
+    { tell: 'That is the move. <b>Stop at a key fact. Say why. Use "because".</b>' },
   ],
   close: [
     { tell: 'Reading a page a second time feels like studying. The page looks familiar, and familiar feels like knowing.<br><br>What makes an idea stay is <b>pulling it out of your own head</b> while the page is closed.' },
-    { tell: 'A short page. Read it once. Before it closes, pick the two or three things that matter.<br><br><span class="bline">Bees make honey from flower nectar. They fan it with their wings until most of the water is gone. Then they seal it in wax, and it keeps all winter.</span>' },
-    { ask: 'The page is closed. Say what it said, in your own words.', cover: true, words: [['nectar', 'flower'], ['fan', 'wing', 'water', 'dry'], ['wax', 'seal', 'winter', 'keep']], min: 20, hint: 'A friend asks, "What was that page about?" You wouldn\'t read it to them. You would tell them.', walk: 'Three things: what honey is made from, what the bees do to it with their wings, and how they store it.' },
-    { tell: 'Whatever you missed is the part to look at again, and now you know which part it is. Reading the whole page again would not have told you.' },
-    { tell: 'That is the move. <b>Pick what matters. Cover it. Say it. Check what you missed.</b>' },
+    { tell: 'First, a question, saved before you read a word: <b>How do bees make honey that keeps all winter?</b><br><br>Now the page. Read it once, to answer that question with the page closed.<br><br><span class="bline">Bees make honey from flower nectar. They fan it with their wings until most of the water is gone. Then they seal it in wax, and it keeps all winter.</span>' },
+    { ask: 'The page is closed. Answer the question: how do bees make honey that keeps all winter?', cover: true, words: [['nectar', 'flower'], ['fan', 'wing', 'water', 'dry'], ['wax', 'seal', 'winter', 'keep']], min: 20, hint: 'A friend asks, "What was that page about?" You wouldn\'t read it to them. You would tell them.', walk: 'Three things: what honey is made from, what the bees do to it with their wings, and how they store it.' },
+    { tell: 'Open again, and check your answer against the page. Whatever you missed is the part to read again, and now you know which part it is. Reading the whole page again would not have told you.' },
+    { tell: 'That is the move. <b>Have a question. Close the book. Answer. Open it, and fix what you missed.</b>' },
   ],
   explain: [
     { tell: 'Your mind plays a trick. When you watch someone do a thing, it feels like you could do it too.<br><br>The test is to <b>explain it</b> to someone who knows nothing.' },
@@ -214,7 +258,7 @@ export const KEEPDO = {
   picture: { ask: 'Put them on the line. Cut it first.', slip: 'Next time, cut the line before you place each one, and look at where the marks sit against each other.' },
   say: { ask: 'Say the numbers and what each one is, out loud, twice. Then once into the box.', slip: 'Next time say fewer words, and say them one more time.' },
   story: { ask: 'One sentence. Every number in it. Something happens.', slip: 'Next time make the story stranger. Strange is easier to keep.' },
-  bubble: { ask: 'Bring each thing up as an idea. Add its number as a part. Say each part as you add it.', slip: 'Next time add one part at a time, and wait for the idea to change before you add the next.' },
+  bubble: { ask: 'Bring each thing up as a concept bubble. Stay on it, and say its number out loud. Feel it change.', slip: 'Next time stay on the bubble the whole time you say its number, and wait for it to change before you go to the next thing.' },
 };
 
 // Each strategy's lesson is a painted film (content/lessons/craft-<id>.txt): where it happens and who teaches it.
@@ -227,4 +271,10 @@ export const FILM = {
   rule: { place: 'shop-clock', who: 'ines', img: 'ines-glad' }, amount: { place: 'scales-table', who: 'marta', img: 'marta-point' },
   cause: { place: 'study-hale', who: 'hale', img: 'hale-talk' }, model: { place: 'hale-loft', who: 'hale', img: 'hale-glad' }, learning: { place: 'company-library', who: 'wren', img: 'wren-think' },
 };
+// the reading moves are taught in the chapter "How am I supposed to read?": each move is one part of a lesson there
+const RF = (lesson, part, img = 'wren-book') => ({ place: 'company-library', who: 'wren', img, lesson, part });
+Object.assign(FILM, { bar: RF('read-1', 'bar'), look: RF('read-1', 'look'), ask: RF('read-1', 'ask', 'wren-point'), gist: RF('read-2', 'gist'), shape: RF('read-2', 'shape', 'wren-think'),
+  movie: RF('read-3', 'movie'), sense: RF('read-3', 'sense', 'wren-think'), why: FILM.why, word: RF('read-4', 'word'), tq: RF('read-4', 'tq', 'wren-point'),
+  tell: RF('read-5', 'tell'), stick: RF('read-5', 'stick'), back: RF('read-5', 'back', 'wren-wave') });
+for (const id of READING) if (!LEARN[id]) LEARN[id] = [{ tell: `<b>${STRATS[id].name}.</b> ${STRATS[id].why}` }, { tell: STRATS[id].how.map((h, i) => `${i + 1}. ${h}`).join('<br>') }];
 export const FILMED = Object.keys(FILM);

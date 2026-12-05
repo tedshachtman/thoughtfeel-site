@@ -15,7 +15,8 @@ import { PEOPLE } from './content/people.mjs';
 addEventListener('pointerdown', unlock, { once: false });
 addEventListener('keydown', unlock, { once: false });
 
-const id = window.EMBERWICK_SOLO || param('solo') || 'ep-crossing';
+// on the test server only, ?solo=first-light plays another lesson from this page
+const id = (location.hostname === 'localhost' && param('solo')) || window.EMBERWICK_SOLO || param('solo') || 'ep-crossing';
 const home = () => { location.href = location.pathname + (flag('mute') ? '?mute=1' : ''); };
 const backdrop = (g) => {
   const im = image('ferry-landing');
@@ -42,7 +43,7 @@ function title(script) {
         el('div', { class: 'row' }, el('button', { class: 'btn', text: 'Begin', onclick: () => { sfx.tap(); play(); } })),
         el('div', { class: 'jump' }, el('span', { text: 'Or start at a part:' }),
           parts.map((p, i) => el('a', { href: `?at=${p.name}`, text: `${i + 1}. ${p.label}` }))),
-        el('div', { class: 'jump' }, el('a', { href: '?learn', text: 'The strategy lessons, one at a time' })))));
+        el('div', { class: 'jump' }, el('a', { href: '?learn', text: 'The strategy lessons, one at a time' }), el('a', { href: '?read', text: 'How am I supposed to read? The reading chapter' })))));
     },
     draw: backdrop,
   };
@@ -82,7 +83,7 @@ function shelf() {
         el('div', { class: 'shelfgrid' }, ORDER.map((k, i) => { const F = FILM[k] || {}; return el('a', { class: 'lcard' + (done(k) ? ' done' : ''), href: `?learn=${k}`, style: { animationDelay: 0.04 * i + 's' } },
           el('div', { class: 'lpic', style: { backgroundImage: `url(../art/${F.place}.webp)` } }, el('img', { class: 'lwho' + (F.who === 'pim' ? ' small' : ''), src: `../art/${F.img}.webp`, alt: '' })),
           el('b', { class: STRATS[k].name.length > 26 ? 'long' : '', text: STRATS[k].name }), el('span', { text: `${PEOPLE[F.who]?.name || ''}` }), done(k) ? el('i', { text: 'done once' }) : null); })),
-        el('div', { class: 'shelffoot' }, el('a', { href: location.pathname, text: 'The Crossing, the whole evening' }))));
+        el('div', { class: 'shelffoot' }, el('a', { href: location.pathname, text: 'The Crossing, the whole evening' }), el('span', { text: ' · ' }), el('a', { href: '?read', text: 'How am I supposed to read?' }))));
     },
     draw(g) { const im = image('valley-wide'); if (im) { g.drawImage(im, 0, 0, 1600, 900); g.fillStyle = 'rgba(6,8,30,.72)'; g.fillRect(0, 0, 1600, 900); } else backdrop(g); },
   };
@@ -91,12 +92,50 @@ function oneLesson(k) {
   return { enter() { setTimeout(() => bulbLearn(k, { back: 'All the lessons', done: () => { location.href = location.pathname + '?learn'; } }), 250); }, draw: backdrop };
 }
 
+// "How am I supposed to read?" (Ted, 12/5): the reading chapter, and a reading night.
+//   ?read           the chapter's shelf: six lessons and the concept bubble lesson, in order
+//   ?read=3         that lesson (also ?read=read-3)      ?read=night   a reading night
+const CHAPTER = [
+  { n: 1, id: 'read-1', name: 'Before the first line', sub: 'Set the bar. Look it over. Ask a question.', img: 'wren-book' },
+  { n: 2, id: 'read-2', name: 'The gist and the shape', sub: 'Gist each part. Find how the article is built.', img: 'wren-think' },
+  { n: 3, id: 'read-3', name: 'Stop where it matters', sub: 'A line that does not fit. A key fact. Something you could see.', img: 'wren-point' },
+  { n: 4, id: 'bubble', name: 'Build a concept bubble', sub: 'The fourth way of thinking, used to read.', img: 'hesper-talk', place: 'pond-dusk', href: '?learn=bubble' },
+  { n: 5, id: 'read-4', name: 'A new word: stop or go?', sub: 'Key words, and a teacher\'s question for each part.', img: 'wren-talk' },
+  { n: 6, id: 'read-5', name: 'After the last line', sub: 'Close and answer. Say it. Make the word stick. Come back.', img: 'wren-proud' },
+  { n: 7, id: 'read-6', name: 'On your own', sub: 'A whole article. Nobody names the moves.', img: 'wren-wave' },
+];
+const readId = (v) => (v === 'night' ? 'read-night' : /^[1-6]$/.test(v) ? 'read-' + v : v);
+function chapter() {
+  return {
+    needs: ['valley-wide'],
+    enter(root) {
+      const done = (c) => (c.href ? !!state().strat?.bubble?.learned : !!state().seen?.['lesson:' + c.id]?.done);
+      root.append(el('div', { class: 'shelfwall' },
+        el('div', { class: 'shelfhead' }, el('div', { class: 'kick', text: 'Emberwick · the reading chapter' }), el('h2', { text: 'How am I supposed to read?' }),
+          el('p', { text: 'What to do in your head before, while and after you read something on your own. Seven short lessons. After them, every page and every reading night asks for the moves, with less help each time.' })),
+        el('div', { class: 'shelfgrid' }, CHAPTER.map((c, i) => el('a', { class: 'lcard' + (done(c) ? ' done' : ''), href: c.href || `?read=${c.n > 4 ? c.n - 1 : c.n}`, style: { animationDelay: 0.04 * i + 's' } },
+          el('div', { class: 'lpic', style: { backgroundImage: `url(../art/${c.place || 'company-library'}.webp)` } }, el('img', { class: 'lwho', src: `../art/${c.img}.webp`, alt: '' })),
+          el('b', { class: c.name.length > 26 ? 'long' : c.name.length > 22 ? 'mid' : '', text: `${c.n}. ${c.name}` }), el('span', { text: c.sub }), done(c) ? el('i', { text: 'done once' }) : null)),
+          el('a', { class: 'lcard', href: '?read=night', style: { animationDelay: '.32s' } },
+            el('div', { class: 'lpic', style: { backgroundImage: 'url(art/company-library.webp)' } }, el('img', { class: 'lwho', src: 'art/wren-offer.webp', alt: '' })),
+            el('b', { text: 'A reading night' }), el('span', { text: 'One article on your own. The help fades move by move.' }))),
+        el('div', { class: 'shelffoot' }, el('a', { href: location.pathname, text: 'The Crossing, the whole evening' }), el('span', { text: ' · ' }), el('a', { href: '?learn', text: 'The strategy lessons' }))));
+    },
+    draw(g) { const im = image('valley-wide'); if (im) { g.drawImage(im, 0, 0, 1600, 900); g.fillStyle = 'rgba(6,8,30,.72)'; g.fillRect(0, 0, 1600, 900); } else backdrop(g); },
+  };
+}
+const toChapter = () => { location.href = location.pathname + '?read' + (flag('mute') ? '&mute=1' : ''); };
+function readLesson(v) { const rid = readId(v); go(() => lesson(rid, { from: param('at') || null, onDone: toChapter, onLeave: toChapter })); }
+
 async function boot() {
   if (flag('reset')) reset();
   document.documentElement.classList.add('solo');
   await document.fonts.ready.catch(() => {});
   const [text] = await Promise.all([fetch(`src/content/lessons/${id}.txt`, { cache: 'no-store' }).then((x) => x.text()), load(['ferry-landing', 'lantern'])]);
-  if (flag('learn')) go(() => (LEARN[param('learn')] ? oneLesson(param('learn')) : shelf()), { fade: false });
+  // for whoever is testing: ?taught=gist,why marks those moves as learned; ?taught=all marks every one; ?ut=yes answers the four-ways question
+  if (param('taught') || param('ut')) { const R = await import('./film/reading.mjs'), A = await import('./content/articles.mjs'); if (param('taught')) R.taught(param('taught') === 'all' ? Object.keys(A.MOVES) : param('taught').split(',')); if (param('ut')) { R.RD().ut = param('ut'); } }
+  if (flag('read')) { if (param('read')) readLesson(param('read')); else go(() => chapter(), { fade: false }); }
+  else if (flag('learn')) go(() => (LEARN[param('learn')] ? oneLesson(param('learn')) : shelf()), { fade: false });
   else if (param('at')) play(); else go(() => title(parse(text)), { fade: false });
 }
 boot();

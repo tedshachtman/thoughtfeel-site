@@ -21,6 +21,15 @@ const moth = {
     ],
   },
   points: ['A moth keeps its back to the brightest light.', 'That is how it knows which way is up.', 'A lamp tricks it, so it flies in circles.'],
+  // what the reading coach needs to coach this page (film/reading.mjs; the same fields as a part of an article)
+  coach: {
+    see: true,
+    gist: { keys: [['moth'], ['back', 'light', 'up', 'lamp', 'circle', 'trick']], good: 'A moth keeps its back to the brightest light to know which way is up, and a lamp tricks it into circling.' },
+    why: { fact: 'It turns its back to the lamp, again and again, and that makes it fly in circles.', ask: 'Why does turning its back to a lamp make a moth fly in circles?', keys: [['close', 'near', 'around', 'side', 'keep', 'again', 'turn', 'pass', 'move', 'behind']], good: 'Because the lamp is close. As the moth flies past, the lamp ends up on a new side, so the moth has to turn again and again.', hint: 'Walking across the yard while you keep one shoulder toward a pole. You end up going around the pole.' },
+    idea: { name: 'the moth', parts: ['keeps its back to the brightest light', 'that tells the moth which way is up', 'a lamp tricks the moth into circles'] },
+    qs: [{ ask: 'What does a moth use the brightest light for?', keys: [['up', 'which way', 'back', 'steer', 'straight', 'level']], good: 'To know which way is up: a moth keeps its back to the brightest light.' },
+      { ask: 'Why does a moth circle a lamp?', keys: [['back', 'turn', 'trick'], ['lamp', 'light']], good: 'The lamp is the brightest light, so the moth keeps turning its back to the lamp, and that makes the moth circle.' }],
+  },
   gen(level, R) {
     const story = this.story;
     const last = { part: 'choice', ask: 'What does a moth use the brightest light for?', options: [opt('To know which way is up', 1), opt('To stay warm'), opt('To find food')] };
@@ -55,6 +64,14 @@ const firefly = {
     ],
   },
   points: ['Two chemicals mix in its tail and glow.', 'The light is cold, with almost no heat.', 'Each kind blinks its own pattern to find its own kind.'],
+  coach: {
+    see: true,
+    gist: { keys: [['firefly', 'fireflies'], ['light', 'glow', 'chemical', 'blink', 'pattern']], good: 'A firefly makes cold light by mixing two chemicals, and each kind blinks its own pattern.' },
+    why: { fact: 'Each kind of firefly blinks its own pattern, like a password, so it can find its own kind in the dark.', ask: 'Why would each kind of firefly need a pattern of its own?', keys: [['own kind', 'find', 'tell', 'mate', 'same kind', 'know', 'which', 'other kinds', 'apart', 'mix']], good: 'Because in the dark many kinds are blinking, and a pattern of its own is how a firefly tells its own kind from the rest.', hint: 'A special knock on the door. The family knows it is one of them before the door opens.' },
+    idea: { name: 'the firefly\'s light', parts: ['made by two chemicals mixing', 'cold, with almost no heat', 'blinked in a pattern, like a password'] },
+    qs: [{ ask: 'How does a firefly make its light?', keys: [['chemical', 'mix']], good: 'Two chemicals mix in its tail, and the mix glows.' },
+      { ask: 'What is each kind of firefly\'s blink pattern for?', keys: [['find', 'own kind', 'password', 'tell', 'same kind', 'mate', 'know']], good: 'It works like a password: it lets a firefly find its own kind in the dark.' }],
+  },
   gen(level, R) {
     const story = this.story;
     const last = { part: 'choice', ask: 'Where does a firefly\'s light come from?', options: [opt('Two chemicals mixing in its tail', 1), opt('A tiny fire'), opt('Light it saved from the sun')] };
@@ -90,6 +107,14 @@ const sandbar = {
     ],
   },
   points: ['Fast water carries more sand.', 'On the outside of a bend the water is fast and digs the bank.', 'On the inside it is slow and drops its sand: a sandbar.'],
+  coach: {
+    see: true,
+    gist: { keys: [['water', 'river', 'sand'], ['slow', 'inside', 'drop', 'sandbar', 'fast', 'carr']], good: 'Fast water carries sand and slow water drops it, so a sandbar grows on the slow inside of a bend.' },
+    why: { fact: 'Slow water drops its sand, so a sandbar grows there.', ask: 'Why does the sandbar grow on the inside of the bend, and not on the outside?', keys: [['slow'], ['drop', 'carr', 'hold', 'leave', 'let go', 'less', 'sand']], good: 'Because the water on the inside runs slow, and slow water cannot carry as much sand, so the sand is dropped there.', hint: 'A wind carrying leaves down the street. Where the wind dies down behind a wall, the leaves pile up.' },
+    idea: { name: 'moving water', parts: ['carries sand, and more when it is fast', 'runs fast on the outside and digs', 'runs slow on the inside and drops sand'] },
+    qs: [{ ask: 'What does the fast water on the outside of a bend do?', keys: [['dig', 'cut', 'carr', 'eat', 'wear', 'take', 'away']], good: 'It digs the bank away.' },
+      { ask: 'Why does a sandbar grow on the inside of a bend?', keys: [['slow'], ['drop', 'sand', 'leave', 'let go']], good: 'The water there runs slow, and slow water drops its sand.' }],
+  },
   gen(level, R) {
     const story = this.story;
     const last = { part: 'choice', ask: 'Which water drops its sand?', options: [opt('Slow water', 1), opt('Fast water'), opt('Deep water')] };
@@ -191,6 +216,15 @@ const stones = {
     ],
   },
   points: ['A rock that just broke off has sharp corners.', 'The stream rolls it, and the bumps knock the corners off.', 'The farther it travels, the rounder and smaller it gets.'],
+  coach: {
+    see: true,
+    gist: { keys: [['rock', 'stone'], ['round', 'corner', 'roll', 'bump', 'smooth', 'small']], good: 'A sharp rock is rolled by the stream, the bumps knock its corners off, and the rock ends up round and small.' },
+    why: { fact: 'The farther a stone travels, the rounder and smaller it gets.', ask: 'Why does a stone that has traveled farther end up rounder?', keys: [['more', 'bump', 'hit', 'knock', 'each', 'every', 'longer', 'many', 'roll', 'time']], good: 'Because a longer trip means more bumps, and every bump knocks a little more off.', hint: 'A pencil eraser. The more words it has rubbed out, the smaller and rounder it is.' },
+    idea: { name: 'the rock', parts: ['just broke off, with sharp corners', 'rolled by the flood, bumping other rocks', 'rounder and smaller the farther it goes'] },
+    qs: [{ ask: 'What is a rock like when it has just broken off a cliff?', keys: [['sharp', 'corner', 'edge', 'jagged', 'pointy']], good: 'It has sharp corners.' },
+      { ask: 'What knocks the corners off a rock?', keys: [['bump', 'roll', 'hit', 'knock', 'flood', 'stream', 'other rocks', 'tumbl']], good: 'The stream rolls the rock along, and it bumps other rocks.' },
+      { ask: 'What happens to a stone the farther it travels?', keys: [['round', 'smooth', 'small', 'sand']], good: 'It gets rounder and smaller, and its corners become sand.' }],
+  },
   // what the page listens for when the book is shut: each point is heard when every group has one of its words
   keys: [[['sharp', 'corner', 'edge', 'pointy', 'jagged', 'rough']], [['roll', 'bump', 'hit', 'knock', 'tumbl', 'crash', 'bang', 'rub', 'scrape', 'wear', 'wore', 'worn', 'flood', 'carr', 'push', 'smash']], [['round', 'smooth'], ['small', 'far', 'travel', 'long', 'sand', 'tiny', 'little', 'shrink', 'trip']]],
   gen(level, R) {

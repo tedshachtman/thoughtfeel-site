@@ -13,7 +13,7 @@ MOTHS 3
 CAM to=800,450,1 in=5 e=soft nowait
 ENTER ines from=left at=250,892 h=540 pose=base in=1.8
 SAY ines pose=talk | You can read a whole page, nod at every line, and keep none of it. Nodding feels like learning.
-SAY ines pose=base | The fix is small. After one line, stop and say why.
+SAY ines pose=base | The fix is small. At a line that matters, stop and say why.
 DO pic rock img=st-rock at=660,330 w=470 rot=-1.5 cx=.2 | just broken off a cliff
 DO slip line at=1090,250 w=420 size=30 rot=1 | A rock that just broke off a cliff has sharp corners.
 SAY ines pose=base | Here is a line from a book about rivers.
@@ -51,7 +51,8 @@ SAY ines pose=glad | Yes. You can only take away pieces of the same size. Now th
 
 PART keep | The move
 DO clear
-LAW | Stop after one line. Say why. Use "because".
+LAW | Stop at a key fact. Say why. Use "because".
 HAND flare power=1
-SAY ines pose=talk | One line at a time. The clock gets built the same way.
+SAY ines pose=base | In a long reading, that is about once a part, not after every line. It takes longer than reading straight through, and it is worth it.
+SAY ines pose=talk | One gear at a time. The clock gets built the same way.
 DONE

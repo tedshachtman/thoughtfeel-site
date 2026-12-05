@@ -83,7 +83,7 @@ async function playFilm(id) {
   shade?.remove(); card?.remove(); shade = card = null; isOpen = false; filming = true;
   document.documentElement.classList.remove('bulb-open'); btn?.classList.add('hide');
   const { lesson } = await import('../film/lesson.mjs');
-  const ok = await new Promise((res) => { push(() => lesson('craft-' + id, { plain: true, nested: true, onDone: () => res(true), onLeave: () => res(false) })).then((up) => { if (!up) res(null); }); });
+  const ok = await new Promise((res) => { push(() => lesson(FILM[id]?.lesson || 'craft-' + id, { plain: true, nested: true, from: FILM[id]?.part || null, only: !!FILM[id]?.part, onDone: () => res(true), onLeave: () => res(false) })).then((up) => { if (!up) res(null); }); });
   if (ok !== null) await pop();
   filming = false; isOpen = true; document.documentElement.classList.add('bulb-open'); btn?.classList.add('hide');
   return ok;

@@ -19,15 +19,19 @@ import { ILLUS } from './illus/index.mjs';
 import { tend, keepGuess, guessBefore } from '../mind/nights.mjs';
 import { explain, typeIt, matchIt, predict, sayIt, buildIt, lineIt, modelIt, playIt } from './coach.mjs';
 import { work, closeWork } from '../parts/work.mjs';
+import * as reading from './reading.mjs';
+import { MOVES } from '../content/articles.mjs';
+import * as ways from './ways.mjs';
 import { setTip, readTip, bulbOpen, bulbOff } from '../parts/bulb.mjs';
 
 // where the two pages of the open field book sit in the painting
 export const PAGE_L = { x: 262, y: 66, w: 500, h: 716 }, PAGE_R = { x: 832, y: 56, w: 520, h: 740 };
 
 // text: a script given as a string (a stop on a trail) in place of a file. plain: nothing is marked as a finished lesson.
-export function lesson(id, { onDone, onLeave, text: given = null, plain = false, vars = null, nested = false } = {}) {
+// from: start at that PART (everything before it is run through fast). only: and stop when the next PART begins.
+export function lesson(id, { onDone, onLeave, text: given = null, plain = false, vars = null, nested = false, from = null, only = false } = {}) {
   const film = new Film();
-  const L = { id, film, vars: { ...(vars || {}) }, actors: {}, fast: false, S: state(), dead: false, illus: null, book: null };
+  const L = { id, film, vars: { ...(vars || {}) }, actors: {}, fast: false, S: state(), dead: false, illus: null, book: null, nested };
   let root, cap, capWho, capWords, chips, lbar, panel, bookLeft, lawEl, pips, script, nextBtn, skip = null;
 
   // ---------- small tools the beats share ----------
@@ -44,7 +48,7 @@ export function lesson(id, { onDone, onLeave, text: given = null, plain = false,
   }
 
   L.pose = setPose;
-  const capHide = () => { cap.classList.add('hide'); };
+  const capHide = () => { cap.classList.add('hide'); root.classList.remove('capup'); };
   // Next: the one way a line goes on. It sits in one place, quiet while the words are still arriving and bright once
   // the whole line is there. Space, Enter and the right arrow press it too.
   const nextShow = (ready) => { nextBtn.classList.remove('hide'); nextBtn.classList.toggle('ready', !!ready); };
@@ -58,7 +62,7 @@ export function lesson(id, { onDone, onLeave, text: given = null, plain = false,
     if (pose) setPose(who, pose);
     const person = PEOPLE[who] || { name: '' };
     capWho.textContent = person.name || ''; capWho.classList.toggle('hide', !person.name);
-    cap.classList.remove('hide'); cap.classList.toggle('narr', who === 'narrator');
+    cap.classList.remove('hide'); cap.classList.toggle('narr', who === 'narrator'); root.classList.add('capup');
     const words = text.split(' ');
     // The whole line is laid out at once, so nothing moves. Each word then fades in where it already sits.
     capWords.innerHTML = words.map((w) => `<span class="w">${rich(w)}</span>`).join(' ');
@@ -185,9 +189,9 @@ export function lesson(id, { onDone, onLeave, text: given = null, plain = false,
   // The picture on the right-hand page, painted into the paper: soft edges, a little of the page showing through.
   const painted = new Map();
   function pagePicture(idea) {
-    const key = idea.id; if (painted.has(key)) return painted.get(key);
-    const im = image(idea.page.art); if (!im) return null;
-    const c = ILLUS[idea.page.illus]?.crop || [960, 0, 640, 900];
+    const art = idea.art || idea.page.art, key = art + '|' + (idea.crop || idea.id); if (painted.has(key)) return painted.get(key);
+    const im = image(art); if (!im) return null;
+    const c = idea.crop || ILLUS[idea.page?.illus]?.crop || [960, 0, 640, 900];
     const w = PAGE_R.w, h = PAGE_R.h, cv = document.createElement('canvas'); cv.width = w; cv.height = h;
     const g = cv.getContext('2d');
     // cover the page with the crop, keeping its shape
@@ -197,7 +201,7 @@ export function lesson(id, { onDone, onLeave, text: given = null, plain = false,
     // a brushed edge: keep the middle, let the border fall away unevenly
     const m = document.createElement('canvas'); m.width = w; m.height = h; const mg = m.getContext('2d');
     mg.filter = 'blur(16px)'; mg.fillStyle = '#000'; mg.beginPath(); mg.roundRect(46, 44, w - 92, h - 88, 40); mg.fill();
-    mg.filter = 'blur(7px)'; const R = rng(idea.id.length * 977 + 5);
+    mg.filter = 'blur(7px)'; const R = rng(key.length * 977 + 5);
     for (let i = 0; i < 90; i++) { const t = R.next() * 2 * (w + h - 184); let x, y; if (t < w - 92) { x = 46 + t; y = 44; } else if (t < w - 92 + h - 88) { x = w - 46; y = 44 + t - (w - 92); } else if (t < 2 * (w - 92) + h - 88) { x = 46 + t - (w - 92) - (h - 88); y = h - 44; } else { x = 46; y = 44 + t - 2 * (w - 92) - (h - 88); } mg.beginPath(); mg.ellipse(x, y, 10 + R.next() * 26, 8 + R.next() * 18, R.next() * 3, 0, 6.28); mg.fill(); }
     g.globalCompositeOperation = 'destination-in'; g.drawImage(m, 0, 0); g.globalCompositeOperation = 'source-over';
     painted.set(key, cv); return cv;
@@ -209,10 +213,22 @@ export function lesson(id, { onDone, onLeave, text: given = null, plain = false,
         const pic = pagePicture(idea); if (!pic) return;
         const [x, y, z] = film.screen(PAGE_R.x, PAGE_R.y, 1), w = PAGE_R.w * z, h = PAGE_R.h * z;
         g.globalAlpha = 0.94; g.drawImage(pic, x, y, w, h); g.globalAlpha = 1;
+        L.book?.draw?.(g, t, { x, y, w, h, z });
         if (L.book?.glow > 0.01) { const [lx, ly] = film.screen(PAGE_L.x + PAGE_L.w / 2, PAGE_L.y + PAGE_L.h / 2, 1); g.globalCompositeOperation = 'lighter'; const a = L.book.glow * (0.8 + 0.2 * Math.sin(t * 2.2)); const gg = g.createRadialGradient(lx, ly, 20, lx, ly, 460 * z); gg.addColorStop(0, `rgba(255,214,130,${0.42 * a})`); gg.addColorStop(1, 'rgba(255,214,130,0)'); g.fillStyle = gg; g.fillRect(0, 0, W, H); g.globalCompositeOperation = 'source-over'; }
       },
     };
   }
+  // the open book as a place the reading coach can write on (film/reading.mjs)
+  L.openBook = async ({ dark = 0.12, closed = false } = {}) => {
+    const want = closed ? 'book-closed' : 'book-open';
+    if (film.bg === 'book-open' || film.bg === 'book-closed') { if (film.bg !== want) { film.setBg(want, 0.3); if (!L.fast) sfx.page(); await L.wait(0.45); } }
+    else await B.SHOT({ pos: [want, 'still'], a: { dark, fade: 0.5, cam: [800, 450, 1], hand: 0.8, handx: 1506 } });
+    if (closed) { bookLeft.classList.add('hide'); film.custom = null; }
+  };
+  L.leftPage = (nodes, cls = '') => { place(bookLeft, PAGE_L); bookLeft.className = 'bookleft ' + cls; bookLeft.innerHTML = ''; bookLeft.append(...[nodes].flat().filter(Boolean)); return bookLeft; };
+  L.rightArt = (art, crop) => { const keep = L.book?.draw; L.book = { idea: L.book?.idea, glow: 0, draw: keep }; film.custom = art ? bookArt({ art, crop, id: art }) : null; };
+  L.pageRect = () => PAGE_R;
+
   // ---------- the beats ----------
   const B = {
     async SHOT(b) {
@@ -245,7 +261,9 @@ export function lesson(id, { onDone, onLeave, text: given = null, plain = false,
       const s = film.add({ name: b.pos[0], img: b.a.img, x: b.a.at[0], y: b.a.at[1], h: b.a.h ?? 300, p: b.a.p ?? 1, z: b.a.z ?? b.a.at[1], idle: b.a.idle || 'none', over: b.pos.includes('over'), alpha: b.a.alpha ?? 1, ax: b.a.ax ?? 0.5, ay: b.a.ay ?? 1, flip: b.pos.includes('flip'), rot: b.a.rot ?? 0 });
       if (b.a.fade) { const a = s.alpha; s.alpha = 0; L.tw(s, { alpha: a }, b.a.fade); }
     },
+    // MOVE is two beats with one name: a sprite moved across the scene, or (MOVE gist, MOVE why...) a reading move
     async MOVE(b) {
+      if (MOVES[b.pos[0]] && !film.find(b.pos[0]) && !L.actors[b.pos[0]]) { L.vars.ok = await reading.move(L, b.pos[0], { part: b.a.part != null ? b.a.part - 1 : null, stage: b.a.stage ?? null, who: b.a.who, teach: b.pos.includes('teach') }); return; }
       const s = film.find(b.pos[0]) || L.actors[b.pos[0]]; if (!s) return;
       const to = {}; if (b.a.to) { to.x = b.a.to[0]; to.y = b.a.to[1]; } for (const k of ['h', 'alpha', 'rot']) if (b.a[k] != null) to[k] = b.a[k];
       const p = L.tw(s, to, b.a.in ?? 1, b.a.e || 'io'); if (!b.pos.includes('nowait')) await p;
@@ -291,7 +309,7 @@ export function lesson(id, { onDone, onLeave, text: given = null, plain = false,
     },
     async BAR(b) { lbarSet(b.pos[0] === 'off' ? null : b.text); },
     async PAUSE() {},
-    async PART(b) { const i = L.parts.findIndex((p) => p.name === b.pos[0]); pips.forEach((n, k) => { n.classList.toggle('on', k <= i); n.classList.toggle('now', k === i); }); L.part = b.pos[0]; log('lesson', { id, part: b.pos[0] }); if (param('at') === b.pos[0]) { L.fast = false; film.finishAll(); } },
+    async PART(b) { const i = L.parts.findIndex((p) => p.name === b.pos[0]); pips.forEach((n, k) => { n.classList.toggle('on', k <= i); n.classList.toggle('now', k === i); }); L.part = b.pos[0]; log('lesson', { id, part: b.pos[0] }); if (only && L.started && from !== b.pos[0]) { L.dead = true; if (onDone) onDone(L.vars); return; } if ((nested ? from : from || param('at')) === b.pos[0]) { L.fast = false; L.started = true; film.finishAll(); } },
     async TAP(b) { const hand = b.pos.includes('hand'); await L.tap(hand ? 'hand' : b.a.at[0], hand ? 0 : b.a.at[1], b.a.r ?? 70, b.text); if (hand) film.hand.vel += 0.5; },
     async BUTTON(b) { await L.button(b.text); },
     async GUESS(b) {
@@ -338,6 +356,8 @@ export function lesson(id, { onDone, onLeave, text: given = null, plain = false,
       await B.SHOT({ pos: ['book-open', 'still'], a: { dark: b.a.dark ?? 0.12, fade: 0.5, cam: [800, 450, 1], hand: 0.8, handx: 1506 } });
       L.spread(idea, { lines: b.pos.includes('blank') ? 0 : idea.page.lines.length });
       if (!L.fast) sfx.page();
+      // the reading coach, before the first line (once the reading chapter has been started): film/reading.mjs
+      if (!L.fast && reading.coached(idea)) { await reading.pageCoach(L, 'before', idea); await L.openBook({}); L.spread(idea, { lines: b.pos.includes('blank') ? 0 : idea.page.lines.length }); }
     },
     // dive into the right-hand page: the picture becomes the world
     async ENTERPAGE(b) {
@@ -349,7 +369,8 @@ export function lesson(id, { onDone, onLeave, text: given = null, plain = false,
       L.illus = mod.make(L); film.custom = L.illus;
       L.tw(film, { black: 0 }, 0.7, 'out'); await L.wait(0.3);
     },
-    async LEAVEPAGE(b) { const idea = L.book.idea; await L.tw(film, { black: 1 }, 0.4, 'in'); clearStage(); film.setBg('book-open'); film.handheld = 0; Object.assign(film.cam, { x: 800, y: 450, zoom: 1 }); film.dark = 0.12; L.spread(idea); if (film.hand.rest) { film.hand.x = 1506; L.tw(film.hand, { up: 0.8 }, 0.9, 'back'); film.hand.rest = 0; } L.tw(film, { black: 0 }, 0.5, 'out'); await L.wait(0.3); },
+    async LEAVEPAGE(b) { const idea = L.book.idea; await L.tw(film, { black: 1 }, 0.4, 'in'); clearStage(); film.setBg('book-open'); film.handheld = 0; Object.assign(film.cam, { x: 800, y: 450, zoom: 1 }); film.dark = 0.12; L.spread(idea); if (film.hand.rest) { film.hand.x = 1506; L.tw(film.hand, { up: 0.8 }, 0.9, 'back'); film.hand.rest = 0; } L.tw(film, { black: 0 }, 0.5, 'out'); await L.wait(0.3);
+      if (!L.fast && reading.coached(idea)) { await reading.pageCoach(L, 'move', idea); L.spread(idea); } },
     async READ(b) { const idea = L.book.idea, i = Number(b.pos[0]) - 1; await L.say(b.a.who || L.mentor, idea.page.lines[i], { pose: b.a.pose }); },
     async DO(b) { await L.illus?.steps?.[b.pos[0]]?.(b); },
     // a living illustration that is not a page of the book: ILLUS jars, ILLUS off
@@ -378,6 +399,7 @@ export function lesson(id, { onDone, onLeave, text: given = null, plain = false,
       const bar = (t) => { if (b.pos.includes('bar')) lbarSet(t); };
       if (L.fast) { h.power = 1; return; }
       capHide();
+      if (reading.coached(idea)) { if (film.bg !== 'book-open' && film.bg !== 'book-closed') { await L.openBook({}); L.spread(idea); } await reading.pageCoach(L, 'after', idea); lbarSet(null); return; }
       if (film.bg !== 'book-open' && film.bg !== 'book-closed') { await B.SHOT({ pos: ['book-closed', 'still'], a: { dark: 0.12, fade: 0.5, cam: [800, 450, 1], hand: 0.8, handx: 1506 } }); }
       let got = idea.points.map(() => false);
       await sayIt(L, idea, {
@@ -398,6 +420,28 @@ export function lesson(id, { onDone, onLeave, text: given = null, plain = false,
       });
       lbarSet(null);
     },
+
+    // ----- reading on your own: articles and the reading coach (film/reading.mjs; LEARNING-DESIGN.md section 31) -----
+    //   ARTICLE art.cave [front]     open the book on an article (front: its title, headings and bold words)
+    //   PART... SECTION 2 [mark=why|stop] [words] [wait]   show a part; the kid reads it and presses "I read it"
+    //   MOVE gist [stage=0] part=2  one move of the routine, done on that part
+    //   WHATDO why part=3            only the question "What do you do here?" and its explanation
+    //   ROUTINE art.light [stage=1] [stops=2] [nobefore] [noafter]   the whole routine on an article, coached by the schedule
+    //   AFTER art.cave               close the book, answer the saved questions, open and fix
+    //   COACH before|move|after idea=page.stones     the same coach on a short page of the field book
+    //   WAYS key=ut                  the four ways of thinking about your best friend (Build a concept bubble)
+    async ARTICLE(b) { await reading.open(L, b.pos[0], { front: b.pos.includes('front'), quiet: b.pos.includes('quiet') }); },
+    async SECTION(b) { await reading.section(L, Number(b.pos[0]) - 1, { mark: b.a.mark, words: b.pos.includes('words'), wait: !b.pos.includes('nowait'), front: b.pos.includes('front') }); },
+    async WHATDO(b) { L.vars.ok = await reading.whatDo(L, b.a.who || L.mentor, b.pos[0], b.text || null, { part: b.a.part != null ? b.a.part - 1 : null }); },
+    async ROUTINE(b) { await reading.routine(L, b.pos[0], { stage: b.a.stage ?? null, stops: b.a.stops ?? 1, before: !b.pos.includes('nobefore'), after: !b.pos.includes('noafter'), who: b.a.who }); },
+    async AFTER(b) { await reading.after(L, b.pos[0] || null, { who: b.a.who, tell: b.pos.includes('tell'), all: b.pos.includes('all'), plain: b.pos.includes('plain') }); },
+    //   DRILL art.cave art.light n=5   "What do you do here?" on places in those articles, mixed, nothing named first
+    async DRILL(b) { await reading.drill(L, b.pos, { n: b.a.n ?? 5, who: b.a.who }); },
+    async COACH(b) { await reading.pageCoach(L, b.pos[0], IDEAS[b.a.idea] || L.book?.idea, { who: b.a.who }); },
+    async WAYS(b) { await ways.fourWays(L, b); },
+    async COLORQ(b) { await ways.colorQ(L, b); },
+    async BACKWARD(b) { await ways.backward(L, b); },
+    async TAUGHT(b) { reading.taught(b.pos); },
 
     // put sentence pieces in order to build an explanation
     async ORDER(b) {
@@ -538,7 +582,7 @@ export function lesson(id, { onDone, onLeave, text: given = null, plain = false,
       root = r; root.classList.add('film');
       const text = given ?? await fetch(`src/content/lessons/${id}.txt`, { cache: 'no-store' }).then((x) => x.text());
       script = parse(text); L.script = script; L.mentor = script.meta.mentor || 'wren';
-      L.parts = script.beats.filter((b) => b.key === 'PART').map((b) => ({ name: b.pos[0], label: b.text }));
+      L.parts = [...script.beats, ...Object.values(script.blocks).flat()].filter((b) => b.key === 'PART').sort((x, y) => x.line - y.line).map((b) => ({ name: b.pos[0], label: b.text }));
       await Promise.all([load([...artOf(script, PEOPLE), 'lantern', 'mitten', 'book-open', 'book-closed']), given ? null : loadVoices(id)]);
       await load((script.meta.ideas || '').split(/\s+/).map((i) => IDEAS[i]?.page?.art).filter(Boolean));
       film.hand = new HandLantern();
@@ -549,7 +593,7 @@ export function lesson(id, { onDone, onLeave, text: given = null, plain = false,
       nextBtn = el('button', { class: 'fnext hide', 'aria-label': 'Next', html: '<span>Next</span><i>▸</i>', onclick: (e) => { e.stopPropagation(); sfx.tap(); skip?.(); } });
       root.append(catcher, bookLeft, lawEl, cap, nextBtn, chips, panel, lbar, el('div', { class: 'pips' }, pips), gear('infilm'),
         el('button', { class: 'ghost leave', text: 'Leave', onclick: async () => { L.dead = true; hushVoice(); if (onLeave) return onLeave(L.vars); const m = await import('../scenes/town.mjs'); go(() => m.town()); } }));
-      L.fast = !!param('at') && !nested;      // ?at= skips ahead in the page's own lesson, never in one opened over it
+      L.fast = nested ? !!from : !!(from || param('at'));      // ?at= skips ahead in the page's own lesson, never in one opened over it
       run(script.beats).then(() => { if (!L.dead) B.DONE(); });
     },
     leave() { L.dead = true; hushVoice(); if (nested) return; closeAsk(); closeWork(); bulbOff(); },

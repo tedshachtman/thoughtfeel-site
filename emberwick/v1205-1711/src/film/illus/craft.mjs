@@ -7,7 +7,12 @@
 //   DO write sum at=300,200 size=72 color=chalk w=900 | 1/2 + 1/3      words that write themselves
 //   DO thread a b                                                      a gold thread drawn from one thing to another
 //   DO orb idea at=800,360 r=130 | the nests                           an idea bubble
-//   DO part idea | pond: 3/4 full                                      a part flies into it and it grows
+//   DO part idea from=420,560 | made to someone                        the words go into it, dissolve, and the bubble changes
+//   DO pass idea from=420,560 | made to someone                        the words go past it: it was not being looked at
+//   DO gaze idea       DO gaze past idea       DO gaze off             where attention is (four corner marks)
+//   DO link a b | builds                                               a link between two bubbles, with its words (snap: it lets go like a rubber band)
+//   DO loose a b c     DO tight a b c                                  bubbles that are not linked drift apart
+//   DO way w1 n=1 at=640,290 tag=shape,_size;and_color | A picture        one of the four ways of thinking about your best friend
 //   DO rope line at=300,560 w=1000 parts=4 cut=12 mid=1                a rope between two posts, knotted in parts
 //   DO pin line f=3/4 | 3/4                                            a lantern hung on the rope
 //   DO jar oil at=800,700 h=380 w=230 parts=4 level=3/4                a jar of lamp oil
@@ -22,6 +27,7 @@ import { image } from '../../core/stage.mjs';
 import { glow, flick, AMBER, GOLD } from '../film.mjs';
 import { sfx } from '../../core/audio.mjs';
 import { modelKit } from './model.mjs';
+import { drawIdea, drawWay, drawGaze } from './idea.mjs';
 
 const SERIF = 'Fraunces, Georgia, serif';
 const INK = { chalk: '246,241,226', ink: '62,42,24', gold: '255,226,150', moon: '214,222,255', red: '196,66,44', green: '176,226,150' };
@@ -49,7 +55,7 @@ function make(L) {
   const at = (b, d) => b.a.at || d;
   // where a thread ties on to a thing
   const center = (o) => (o.kind === 'jar' ? [o.x, o.y - o.h / 2] : o.kind === 'text' ? [o.x + (o.align === 'center' ? 0 : o.tw / 2), o.y + o.th / 2] : [o.x + o.dx, o.y + o.dy]);
-  const halfW = (o) => (o.kind === 'pic' ? (o.w / 2 + 13) * o.s : o.kind === 'slip' ? o.w / 2 * o.s : o.kind === 'orb' ? o.r : o.kind === 'jar' ? o.w / 2 : o.kind === 'text' ? o.tw / 2 + 14 : 0);
+  const halfW = (o) => (o.kind === 'pic' ? (o.w / 2 + 13) * o.s : o.kind === 'slip' ? o.w / 2 * o.s : o.kind === 'orb' ? o.r + 8 : o.kind === 'jar' ? o.w / 2 : o.kind === 'text' ? o.tw / 2 + 14 : 0);
   const halfH = (o) => (o.kind === 'pic' ? (o.h / 2 + 13) * o.s : o.kind === 'slip' ? o.h / 2 * o.s : o.kind === 'orb' ? o.r : o.kind === 'jar' ? o.h / 2 : o.kind === 'text' ? o.th / 2 : 0);
   // a thread ties on at the edge that faces the other thing (or at the top, for a thread that arches over)
   const anchor = (o, other, arch) => { const c = center(o); if (!other) return c; if (arch) return [c[0], c[1] - halfH(o)]; const dx = center(other)[0] - c[0]; return Math.abs(dx) > 80 ? [c[0] + Math.sign(dx) * halfW(o), c[1]] : [c[0], c[1] + Math.sign(center(other)[1] - c[1]) * halfH(o)]; };
@@ -99,29 +105,12 @@ function make(L) {
       if (o.under > 0.01) { const w = o.tw * o.under; g.strokeStyle = `rgba(${INK.gold},.95)`; g.lineWidth = 6; g.lineCap = 'round'; g.beginPath(); const x0 = o.align === 'center' ? -o.tw / 2 : 0; g.moveTo(x0, o.th + 8); g.quadraticCurveTo(x0 + w / 2, o.th + 20, x0 + w, o.th + 6); g.stroke(); }
       if (o.strike > 0.01) { const x0 = o.align === 'center' ? -o.tw / 2 : 0; g.strokeStyle = `rgba(${INK.red},.95)`; g.lineWidth = 8; g.lineCap = 'round'; g.beginPath(); g.moveTo(x0 - 10, o.th * 0.62); g.lineTo(x0 - 10 + (o.tw + 20) * o.strike, o.th * 0.38); g.stroke(); }
     },
-    orb(g, o, t) {
-      const r = o.r * (1 + 0.02 * Math.sin(t * 1.3 + o.seed) + o.pulse * 0.12);
-      const gr = g.createRadialGradient(-r * 0.3, -r * 0.35, r * 0.1, 0, 0, r);
-      gr.addColorStop(0, `rgba(255,246,214,${0.34 + 0.2 * o.lit})`); gr.addColorStop(0.55, `rgba(150,180,255,${0.16 + 0.1 * o.lit})`); gr.addColorStop(1, 'rgba(120,150,255,.05)');
-      g.fillStyle = gr; g.beginPath(); g.arc(0, 0, r, 0, 6.28); g.fill();
-      g.strokeStyle = `rgba(225,235,255,${0.75})`; g.lineWidth = 3; g.beginPath(); g.arc(0, 0, r, 0, 6.28); g.stroke();
-      g.strokeStyle = 'rgba(255,255,255,.8)'; g.lineWidth = 5; g.lineCap = 'round'; g.beginPath(); g.arc(0, 0, r * 0.86, -2.5, -1.9); g.stroke();
-      g.fillStyle = 'rgba(255,255,255,.55)'; g.beginPath(); g.ellipse(-r * 0.42, -r * 0.5, r * 0.13, r * 0.07, -0.7, 0, 6.28); g.fill();
-      const n = o.parts.length, total = o.parts.reduce((w, p) => w + 2 * p.r + 10, -10);
-      let cursor = -total / 2;
-      o.parts.forEach((p, i) => {
-        // the parts sit side by side inside the bubble, under its name
-        const tx = cursor + p.r, ty = r * 0.2 + Math.sin(t * 1.1 + i * 2) * 3; cursor += 2 * p.r + 10;
-        const px = p.fx + (tx - p.fx) * p.k, py = p.fy + (ty - p.fy) * p.k, pr = p.r * (0.6 + 0.4 * p.k);
-        const pg = g.createRadialGradient(px - pr * 0.3, py - pr * 0.3, 2, px, py, pr);
-        pg.addColorStop(0, 'rgba(255,236,180,.95)'); pg.addColorStop(1, 'rgba(255,186,96,.5)');
-        g.fillStyle = pg; g.beginPath(); g.arc(px, py, pr, 0, 6.28); g.fill();
-        g.strokeStyle = 'rgba(255,240,200,.9)'; g.lineWidth = 2; g.stroke();
-        g.fillStyle = `rgba(${INK.ink},1)`; g.textAlign = 'center'; g.textBaseline = 'middle';
-        const ls = p.lines; g.font = `600 ${p.fs}px ${SERIF}`; ls.forEach((s, j) => g.fillText(s, px, py + (j - (ls.length - 1) / 2) * p.fs * 1.08));
-      });
-      if (o.label) { g.font = `italic 600 ${Math.round(Math.min(40, r * 0.3))}px ${SERIF}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = 'rgba(255,248,225,.98)'; g.shadowColor = 'rgba(10,14,50,.9)'; g.shadowBlur = 10; g.fillText(o.label, 0, n ? -r * 0.6 : 0); g.shadowColor = 'transparent'; }
-    },
+    // a concept bubble (illus/idea.mjs): nothing is listed inside it; each part changes the whole bubble
+    orb(g, o, t) { drawIdea(g, t, o.r, { name: o.label, parts: o.parts, pulse: o.pulse, focus: o.focus || 0, seed: o.seed }); },
+    way(g, o, t) { drawWay(g, t, o); },
+    gaze(g, o, t) { drawGaze(g, t, o.r, 1); },
+    // words that were said while nobody was looking at the bubble: they go by
+    drift(g, o) { g.font = `italic 600 ${o.fs}px ${SERIF}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.shadowColor = 'rgba(8,10,40,.95)'; g.shadowBlur = 10; g.fillStyle = 'rgba(255,240,205,1)'; g.fillText(o.text, 0, 0); g.shadowColor = 'transparent'; },
     rope(g, o, t) {
       const w = o.w, p = o.p, sag = 14;
       const yAt = (f) => sag * 4 * f * (1 - f) + Math.sin(t * 0.9 + f * 5 + o.seed) * 1.2;
@@ -215,7 +204,8 @@ function make(L) {
       const pt = (u) => [(1 - u) * (1 - u) * ax + 2 * (1 - u) * u * mx + u * u * bx, (1 - u) * (1 - u) * ay + 2 * (1 - u) * u * my + u * u * by3];
       g.lineCap = 'round'; g.shadowColor = `rgba(${o.color},.9)`; g.shadowBlur = 16; g.strokeStyle = `rgba(${o.color},.95)`; g.lineWidth = 5 * z;
       g.beginPath(); for (let i = 0; i <= 40; i++) { const [x, y] = pt(i / 40 * o.p); i ? g.lineTo(x, y) : g.moveTo(x, y); } g.stroke(); g.shadowColor = 'transparent';
-      if (o.p > 0.98) for (let i = 0; i < 3; i++) { const [x, y] = pt((t * 0.35 + i / 3) % 1); glow(g, x, y, 18 * z, 0.9, GOLD); }
+      if (o.p > 0.98 && !o.still) for (let i = 0; i < 3; i++) { const [x, y] = pt((t * 0.35 + i / 3) % 1); glow(g, x, y, 18 * z, 0.9, GOLD); }
+      if (o.label && o.p > 0.5) { const [x, y] = pt(0.5), a = Math.min(1, (o.p - 0.5) * 2); g.font = `italic 600 ${30 * z}px ${SERIF}`; g.textAlign = 'center'; g.textBaseline = 'middle'; const tw2 = g.measureText(o.label).width + 30 * z; g.fillStyle = `rgba(12,16,46,${0.9 * a})`; rr(g, x - tw2 / 2, y - 24 * z, tw2, 48 * z, 24 * z); g.fill(); g.strokeStyle = `rgba(${o.color},${0.9 * a})`; g.lineWidth = 2 * z; g.stroke(); g.fillStyle = `rgba(255,240,205,${a})`; g.fillText(o.label, x, y + 1); }
     },
   };
 
@@ -237,7 +227,7 @@ function make(L) {
       g.restore();
     }
   }
-  function update(dt) { S.t += dt; for (const o of T) { if (o.kind === 'pic') { o.swingV += (-o.swing * 30 - o.swingV * 3.2) * dt; o.swing += o.swingV * dt; } if (o.kind === 'jar' && o.slosh > 0) o.slosh = Math.max(0, o.slosh - dt * 0.5); if (o.kind === 'orb' && o.pulse > 0) o.pulse = Math.max(0, o.pulse - dt * 1.6); if (o.kind === 'rope') for (const p of o.pins) p.swing = Math.max(0, p.swing - dt * 0.7); if (o.kind === 'model') M.update(o, dt); } }
+  function update(dt) { S.t += dt; for (const o of T) { if (o.kind === 'pic') { o.swingV += (-o.swing * 30 - o.swingV * 3.2) * dt; o.swing += o.swingV * dt; } if (o.kind === 'jar' && o.slosh > 0) o.slosh = Math.max(0, o.slosh - dt * 0.5); if (o.kind === 'orb') { if (o.pulse > 0) o.pulse = Math.max(0, o.pulse - dt * 1.6); if (o.loose > 0.001) { o.dx = Math.sin(S.t * 0.7 + o.seed * 3) * 26 * o.loose; o.dy = Math.cos(S.t * 0.9 + o.seed * 5) * 18 * o.loose - 12 * o.loose; } else if (o.loose != null) { o.dx *= 0.9; o.dy *= 0.9; } } if (o.kind === 'rope') for (const p of o.pins) p.swing = Math.max(0, p.swing - dt * 0.7); if (o.kind === 'model') M.update(o, dt); } }
 
   const need = (b) => { const o = by[b.pos[1]]; if (!o) console.warn(`craft: nothing called ${b.pos[1]} (line ${b.line})`); return o; };
   const burst = (o, n = 26) => { const [x, y] = film.screen(...anchor(o), 1); film.sparks.burst(x, y, n, GOLD); };
@@ -269,22 +259,58 @@ function make(L) {
     },
     async orb(b) {
       const p = at(b, [800, 360]);
-      const o = add({ id: b.pos[1], kind: 'orb', x: p[0], y: p[1], r: b.a.r ?? 130, label: b.text || '', parts: [], pulse: 0 });
+      const o = add({ id: b.pos[1], kind: 'orb', x: p[0], y: p[1], r: b.a.r ?? 130, label: b.text || '', parts: [], pulse: 0, focus: 0, loose: 0 });
       if (fast()) return;
       o.s = 0.1; o.a = 0; sfx.kindle?.(); tw(o, { a: 1 }, 0.4); await tw(o, { s: 1 }, 0.8, 'back');
     },
+    // the words of one part go into the bubble, dissolve, and the bubble is a different bubble
     async part(b) {
       const o = need(b); if (!o) return;
-      const from = b.a.from || [1400, 760], fs = b.a.size ?? 30, ls = wrap(b.text, `600 ${fs}px ${SERIF}`, 170), m = measure(`600 ${fs}px ${SERIF}`);
-      const pr = Math.max(46, Math.max(...ls.map((s) => m.measureText(s).width)) / 2 + 16, ls.length * fs * 0.62 + 14);
-      const p = { text: b.text, lines: ls, fs, r: pr, k: 0, fx: from[0] - o.x, fy: from[1] - o.y };
+      const from = b.a.from || [420, 560], p = { text: b.text, k: 0, fx: from[0] - o.x, fy: from[1] - o.y, fs: b.a.size ?? 32 };
       o.parts.push(p);
-      const grow = Math.max(o.r + (b.a.grow ?? 20), o.parts.reduce((w, q) => w + 2 * q.r + 10, -10) / 2 + 34, pr * 1.9);
-      if (fast()) { p.k = 1; o.r = grow; return; }
-      sfx.pick?.(); await tw(p, { k: 1 }, 0.9, 'io');
-      o.pulse = 1; sfx.relight?.(); burst(o, 18); o.lit = Math.min(1, o.lit + 0.3);
-      await tw(o, { r: grow }, 0.5, 'back');
+      if (fast()) { p.k = 1; return; }
+      sfx.pick?.(); tw(o, { focus: 1 }, 0.3);
+      await tw(p, { k: 0.72 }, b.a.in ?? 1.3, 'io');
+      o.pulse = 1; sfx.relight?.(); burst(o, 14);
+      await tw(p, { k: 1 }, 0.6, 'out'); if (!by.gaze) tw(o, { focus: 0 }, 0.5);
     },
+    // the same words, said while looking past the bubble: they go by and nothing changes
+    async pass(b) {
+      const o = need(b); if (!o || fast()) return;
+      const from = b.a.from || [420, 560], d = add({ id: `drift${T.length}`, kind: 'drift', x: from[0], y: from[1], text: b.text, fs: b.a.size ?? 32, a: 0 });
+      sfx.talk?.(3); tw(d, { a: 1 }, 0.25);
+      await tw(d, { x: o.x + (o.x - from[0]) * 0.25, y: o.y - o.r - 70 }, 1.0, 'io');
+      tw(d, { a: 0 }, 0.6); await tw(d, { x: o.x + 380, y: o.y - o.r - 190 }, 0.9, 'in'); drop(d);
+    },
+    // attention: DO gaze name (go to it and hold), DO gaze past name (slide off it), DO gaze off
+    async gaze(b) {
+      if (b.pos[1] === 'off') { const q = by.gaze; if (q) { await tw(q, { a: 0 }, 0.3); drop(q); } for (const o of T) if (o.kind === 'orb') tw(o, { focus: 0 }, 0.3); return; }
+      const past = b.pos[1] === 'past', o = by[past ? b.pos[2] : b.pos[1]]; if (!o) return;
+      let q = by.gaze; const fresh = !q;
+      if (fresh) { q = add({ id: 'gaze', kind: 'gaze', x: o.x, y: o.y, r: o.r, a: 0 }); T.splice(T.indexOf(q), 1); T.push(q); }
+      if (fast()) { q.x = o.x; q.y = o.y; q.r = o.r; q.a = past ? 0 : 1; return; }
+      if (past) { tw(o, { focus: 0 }, 0.4); tw(q, { a: 0.35 }, 0.8); await tw(q, { x: o.x + o.r * 2.3, y: o.y - o.r * 1.5, r: o.r * 0.5 }, 0.8, 'io'); return; }
+      for (const x of T) if (x.kind === 'orb' && x !== o) tw(x, { focus: 0 }, 0.3);
+      if (fresh) { q.r = o.r * 1.8; tw(q, { a: 1 }, 0.3); await tw(q, { r: o.r }, 0.45, 'out'); }
+      else { tw(q, { a: 1 }, 0.2); await tw(q, { x: o.x, y: o.y, r: o.r }, b.a.in ?? 0.28, 'out'); }
+      tw(o, { focus: 1 }, 0.3); sfx.tap?.();
+    },
+    // a link between two bubbles, with the words that carried you across. snap: it was charged, and it lets go.
+    async link(b) {
+      const A = by[b.pos[1]], B2 = by[b.pos[2]]; if (!A || !B2) return;
+      const o = add({ id: b.a.id || `ln-${b.pos[1]}-${b.pos[2]}`, kind: 'thread', from: b.pos[1], to: b.pos[2], p: 0, color: INK.gold, sag: b.a.sag ?? 0, arch: b.a.arch, label: b.text || '', still: !b.pos.includes('live') });
+      if (fast()) { o.p = 1; return; }
+      if (b.pos.includes('snap')) { A.pulse = 1; sfx.line?.(); await tw(o, { p: 1 }, 0.22, 'in'); B2.pulse = 1; burst(B2, 20); sfx.relight?.(); await L.wait(0.25); }
+      else { sfx.chirp?.(); await tw(o, { p: 1 }, b.a.in ?? 0.8, 'io'); }
+    },
+    async loose(b) { for (const id of b.pos.slice(1)) { const o = by[id]; if (o) tw(o, { loose: 1 }, 0.9, 'io'); } await L.wait(0.5); },
+    async tight(b) { for (const id of b.pos.slice(1)) { const o = by[id]; if (o) tw(o, { loose: 0 }, 0.6, 'io'); } await L.wait(0.4); },
+    async way(b) {
+      const p = at(b, [800, 300]), o = add({ id: b.pos[1], kind: 'way', x: p[0], y: p[1], w: b.a.w ?? 262, h: b.a.h ?? 384, n: b.a.n ?? 1, title: b.text || '', tag: String(b.a.tag ?? '').split(';').map((x) => x.replace(/_/g, ' ').trim()).filter(Boolean), pick: 0 });
+      if (fast()) return;
+      o.dy = 40; o.a = 0; sfx.page?.(); tw(o, { a: 1 }, 0.35); await tw(o, { dy: 0 }, 0.55, 'back');
+    },
+    async pick(b) { const o = need(b); if (o) { if (!fast()) sfx.relight?.(); await tw(o, { pick: b.a.to ?? 1 }, 0.4); } },
     async rope(b) {
       const p = at(b, [300, 560]);
       const o = add({ id: b.pos[1], kind: 'rope', x: p[0], y: p[1], w: b.a.w ?? 1000, parts: b.a.parts ?? 1, cut: b.a.cut ?? 0, cutK: 0, names: b.pos.includes('names'), ink: b.pos.includes('ink'), mid: 0, pins: [], p: 0 });
