@@ -104,6 +104,7 @@ const CHAPTER = [
   { n: 6, id: 'read-5', name: 'After the last line', sub: 'Close and answer. Say it. Make the word stick. Come back.', img: 'wren-proud' },
   { n: 7, id: 'read-6', name: 'On your own', sub: 'A whole article. Nobody names the moves.', img: 'wren-wave' },
 ];
+const NIGHT = { place: 'company-library', img: 'wren-offer' };
 const readId = (v) => (v === 'night' ? 'read-night' : /^[1-6]$/.test(v) ? 'read-' + v : v);
 function chapter() {
   return {
@@ -117,7 +118,7 @@ function chapter() {
           el('div', { class: 'lpic', style: { backgroundImage: `url(../art/${c.place || 'company-library'}.webp)` } }, el('img', { class: 'lwho', src: `../art/${c.img}.webp`, alt: '' })),
           el('b', { class: c.name.length > 26 ? 'long' : c.name.length > 22 ? 'mid' : '', text: `${c.n}. ${c.name}` }), el('span', { text: c.sub }), done(c) ? el('i', { text: 'done once' }) : null)),
           el('a', { class: 'lcard', href: '?read=night', style: { animationDelay: '.32s' } },
-            el('div', { class: 'lpic', style: { backgroundImage: 'url(art/company-library.webp)' } }, el('img', { class: 'lwho', src: 'art/wren-offer.webp', alt: '' })),
+            el('div', { class: 'lpic', style: { backgroundImage: `url(../art/${NIGHT.place}.webp)` } }, el('img', { class: 'lwho', src: `../art/${NIGHT.img}.webp`, alt: '' })),
             el('b', { text: 'A reading night' }), el('span', { text: 'One article on your own. The help fades move by move.' }))),
         el('div', { class: 'shelffoot' }, el('a', { href: location.pathname, text: 'The Crossing, the whole evening' }), el('span', { text: ' · ' }), el('a', { href: '?learn', text: 'The strategy lessons' }))));
     },
