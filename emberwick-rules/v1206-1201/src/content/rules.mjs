@@ -32,13 +32,14 @@ function slip(a, b) { // within one typo
   while (i < a.length && j < b.length) { if (a[i] === b[j]) { i++; j++; continue; } if (++n > 1) return false; if (a.length > b.length) i++; else if (a.length < b.length) j++; else { i++; j++; } }
   return n + (a.length - i) + (b.length - j) <= 1;
 }
-// Which rule did the player name? Returns the rule's number, 0 when the words fit no rule, -1 when they fit two equally.
-export function matchRule(typed) {
+// Which rule did the player name? Returns the rule's number, or 0 when the words fit no rule. Words that fit two rules
+// equally count for the asked rule when it is one of them (Ted, 12/6: never hold up an answer over its wording).
+export function matchRule(typed, target = 0) {
   const t = norm(typed); if (!t) return 0;
   const exact = DATA.rules.filter((r) => norm(r.name) === t || r.handles.some((h) => norm(h) === t));
   if (exact.length === 1) return exact[0].n;
   const tw = words(t); if (!tw.length) return 0;
-  let best = 0, bestScore = 0, tie = false;
+  let best = 0, bestScore = 0, tied = [];
   for (const r of DATA.rules) {
     let score = 0;
     for (const h of r.handles) { const hn = norm(h); if (hn === t) score = Math.max(score, 10); else if (t.length >= 5 && hn.includes(t)) score = Math.max(score, 6); else if (hn.length >= 5 && t.includes(hn)) score = Math.max(score, 7); }
@@ -49,9 +50,10 @@ export function matchRule(typed) {
     // words from the rule's own name break a tie ("both ways" is rule 8's name, and only an echo of rule 17's)
     const own = new Set(words(r.name)), named = tw.filter((w) => own.has(w)).length;
     score = Math.max(score, hit ? 2 + 3 * hit / tw.length + hit * 0.5 + named * 0.25 : 0);
-    if (score > bestScore) { best = r.n; bestScore = score; tie = false; } else if (score && score === bestScore) tie = true;
+    if (score > bestScore) { best = r.n; bestScore = score; tied = [r.n]; } else if (score && score === bestScore) tied.push(r.n);
   }
-  return bestScore >= 3 ? (tie ? -1 : best) : 0;   // -1: the words fit two rules equally, so ask for a word more
+  if (bestScore < 3) return 0;
+  return tied.length > 1 && tied.includes(target) ? target : best;
 }
 
 // ---------- making a problem ----------
@@ -71,10 +73,11 @@ let seenCase = () => false;
 function spot(r, s, level, extra = {}) {
   const name = r.name, two = r.case2 && !seenCase(r);
   return {
-    part: 'rule', level, target: r.n, ask: lined(s.s), here: s.here, sub: 'Which rule? Say its first move here out loud, then type a word or two of its name.',
+    part: 'rule', level, target: r.n, ask: lined(s.s), here: s.here, sub: 'Which rule? Say its first move here out loud, then type a word or two of its name, or leave it blank to see it.',
     hint: two ? { case: r.case2, solved: r.solved2 } : { case: r.case, solved: r.solved },
     check(v) {
       if (v.n === r.n) return { ok: true, note: `Yes: ${name}.` };
+      if (!v.n && v.typed) return { ok: false, tag: 'faded', unread: true };
       const said = BY_N.get(v.n);
       if (extra.lure && v.n === extra.lure.n) return { ok: false, tag: 'wrong-story', why: `That's the look-alike, <b>${extra.lure.name}</b>. This one is <b>${name}</b>. ${extra.why}` };
       if (said) return { ok: false, tag: 'wrong-story', why: `You named <b>${said.name}</b>. This one is <b>${name}</b>.<br>Here: ${s.here}` };
@@ -86,9 +89,9 @@ function spot(r, s, level, extra = {}) {
 
 function keyCard(r) {
   return {
-    part: 'rule', level: 1, target: r.n, ask: lined(r.key), sub: 'Which rule fits this kind of situation? Say its move out loud, then type a word or two of its name.',
+    part: 'rule', level: 1, target: r.n, ask: lined(r.key), sub: 'Which rule fits this kind of situation? Say its move out loud, then type a word or two of its name, or leave it blank to see it.',
     here: r.lines.join(' '), hint: { case: r.case, solved: r.solved },
-    check(v) { return v.n === r.n ? { ok: true, note: `Yes: ${r.name}.` } : { ok: false, tag: v.n ? 'wrong-story' : 'faded', why: `It's <b>${r.name}</b>. ${r.lines.join(' ')}` }; },
+    check(v) { return v.n === r.n ? { ok: true, note: `Yes: ${r.name}.` } : !v.n && v.typed ? { ok: false, tag: 'faded', unread: true } : { ok: false, tag: v.n ? 'wrong-story' : 'faded', why: `It's <b>${r.name}</b>. ${r.lines.join(' ')}` }; },
   };
 }
 

@@ -161,6 +161,7 @@ export function house({ rounds = false, room: startRoom = null, placing = null, 
         'Welcome home, lamplighter. Every lantern in this house is one of your rules.',
         embers ? `${['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve'][embers] || embers} of them are from November. They have burned down to embers. An ember comes back like any light.` : 'The house is waiting for its first lights.',
         'Evening rounds brings back each flickering rule. You get a situation. Say the rule\'s first move out loud. Then type a word or two of the rule\'s name.',
+        'Don\'t fuss over the words. If the page can\'t tell which rule you mean, it shows you the rule and you say whether you had it. Leave it blank and it just shows you.',
         'When few lights are flickering, Ines the clockmaker has new rules for you. Three a night, at most.',
         { text: 'A light you don\'t use goes dim. That\'s not bad. That\'s how lights are.', law: true },
       ]);

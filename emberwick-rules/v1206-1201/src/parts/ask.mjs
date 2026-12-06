@@ -68,32 +68,33 @@ const PARTS = {
     };
   },
   // Name the rule (Ted's rules copy, content/rules.mjs). The typed words are checked against the rule's name and
-  // its handles. The hint is an analogy, for everyone (Classroom DNA, 12/5): an earlier case of the same rule, and
-  // opening it asks for the story both share, written in a few words, before going on.
+  // its handles. The hint is an analogy, for everyone (Classroom DNA, 12/5): an earlier case of the same rule, and the
+  // question of what story both tell.
+  // Ted, 12/6: a box for free words never requires a certain string, or a certain feature in the answer. Nothing here
+  // blocks the button. Blank shows the answer. Words that fit no rule (or two rules) are never marked wrong for it:
+  // the answer is shown and the player says whether they had it. Only naming a different rule is a miss.
   rule(p, changed) {
     const c = el('input', { class: 'cell rulein', autocomplete: 'off', autocapitalize: 'off', autocorrect: 'off', spellcheck: 'false', placeholder: 'the rule, in a word or two', 'aria-label': 'which rule' });
-    // words that fit two rules equally aren't graded: the player is asked for a word more
-    const more = el('p', { class: 'more hide', text: 'Those words fit more than one rule. Add a word.' });
-    c.addEventListener('input', () => { more.classList.toggle('hide', !(c.value.trim() && idea.match(c.value) === -1)); changed(); });
+    c.addEventListener('input', () => changed());
     let box = null;
     const hintBtn = p.hint ? el('button', { class: 'ghost dark hintbtn', text: 'Same story? A hint', onclick: () => openHint() }) : null;
     function openHint() {
       if (box) return;
       hintBtn.remove();
-      const ta = el('textarea', { class: 'hintta', placeholder: 'The story both tell, in a few words', 'aria-label': 'the story both share' });
-      const ok = el('button', { class: 'btn small', text: 'That\'s the story', disabled: true, onclick: () => { p._hinted = ta.value.trim(); ta.readOnly = true; ok.remove(); sfx.line(); c.focus(); changed(); } });
-      ta.addEventListener('input', () => { ok.disabled = ta.value.trim().split(/\s+/).length < 3; });
+      // opening the hint is the help, so the rule stays on its step whatever is written; the box itself is optional
+      const ta = el('textarea', { class: 'hintta', placeholder: 'Say it out loud, or write it here if you like', 'aria-label': 'the story both share' });
       box = el('div', { class: 'hintbox' }, el('b', { text: 'A case you have seen. ' }), el('span', { html: rich(lines(p.hint.case)) }), el('div', { class: 'solved', html: rich(lines(p.hint.solved)) }),
-        el('p', { class: 'sub', text: 'Before you go on: what story do this case and the one above both tell? Write it in story words, so it fits both.' }), ta, el('div', { class: 'foot' }, el('span', { class: 'sp' }), ok));
-      wrap.insertBefore(box, wrap.firstChild); p._hinting = true; changed();
+        el('p', { class: 'sub', text: 'What story do this case and the one above both tell? Say it in story words, so it fits both. Then name the rule below.' }), ta);
+      wrap.insertBefore(box, wrap.firstChild); p._hinted = true; p._hintTa = ta; changed();
       setTimeout(() => ta.focus(), 60);
     }
     const idea = IDEAS[p.idea];   // the rules pack is only loaded on its own page, so its tools come through the idea
-    const wrap = el('div', { class: 'ruleask' }, el('div', { class: 'fracin' }, c), more, hintBtn);   // the rules pack is only loaded on its own page, so its tools come through the idea
+    const wrap = el('div', { class: 'ruleask' }, el('div', { class: 'fracin' }, c), hintBtn);
     return {
       el: wrap,
-      get: () => { if (!c.value.trim() || (p._hinting && !p._hinted)) return null; const n = idea.match(c.value); return n === -1 ? null : { typed: c.value.trim(), n, hinted: p._hinted || null }; },
-      focus: () => c.focus(), lock() { c.readOnly = true; hintBtn?.remove(); }, mark(ok) { c.classList.add(ok ? 'ok' : 'no'); },
+      label: () => (c.value.trim() ? null : 'Show me'),
+      get: () => { const typed = c.value.trim(); return { typed, n: typed ? idea.match(typed, p.target) : 0 }; },
+      focus: () => c.focus(), lock() { c.readOnly = true; hintBtn?.remove(); if (p._hintTa) p._hintTa.readOnly = true; }, mark(ok) { c.classList.add(ok ? 'ok' : 'no'); },
       fill(right) { c.value = right ? idea.nameOf(p.target) : 'zzz'; changed(); },
     };
   },
@@ -179,7 +180,7 @@ function one(p, { kicker = '', sureProbe = false, button = 'Light it', lead = nu
     const t0 = performance.now();
     let sure = null, done = false, part;
     const go = el('button', { class: 'btn', text: button, disabled: true, onclick: submit });
-    const changed = () => { go.disabled = !part.get(); };
+    const changed = () => { go.disabled = !part.get(); if (part.label) go.textContent = part.label() || button; };
     part = PARTS[p.part || 'frac'](p, changed);
     const sureRow = el('div', { class: 'sure hide' }, el('span', { text: 'How sure are you?' }),
       ...[['sure', 'Sure'], ['think', 'I think so'], ['guess', 'Guessing']].map(([k, label]) => el('button', { text: label, onclick: (e) => { sure = k; sureRow.querySelectorAll('button').forEach((b) => b.classList.remove('sel')); e.currentTarget.classList.add('sel'); sfx.pick(); submit(); } })));
@@ -204,6 +205,7 @@ function one(p, { kicker = '', sureProbe = false, button = 'Light it', lead = nu
       withStory ? el('div', { class: 'two' }, storyStrip(p.story), el('div', {}, body)) : body,
       el('div', { class: 'foot' }, sureRow, el('span', { class: 'sp' }), go),
     ].flat().filter(Boolean));
+    changed();
     setTimeout(() => part.focus(), 60);
     setLive((right) => { part.fill(right); submit(); if (!done) { sureRow.querySelector('button')?.click(); } });
     pg.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey && e.target.tagName !== 'TEXTAREA') { if (done) return; e.preventDefault(); if (!go.disabled) submit(); } else if (e.target.tagName !== 'INPUT' && e.target.tagName !== 'TEXTAREA') part.keys?.(e); });
@@ -216,7 +218,7 @@ function one(p, { kicker = '', sureProbe = false, button = 'Light it', lead = nu
       done = true;
       const ms = performance.now() - t0;
       const v = judge(p, r);
-      part.lock(); part.mark(v.ok);
+      part.lock(); if (!v.unread) part.mark(v.ok);
       go.disabled = true;
       resolve({ ...v, ms, resp: r, sure, fast: v.ok && ms < (FAST_MS[p.part || 'frac'] || 0), selfScored: !!part.selfScored, page: pg, note, go });
     }
@@ -321,8 +323,13 @@ export async function ask(id, level, me, { sureProbe = false, kicker, mend: doMe
 
   if (p.part === 'rule') {
     // a rule named with the hint open stays where it is on the ladder: the hint did part of the finding
-    if (p._hinted) { out.sure = 'guess'; out.fast = false; out.hinted = true; out.text = p._hinted; }
-    if (res.ok && !(await hereCheck(res, p))) { out.ok = false; out.tag = 'faded'; res.ok = false; res.note.classList.remove('good'); res.why = `The rule was right. Its move here: ${p.here}`; }
+    if (p._hinted) { out.sure = 'guess'; out.fast = false; out.hinted = true; out.text = p._hintTa?.value.trim() || null; }
+    if (res.unread) {
+      // words the page couldn't read as a rule: show the answer, and the player says whether they had it
+      const had = await hereCheck(res, p, true);
+      out.fast = false;
+      if (had) { out.ok = res.ok = true; out.tag = null; } else { res.why = `It's <b>${IDEAS[p.idea].nameOf(p.target)}</b>.` + (p.here ? `<br>Here: ${p.here}` : ''); }
+    } else if (res.ok && !(await hereCheck(res, p))) { out.ok = false; out.tag = 'faded'; res.ok = false; res.note.classList.remove('good'); res.why = `The rule was right. Its move here: ${p.here}`; }
   }
   if (res.ok) {
     // a say-it that was ticked in full is sometimes checked with a quick probe (calibration)
@@ -345,7 +352,7 @@ export async function ask(id, level, me, { sureProbe = false, kicker, mend: doMe
   // the mistake picks a mentor, who names the craft that would have caught it
   p.subject = idea.subject;
   const rec = recommend(out, p);
-  if (rec) { out.mentor = rec.who; out.craft = rec.craft; await wait(650); res.page.classList.add('told'); res.page.insertBefore(mentorStrip(rec), res.page.querySelector('.foot')); sfx.page(); if (res.page.scrollHeight > res.page.clientHeight + 4) res.page.scrollTop = res.page.scrollHeight; }
+  if (rec) { out.mentor = rec.who; out.craft = rec.craft; await wait(650); res.page.classList.add('told'); res.page.insertBefore(mentorStrip(rec), res.page.querySelector(':scope > .foot')); sfx.page(); if (res.page.scrollHeight > res.page.clientHeight + 4) res.page.scrollTop = res.page.scrollHeight; }
   await new Promise((r) => { res.go.textContent = rec?.move ? `Mend it with ${rec.first}` : 'Mend it'; res.go.disabled = false; res.go.classList.remove('hide'); res.go.onclick = r; res.go.focus(); setLive(() => r()); });
   out.mended = true;
   out.twinOk = await mend(p, id, me, kicker, rec);
@@ -354,14 +361,15 @@ export async function ask(id, level, me, { sureProbe = false, kicker, mend: doMe
 
 // A rule named right: the move it makes here is shown, and the player says whether they had it (they said it
 // out loud before pressing Enter). One tap. Resolves true when they had it.
-function hereCheck(res, p) {
+// unread: the typed words fit no one rule, so the rule is shown too, and the player says whether they had both.
+function hereCheck(res, p, unread = false) {
   const name = IDEAS[p.idea].nameOf(p.target);
-  res.note.innerHTML = rich(`Yes: <b>${name}</b>.` + (p.here ? `<span class="here">Here: ${p.here}</span>` : ''));
-  res.note.classList.remove('hide'); res.note.classList.add('good'); sfx.line();
-  if (!p.here) return Promise.resolve(true);
+  res.note.innerHTML = rich((unread ? `The rule: <b>${name}</b>.` : `Yes: <b>${name}</b>.`) + (p.here ? `<span class="here">Here: ${p.here}</span>` : ''));
+  res.note.classList.remove('hide'); res.note.classList.toggle('good', !unread); if (!unread) sfx.line();
+  if (!p.here && !unread) return Promise.resolve(true);
   return new Promise((resolve) => {
-    const yes = el('button', { class: 'btn small', text: 'I had that move', onclick: () => done(true) });
-    const no = el('button', { class: 'ghost dark', text: 'Not that move', onclick: () => done(false) });
+    const yes = el('button', { class: 'btn small', text: unread ? 'I had it' : 'I had that move', onclick: () => done(true) });
+    const no = el('button', { class: 'ghost dark', text: unread ? 'I didn\'t' : 'Not that move', onclick: () => done(false) });
     const row = el('div', { class: 'foot herefoot' }, el('span', { class: 'sp' }), no, yes);
     res.go.classList.add('hide'); res.page.appendChild(row);
     const key = (e) => { if (e.key === 'Enter') { e.preventDefault(); done(true); } };
