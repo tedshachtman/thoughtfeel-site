@@ -21,7 +21,7 @@
 
 import { el } from '../core/stage.mjs';
 import { sfx } from '../core/audio.mjs';
-import { log, now, save } from '../core/save.mjs';
+import { log, now, save, state } from '../core/save.mjs';
 import { rich, plain } from '../content/kit.mjs';
 import { GOLD } from './film.mjs';
 import { card, closeCard, fillIn, words, tiles, lineIn, unheard, sawMiss, sawHit } from '../parts/make.mjs';
@@ -119,6 +119,30 @@ export async function explain(L, b) {
   sfx.dim?.();
   await coach(L, who, o);
   return done(L, who, b, o, false, 'coached');
+}
+
+// ---------- THINK: a question to reason about (Ted's rules copy) ----------
+// Ted, 12/6: free words are never required, and he's talking out loud. The box is there if he wants to write; Next
+// always goes on. What he writes is kept with the rule (S.ruleNotes), so his own versions are there when he comes back.
+export async function think(L, b) {
+  const who = b.pos[0] || L.mentor, q = L.sub(b.text);
+  if (L.fast) return;
+  await L.say(who, q, { keep: true, pose: b.a.pose });
+  L.capHide();
+  const ta = el('textarea', { class: 'mwords', placeholder: 'Say it out loud, or write it here', 'aria-label': 'your thinking', spellcheck: 'false', rows: 3 });
+  const w = { onchange: null };
+  ta.addEventListener('input', () => w.onchange?.());
+  Object.assign(w, { el: el('div', { class: 'mtext' }, ta), get: () => ({ text: ta.value.trim() }), ok: () => true, focus() {}, lock() { ta.readOnly = true; }, mark() {}, fill() {}, dispose() {} });
+  const pending = card(L, { ask: q, widget: w, button: 'Next', place: 'top' });
+  w.onchange?.();
+  const r = await pending;
+  closeCard(L, w);
+  const text = r.resp.text;
+  if (text) {
+    log('text', { lesson: L.id, beat: b.line, key: b.a.key || 'think', sealed: text });
+    const S = state(), idea = L.vars.idea;
+    if (idea) { ((S.ruleNotes ||= {})[idea] ||= []).push({ t: now(), key: b.a.key || 'think', q, text }); save(); }
+  }
 }
 
 // ---------- TYPE: numbers into blanks ----------

@@ -3,7 +3,8 @@
 
 import { PACK } from './pack.mjs';
 // Ted's rules copy keeps a save of its own, so it never mixes with a class save on the same device
-const KEY = PACK === 'class' ? 'emberwick.v1' : `emberwick.${PACK}.v1`;
+// Ted's rules copy started over on 12/6 when it became lessons (v2); the puzzle version's save stays under v1
+const KEY = PACK === 'class' ? 'emberwick.v1' : PACK === 'rules' ? 'emberwick.rules.v2' : `emberwick.${PACK}.v1`;
 const q = new URLSearchParams(location.search);
 
 // ---------- the clock (so days can be skipped while testing: ?day=3, or shift() from the console) ----------

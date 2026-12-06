@@ -4,8 +4,8 @@
 
 import { W, H, go, paint, el, toast, wait } from '../core/stage.mjs';
 import { glow, drawLantern, darkness, flick, Moths, Sparks, vignette, AMBER, GOLD, MOON } from '../fx/light.mjs';
-import { state, now, save } from '../core/save.mjs';
-import { stateOf, isDue, buildRound, census, GAPS, dayOf } from '../mind/scheduler.mjs';
+import { state, now, save, log } from '../core/save.mjs';
+import { stateOf, isDue, buildRound, census, GAPS, dayOf, grade, newMind, gapDays } from '../mind/scheduler.mjs';
 import { relight, place, tonight } from '../mind/play.mjs';
 import { bridges } from '../mind/bridges.mjs';
 import { setLive } from '../core/robot.mjs';
@@ -16,7 +16,7 @@ import { rich } from '../content/kit.mjs';
 import { talk } from '../core/talk.mjs';
 import { sfx } from '../core/audio.mjs';
 import { town } from './town.mjs';
-import { letter, away, tendedToday, nights } from '../mind/nights.mjs';
+import { letter, away, tendedToday, nights, tend } from '../mind/nights.mjs';
 import { showLetter, journal } from '../parts/paper.mjs';
 import { pimBack, pimAnswered } from '../mind/dim.mjs';
 import { RULES } from '../core/pack.mjs';
@@ -42,6 +42,11 @@ function chainRule(S) {
   const from = warm.length ? warm : pool;
   return from.length ? from[Math.floor(Math.random() * from.length)] : null;
 }
+// Ted's rules copy is lessons now (Ted, 12/6): the next lesson is the first rule, in order, whose lesson he hasn't had.
+const lessonOf = (idea) => 'rule-' + String(idea.n).padStart(2, '0');
+const ruleIdeas = () => Object.values(IDEAS).filter((i) => i.rule?.lesson).sort((a, b) => a.n - b.n);
+function nextLesson(S) { return RULES ? ruleIdeas().find((i) => !S.seen['lesson:' + lessonOf(i)]?.done) || null : null; }
+const NUM = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve'];
 const mmss = (ms) => { const s2 = Math.round(ms / 1000); return `${Math.floor(s2 / 60)}:${String(s2 % 60).padStart(2, '0')}`; };
 
 
@@ -126,10 +131,10 @@ export function house({ rounds = false, room: startRoom = null, placing = null, 
     bar = el('div', { class: 'bar' },
       el('div', { class: 'where', html: `${ROOMS[room].name}<small>${here.length ? `${here.length} ${here.length === 1 ? 'light' : 'lights'} live here` : 'No lights here yet'}</small>` }),
       el('div', { class: 'pill' }, el('span', { class: 'dot' }), el('b', { text: String(c.bright + c.glow) }), ` of ${c.all} burning`),
-      c.due ? el('button', { class: 'btn small', text: `Evening rounds (${c.due})`, onclick: () => runRounds() }) : null,
+      c.due && !RULES ? el('button', { class: 'btn small', text: `Evening rounds (${c.due})`, onclick: () => runRounds() }) : null,
+      RULES && nextLesson(S) ? el('button', { class: 'btn small', text: `Lesson ${nextLesson(S).n} of ${Object.keys(IDEAS).length}`, onclick: () => toLesson(nextLesson(S)) }) : null,
+      RULES && c.due ? el('button', { class: nextLesson(S) ? 'ghost' : 'btn small', text: `Think again (${c.due})`, onclick: () => thinkAll() }) : null,
       ep ? el('button', { class: c.due ? 'ghost' : 'btn small', text: `Tonight: ${ep.place}`, onclick: () => toEpisode(ep) }) : null,
-      RULES && newRules(S).length ? el('button', { class: c.due ? 'ghost' : 'btn small', text: `New rules from Ines (${newRules(S).length})`, onclick: () => toInes() }) : null,
-      RULES && chainRule(S) ? el('button', { class: 'ghost', text: 'A chain', onclick: () => chain() }) : null,
       el('button', { class: 'ghost', text: 'Journal', onclick: async () => { if (busy) return; busy = true; await journal(root); busy = false; } }),
       tendedToday() ? el('button', { class: 'ghost', text: 'Lamps down', onclick: () => toNight() }) : null,
       RULES ? null : el('button', { class: 'ghost', text: 'To town', onclick: () => go(() => town()) }));
@@ -156,16 +161,16 @@ export function house({ rounds = false, room: startRoom = null, placing = null, 
   async function arrive() {
     if (RULES && !S.seen.rulesIntro && !busy) {
       busy = true;
-      const embers = Object.values(S.lanterns).filter((l) => l.seeded).length;
-      await talk('wren', [
-        'Welcome home, lamplighter. Every lantern in this house is one of your rules.',
-        embers ? `${['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve'][embers] || embers} of them are from November. They have burned down to embers. An ember comes back like any light.` : 'The house is waiting for its first lights.',
-        'Evening rounds brings back each flickering rule. You get a situation. Say the rule out loud, and its first move. Then light it.',
-        'The page shows you the rule and its move. You say whether you had it.',
-        'When few lights are flickering, Ines the clockmaker has new rules for you. Three a night, at most.',
+      const next = nextLesson(S), total = Object.keys(IDEAS).length;
+      const a = await talk('wren', [
+        'Welcome home, lamplighter. Every lantern in this house will be one of your rules.',
+        `Ines the clockmaker teaches them, one lesson at a time, in order. ${total} in all.`,
+        'Each lesson ends with versions of your own. Make them, and reason about them. Nobody checks them.',
+        'When a light flickers, think it through again. Say the rule, then make a new version.',
         { text: 'A light you don\'t use goes dim. That\'s not bad. That\'s how lights are.', law: true },
-      ]);
-      S.seen.rulesIntro = 1; save(); busy = false;
+      ], { actions: next ? [['lesson', `Lesson ${next.n}: ${next.name}`], ['look', 'Look around first', false]] : null });
+      S.seen.rulesIntro = 1; S.seen[`greet:${dayOf(now())}`] = 1; save(); busy = false;
+      if (a === 'lesson') { toLesson(next); return; }
     }
     const l = letter();
     if (l && !busy) { busy = true; await showLetter(root, l); busy = false; build(); }
@@ -189,6 +194,7 @@ export function house({ rounds = false, room: startRoom = null, placing = null, 
   // One thing is suggested, by a person, in one line (LEARNING-DESIGN.md, section 4). Once a day.
   async function greet() {
     const ep = tonight(), due = census(S.lanterns, now()).due, key = `greet:${dayOf(now())}`;
+    if (RULES) return greetRules(due, key);
     if (busy || !S.seen['lesson:first-light'] || S.seen[key] || (!ep && !due)) return;
     S.seen[key] = 1; save();
     const count = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve'][due] || String(due);
@@ -200,6 +206,62 @@ export function house({ rounds = false, room: startRoom = null, placing = null, 
     if (due && ep) lines.push('Your own lights first. Then the town\'s.');
     const a = await talk('wren', lines, { actions: due ? [['rounds', `Start evening rounds (${due})`], ['look', 'Look around first', false]] : [['ep', ep.go], ['look', 'Stay here', false]] });
     if (a === 'rounds') runRounds(); else if (a === 'ep') toEpisode(ep);
+  }
+
+  // Ted's rules copy: Wren says what is waiting, once a day: lights to think through again, and the next lesson.
+  async function greetRules(due, key) {
+    const next = nextLesson(S);
+    if (busy || S.seen[key] || (!due && !next)) return;
+    S.seen[key] = 1; save();
+    const count = NUM[due] || String(due), lines = [away() >= 2 ? 'There you are, lamplighter. The lamps kept.' : 'Evening, lamplighter.'];
+    if (due) lines.push(`${count} of your rules ${due === 1 ? 'is' : 'are'} flickering. Think ${due === 1 ? 'it' : 'them'} through again when you like.`);
+    if (next) lines.push(`Ines has lesson ${next.n} ready: ${next.name}.`);
+    const a = await talk('wren', lines, { actions: [...(next ? [['lesson', `Lesson ${next.n}`]] : []), ...(due ? [['think', `Think again (${due})`, !next]] : []), ['look', 'Look around first', false]] });
+    if (a === 'lesson') toLesson(next); else if (a === 'think') thinkAll();
+  }
+  // A lesson in Ines's shop (content/rule-lesson.mjs). A first lesson brings a new light home to be placed.
+  async function toLesson(idea) {
+    if (busy || !idea) return;
+    busy = true; sfx.page();
+    const [{ lesson }, { ruleScript }] = await Promise.all([import('../film/lesson.mjs'), import('../content/rule-lesson.mjs')]);
+    const had = !!S.lanterns[idea.id];
+    go(() => lesson(lessonOf(idea), { text: ruleScript(idea.rule), vars: { idea: idea.id },
+      onDone: () => go(() => house(had ? { room: idea.room } : { placing: [idea.id] })), onLeave: () => go(() => house({ room: idea.room })) }));
+  }
+  // Think a flickering rule through again (parts/rethink.mjs): say it from its key, see it, make a new version.
+  async function thinkOne(id, kicker) {
+    const l = S.lanterns[id];
+    if (l.room !== room) { room = l.room; swap = 1; build(); await wait(250); }
+    hot = id; await wait(260); hot = null;
+    const { rethink } = await import('../parts/rethink.mjs');
+    const out = await rethink(id, { kicker });
+    const t = now(); S.mind = S.mind || newMind();
+    const moved = grade(l, { ok: out.ok, sure: out.ok ? 'think' : null, fast: false, level: 2 }, t, S.mind);
+    if (out.text) ((S.ruleNotes ||= {})[id] ||= []).push({ t, key: 'again', text: out.text });
+    if (out.ok) tend();
+    log('answer', { idea: id, ok: out.ok ? 1 : 0, part: 'rethink', moved: moved.kind, wrote: out.text ? 1 : 0 });
+    save();
+    const p = pos(l);
+    if (out.ok && moved.kind !== 'early') { sparks.burst(p.x, p.y + p.h * 0.55, moved.owned ? 60 : 30, GOLD); flare.set(id, clock); if (moved.owned) sfx.owned(); else sfx.relight(); }
+    const days = gapDays(l.step, S.mind);
+    toast(moved.owned ? 'This light is yours now.' : moved.kind === 'early' ? 'It wasn\'t dim yet, so nothing changes. Your version is kept.' : out.ok ? `Lit. It will burn for ${days} ${days === 1 ? 'day' : 'days'}.` : 'It will come back later tonight.');
+    await wait(out.ok ? 850 : 500);
+    return out;
+  }
+  async function thinkAll() {
+    if (busy) return;
+    busy = true; root.querySelectorAll('.spot, .ghost, .btn').forEach((b) => { b.disabled = true; });
+    const today = dayOf(now());
+    const fresh = Object.values(S.lanterns).filter((l) => dayOf(l.born) === today).map((l) => l.id);
+    const ids = buildRound(S.lanterns, IDEAS, now(), { cap: 20, today: fresh });
+    let lit = 0;
+    for (let i = 0; i < ids.length; i++) if ((await thinkOne(ids[i], `Think again · ${i + 1} of ${ids.length}`)).ok) lit++;
+    busy = false; build();
+    if (!ids.length) return;
+    const next = nextLesson(S), left = census(S.lanterns, now()).due;
+    const a = await talk('wren', [`${lit} of ${ids.length} thought through and lit.`, ...(next ? [`Lesson ${next.n} is ready when you are: ${next.name}.`] : [])],
+      { actions: next ? [['lesson', `Lesson ${next.n}`], ['night', 'Lamps down', false], ['done', 'Stay here', false]] : left ? [['again', `Again (${left})`], ['done', 'Stay here', false]] : [['night', 'Lamps down'], ['done', 'Stay here', false]] });
+    if (a === 'lesson') toLesson(next); else if (a === 'night') toNight(); else if (a === 'again') thinkAll();
   }
 
   async function toInes() {
@@ -245,12 +307,14 @@ export function house({ rounds = false, room: startRoom = null, placing = null, 
 
   async function tap(l) {
     if (busy) return;
+    if (RULES) { if (isDue(l, now())) { busy = true; await thinkOne(l.id); busy = false; build(); } else leaf(l); return; }
     if (isDue(l, now())) { busy = true; await one(l.id); closePage(); busy = false; build(); }
     else leaf(l);
   }
 
   // the journal page for one lantern
   function leaf(l) {
+    if (RULES) return ruleLeaf(l);
     const idea = IDEAS[l.id];
     const sheet = el('div', { class: 'layer' });
     const shut = () => sheet.remove();
@@ -262,6 +326,27 @@ export function house({ rounds = false, room: startRoom = null, placing = null, 
       el('div', { class: 'meta', style: { marginTop: '16px' } }, el('span', { text: l.owned ? 'Yours for good' : `Step ${l.step} of the ladder` }), el('span', { text: dueWords(l) }), el('span', { text: `Brought back ${l.right} ${l.right === 1 ? 'time' : 'times'}` })),
       dots,
       el('div', { class: 'foot' }, el('button', { class: 'ghost dark', text: 'Practice it anyway', onclick: async () => { shut(); busy = true; await one(l.id); closePage(); busy = false; build(); } }), el('span', { class: 'sp' }), el('button', { class: 'btn small', text: 'Close', onclick: shut }))));
+    root.appendChild(sheet);
+    sheet.querySelector('.btn').focus();
+  }
+
+  // Ted's rules copy: a lantern's page is the rule, the versions he has made of it, and the lesson again.
+  function ruleLeaf(l) {
+    const idea = IDEAS[l.id], r = idea.rule, notes = [...(S.ruleNotes?.[l.id] || [])].reverse().slice(0, 6);
+    const sheet = el('div', { class: 'layer' }), shut = () => sheet.remove();
+    const lined = (t) => String(t).split(/(?<=[.?!])\s+(?=[A-Z0-9"“])/).join('<br>');
+    sheet.append(el('div', { class: 'shade', onclick: shut }), el('div', { class: 'page leaf wide' },
+      el('div', { class: 'kicker' }, el('span', { class: 'dot' }), el('span', { text: `${ROOMS[l.room].name} · rule ${idea.n} · ${idea.chapter}` })),
+      el('div', { class: 'rulecard' },
+        el('div', { class: 'when' }, el('small', { text: 'When' }), el('p', { html: rich(lined(r.key)) })),
+        el('div', { class: 'move' }, el('small', { text: 'The rule' }), el('h3', { text: r.name + '.' }), el('p', { html: rich(r.lines.join('<br>')) }))),
+      notes.length ? el('div', { class: 'versions' }, el('small', { text: 'Your versions and thinking' }), notes.map((n) => el('p', { html: (n.q && n.key !== 'own' && n.key !== 'again' ? `<i>${rich(n.q)}</i><br>` : '') + rich(n.text) })))
+        : el('p', { class: 'sub', text: 'No versions written yet. The ones you say out loud count just the same.' }),
+      el('div', { class: 'meta', style: { marginTop: '14px' } }, el('span', { text: l.owned ? 'Yours for good' : `Step ${l.step} of the ladder` }), el('span', { text: dueWords(l) })),
+      el('div', { class: 'foot' },
+        el('button', { class: 'ghost dark', text: 'The lesson again', onclick: () => { shut(); toLesson(idea); } }),
+        el('button', { class: 'ghost dark', text: 'Think it through', onclick: async () => { shut(); busy = true; await thinkOne(l.id); busy = false; build(); } }),
+        el('span', { class: 'sp' }), el('button', { class: 'btn small', text: 'Close', onclick: shut }))));
     root.appendChild(sheet);
     sheet.querySelector('.btn').focus();
   }
@@ -303,7 +388,12 @@ export function house({ rounds = false, room: startRoom = null, placing = null, 
       await wait(1500);
     }
     busy = false; build();
-    if (n) await talk('wren', [`${n === 1 ? 'It has' : 'They each have'} a home now. When you want one, you'll know where to look.`, { text: 'A new light flickers the same night. Bring it back once tonight and it will last until tomorrow.', law: true }], { actions: [['night', 'Lamps down'], ['done', 'Stay up a while', false]] }).then((a) => { if (a === 'night') toNight(); });
+    if (n && RULES) {
+      const next = nextLesson(S);
+      const a = await talk('wren', ['It has a home now. When you want it, you\'ll know where to look.', { text: 'A new light flickers the same night. Think it through again once tonight, and it lasts until tomorrow.', law: true }],
+        { actions: next ? [['lesson', `Lesson ${next.n}: ${next.name}`], ['done', 'Stay here', false]] : [['night', 'Lamps down'], ['done', 'Stay here', false]] });
+      if (a === 'lesson') toLesson(next); else if (a === 'night') toNight();
+    } else if (n) await talk('wren', [`${n === 1 ? 'It has' : 'They each have'} a home now. When you want one, you'll know where to look.`, { text: 'A new light flickers the same night. Bring it back once tonight and it will last until tomorrow.', law: true }], { actions: [['night', 'Lamps down'], ['done', 'Stay up a while', false]] }).then((a) => { if (a === 'night') toNight(); });
   }
 
   // ask one lantern and show what happened to it

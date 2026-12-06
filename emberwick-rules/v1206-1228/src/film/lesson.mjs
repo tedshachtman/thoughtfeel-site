@@ -17,7 +17,7 @@ import { ask, close as closeAsk } from '../parts/ask.mjs';
 import { speakLine, loadVoices, hushVoice } from './voice.mjs';
 import { ILLUS } from './illus/index.mjs';
 import { tend, keepGuess, guessBefore } from '../mind/nights.mjs';
-import { explain, typeIt, matchIt, predict, sayIt, buildIt, lineIt, modelIt, playIt } from './coach.mjs';
+import { explain, typeIt, matchIt, predict, sayIt, buildIt, lineIt, modelIt, playIt, think } from './coach.mjs';
 import { work, closeWork } from '../parts/work.mjs';
 import * as reading from './reading.mjs';
 import { MOVES } from '../content/articles.mjs';
@@ -339,6 +339,7 @@ export function lesson(id, { onDone, onLeave, text: given = null, plain = false,
     },
     // ----- answers the kid makes (film/coach.mjs): typed, spoken or built, judged whole, hinted by analogy -----
     async EXPLAIN(b) { await explain(L, b); },
+    async THINK(b) { await think(L, b); },
     async TYPE(b) { await typeIt(L, b); },
     async MATCH(b) { await matchIt(L, b); },
     async BUILD(b) { await buildIt(L, b); },

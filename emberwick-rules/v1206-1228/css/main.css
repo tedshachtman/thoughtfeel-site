@@ -854,3 +854,9 @@ body:has(.fpanel.make:not(.low):not(.page)) .bulb .lab, body:has(.bookleft:not(.
 .say .when, .leaf .say .when { font-size: .78em; color: var(--ink-soft); font-weight: 400; }
 .cases.one { grid-template-columns: 1fr; }
 .ruleask .more { margin: 0; font-size: 22px; color: var(--amber-deep); font-weight: 600; }
+/* Ted's rules copy: his versions of a rule, on its page and when he thinks it through again */
+.page .versions { margin-top: 14px; max-height: 260px; overflow-y: auto; }
+.page .versions small { display: block; font-size: 18px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 6px; }
+.page .versions p { font-size: 23px; line-height: 1.38; background: #f3ead6; border-radius: 12px; padding: 10px 16px; margin: 0 0 8px; }
+.page .versions p i { color: var(--ink-soft); font-size: 20px; }
+.page .lastver { font-size: 22px !important; background: #f3ead6; border-radius: 12px; padding: 10px 16px; margin-top: 12px !important; }
