@@ -1,0 +1,48 @@
+LESSON craft-say
+TITLE Say It Out Loud
+MENTOR bartholomew
+ART post-office
+
+# The strategy lesson for "Say it out loud": what you say, you also hear (Ted, 12/4).
+# Bartholomew the postman keeps every address in his head by saying it.
+
+PART tell | Your mind has a voice
+SHOT post-office still cam=780,420,1.16 bars=1 dark=.3 fade=1.2
+ILLUS craft
+MOTHS 3
+CAM to=800,450,1 in=5 e=soft nowait
+ENTER bartholomew from=left at=300,896 h=540 pose=base in=1.8
+SAY bartholomew pose=talk | Forty years of letters, and I have never once written down an address. Want to know how?
+SAY bartholomew pose=base | Your mind has a voice. What you only look at fades in a couple of seconds.
+DO waves voice at=470,470
+SAY bartholomew pose=talk | What you say, you also hear. The sound stays longer. Say it twice and it starts going round.
+
+PART pick | Pick the words
+DO off voice
+DO slip letter at=950,230 w=700 size=34 rot=-1 | "The tank is 3/4 full, the way I said it would be. And one crossing burns 1/3 of a tank."
+SAY bartholomew pose=base | Here is a line Kofi said. Don't say the whole thing. Say the parts that will come back.
+SAY bartholomew pose=talk | The numbers, and what each one is.
+DO slip a at=770,420 w=330 size=34 rot=-2 tint=gold | Tank, three fourths.
+DO slip b at=1150,440 w=340 size=34 rot=2 tint=gold | Crossing, one third.
+DO off letter
+DO move a to=760,300 nowait
+DO move b to=1150,320
+DO waves voice at=470,470
+SAY bartholomew pose=talk | "Tank, three fourths. Crossing, one third." Seven words. Those will still be there in a minute.
+
+PART say | Your turn
+HAND x=1474 up=.9 power=0 wait
+EXPLAIN bartholomew low gain=.4 min=10 | Your turn. Say it out loud, twice: tank, three fourths; crossing, one third. Then say it once more into the box.
+- need: 3/4|three fourths|three quarters|3 fourths|3 quarters => And the crossing? Say what one crossing burns.
+- need: 1/3|one third|a third|1 third => And the tank? Say how full it is.
+- hint: It is like a phone number someone tells you. You say it over until you can write it down.
+DO glow a
+DO glow b
+SAY bartholomew pose=glad | There. You heard yourself say it. That is the part that stays.
+
+PART keep | The move
+DO clear
+LAW | Pick the words that will come back. Say them twice.
+HAND flare power=1
+SAY bartholomew pose=talk | Now use it to keep numbers through a line that goes away.
+DONE

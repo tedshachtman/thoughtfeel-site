@@ -1,0 +1,200 @@
+LESSON craft-bubble
+TITLE Build a Concept Bubble
+MENTOR hesper
+ART pond-dusk page-trade-1 page-trade-2
+
+# The strategy lesson for concept bubbles, rebuilt from how Ted teaches it (12/5; the record is in
+# teaching-philosophy/concept-bubbles-teaching-brief-2026-12-05.md).
+#   ways    his one question first: think about your best friend, four ways, "Can you do the fourth one?"
+#   bubble  what a bubble is, and the whole first move: bring up a concept, stay on it, say a thing about it out
+#           loud, feel it change. The check that it is not a picture. Saying words without being on the bubble.
+#   one     every thing a sentence names gets its own bubble
+#   link    the mistake (looking past the bubble during the link words) BEFORE the first line is built, then the fix
+#   chain   the first line built in three pieces; "did three things become one?"; then questions only a chain answers
+#   read    building while reading, in the text's exact words: one bubble a part, a link to the bubble before
+#   keep    the move, and the next-day check
+# A kid for whom the fourth way is nothing is never talked into it: after one more try the lesson gives the move
+# to use instead (other), and the reading coach never asks that kid for a bubble.
+
+PART ways | Four ways to think of a friend
+SHOT pond-dusk still cam=800,520,1.2 bars=1 dark=.34 fade=1.4
+ILLUS craft
+MOTHS 6
+CAM to=800,450,1 in=6 e=soft nowait
+ENTER hesper from=left at=290,900 h=520 pose=base in=1.8
+SAY hesper pose=talk | Before I teach you anything, one question. Think about your best friend.
+WAYS hesper
+IF noway run=other
+IF noway not run=build
+DONE
+
+# ------------------------------------------------------------ for a kid who answered "What are you talking about?"
+BLOCK other
+PART other | Your move
+DO off w1 w2 w3 w4
+SAY hesper pose=talk | Later, the valley will sometimes say "build a concept bubble". Here is your move for those times.
+SAY hesper pose=base | Say it out loud. First say who or what the part is about. Then say each new thing the text tells you about it, in the text's own words.
+HAND x=1474 up=.9 power=0 wait
+DO slip line at=1010,260 w=600 size=32 rot=1 | A promise is made to someone. A promise is about the future. A promise can be broken.
+SAY hesper pose=talk | Try it on these three sentences. Read each one out loud. Then I will cover them.
+BUTTON | I said all three out loud
+DO off line
+EXPLAIN hesper low gain=.6 min=12 | The sentences are covered. What did they say about a promise?
+- need: someone|somebody|person|people => Who is a promise made to?
+- need: future|later|will|ahead|tomorrow|break|broke => What time is a promise about, and what can happen to it?
+- hint: A friend asks what the sign on the door said. You would not spell it out for them. You would tell them.
+SAY hesper pose=glad | Your voice kept it. That works, and it is yours to use.
+SAY hesper pose=base | You can come back to this lesson any time you like.
+LAW | Say what it is about. Say each new thing out loud.
+HAND flare power=1
+END
+
+# ------------------------------------------------------------ for a kid who can do the fourth way, even a little
+BLOCK build
+PART bubble | What a bubble is
+DO off w1 w2 w3 w4
+SAY hesper pose=talk | From here on, "bring up a concept bubble" means that fourth way.
+SAY hesper pose=base | Three facts about a bubble. One. You do not see it.
+SAY hesper pose=base | Two. You can feel it change when you say something about it.
+SAY hesper pose=talk | Three. It stays in front of you, the way a picture does, so you can look at it again. A sound is gone once you have heard it.
+DO orb promise at=930,290 r=120 | a promise
+SAY hesper pose=base | The screen has to draw something, so it draws a glow. The glow only points at which concept I mean. The bubble in your head has no shape and no color.
+SAY hesper pose=talk | Here is the whole move. First, bring up a promise, the way you brought up your friend in the fourth way. Not a picture of a promise. Not the sound of the word. The concept.
+BUTTON | I brought it up
+COLORQ hesper of=promise_bubble
+HAND x=1474 up=.9 power=0 wait
+SAY hesper pose=talk | Now change it. Stay on the bubble, and say this out loud: "A promise is made to someone."
+DO gaze promise
+BUTTON | I said it, and stayed on the bubble
+DO part promise from=430,560 | made to someone
+SAY hesper pose=glad | Did you feel it change? It is a slightly different thing now. The bubble took the words in.
+SAY hesper pose=base | Your voice matters here. Think of stacking blocks. The bubbles are the blocks, and your voice is your hands. Out loud, a whisper, or just moving your lips all work.
+SAY hesper pose=talk | Two more. Stay on the bubble for each one. "A promise is about the future."
+BUTTON | I said it, and stayed on the bubble
+DO part promise from=430,560 | about the future
+SAY hesper pose=talk | "A promise can be broken."
+BUTTON | I said it, and stayed on the bubble
+DO part promise from=430,560 | can be broken
+SAY hesper pose=base | Now the way this goes wrong. Watch where the looking goes.
+DO gaze past promise
+DO pass promise from=430,560 | is kept by doing the thing
+SAY hesper pose=base | The words were said, but nobody was on the bubble. They went by, and nothing changed. That is only saying words.
+DO gaze promise
+DO part promise from=430,560 | is kept by doing the thing
+SAY hesper pose=talk | The same words. This time the looking stayed on the bubble, and the bubble changed.
+DO gaze off
+DO off promise
+EXPLAIN hesper low gain=.25 min=12 | I took the drawing away. Yours is still there. Look at your promise bubble, and read off what is in it. Every part you can find.
+- need: someone|somebody|person|people => Who is a promise made to? Go to the bubble and look.
+- need: future|later|will|ahead|tomorrow|break|broke|kept|keep|doing => What else is in it? Look at the bubble, not at the screen.
+- hint: You know your best friend without a list. Ask one thing about your friend, and the answer is just there. Ask the bubble the same way.
+SAY hesper pose=glad | You read that off a bubble. Nothing on the screen had those words in it.
+
+PART one | One thing, one bubble
+SAY hesper pose=talk | A promise was one bubble. Every thing a sentence names gets its own bubble.
+DO orb promise at=760,300 r=92 | a promise
+DO orb trust at=1040,300 r=92 | trust
+SAY hesper pose=base | "Trust." A new thing, so a new bubble. Let go of the promise, and bring up trust.
+DO gaze trust
+BUTTON | I switched to a new bubble
+DO orb friendship at=1320,300 r=92 | a friendship
+DO gaze friendship
+SAY hesper pose=talk | "A friendship." Another new thing, another new bubble.
+BUTTON | I switched again
+DO gaze off
+DO loose promise trust friendship
+SAY hesper pose=base | Three bubbles. Right now they are three loose things. A sentence does more than name things. It links them.
+
+PART link | The link, and the mistake
+DO write line at=1040,92 size=33 color=gold center back w=1100 | A promise builds trust. Trust holds a friendship together.
+SAY hesper pose=base | Two sentences. The words between two bubbles are the link: "builds", and "holds together".
+SAY hesper pose=talk | Before you build them, here is the mistake nearly everyone makes. Watch where the looking goes.
+DO gaze promise
+DO gaze past promise
+DO pass promise from=430,560 | builds
+DO gaze trust
+DO gaze past trust
+DO pass trust from=430,560 | holds together
+DO gaze friendship
+DO gaze off
+SAY hesper pose=base | The looking came off the promise while "builds" was being said. Then it came off trust, too. Each bubble was brought up, and then looked past. What is left is three loose things.
+SAY hesper pose=talk | Now the fix. Stay on the promise bubble the whole time you say "builds". It almost feels like charging something up.
+DO gaze promise
+DO part promise from=430,560 | builds
+SAY hesper pose=base | As you speak, the bubble changes, almost as if you are willing it to change with your words. That only happens while you are on it.
+DO link promise trust snap | builds
+DO gaze trust
+DO tight promise trust
+SAY hesper pose=talk | Then, at "trust", the charge lets go, like a rubber band snapping, and you are on a new bubble. The new bubble already has the connection on it.
+DO part trust from=430,560 | holds together
+DO link trust friendship snap | holds together
+DO gaze friendship
+DO tight friendship
+DO gaze off
+SAY hesper pose=glad | Done right, it feels like holding a chain.
+
+PART chain | Build the chain
+SAY hesper pose=talk | Your turn, in three pieces. The first piece: say "a promise", and bring up its bubble. Only that.
+DO gaze promise
+BUTTON | Built it
+SAY hesper pose=base | The second piece. Say "a promise builds trust." Stay on the promise all through "builds". Do not look past it. At "trust", let go, and switch to the new bubble.
+DO gaze trust in=.5
+BUTTON | Built it
+SAY hesper pose=talk | The third piece: both sentences, start to end. Stay on each bubble through its link words. "A promise builds trust. Trust holds a friendship together."
+DO gaze friendship in=.5
+BUTTON | Built it
+DO gaze off
+CHOOSE hesper key=chain | Now look at what you have. Did it go from three things to one?
+- One chain => Then each bubble has its link on it.
+- Still three loose things -> again
+DO clear
+SAY hesper pose=base | I took the drawing away. Yours is still there. Three questions, and you answer each one by looking at a bubble.
+EXPLAIN hesper low gain=.2 min=3 | Bring up trust. Look at it. What comes before it?
+- need: promise => Go to the trust bubble. A link comes into it. What is on the other end?
+- hint: The middle car of a train. Look along the coupling at its front. Which car is there?
+BACKWARD hesper a=friendship,trust,promise | Now say the whole chain backward. Start from the friendship.
+EXPLAIN hesper low gain=.2 min=8 | One more. Look at the trust bubble. In these sentences, what does trust do?
+- need: hold|friend|together|keep => Look at the link that leaves trust. Where does it go, and what are its words?
+- hint: The same middle car. Now look along the coupling at its back.
+SAY hesper pose=glad | Three answers, read off three bubbles. Backward is easy when it is a chain, and hard when it is three loose things.
+
+PART read | Build while you read
+SAY hesper pose=talk | A sentence in a book is already made of bubbles: things, what is said about them, and the links between them. So you build from the book's exact words.
+SAY hesper pose=base | When you read, a few things go on at once. The look of the print. The sound of the words in your head. Sometimes a movie. And the meaning, as it builds. Put your attention on the meaning as it builds.
+SAY hesper pose=base | Building a sentence and understanding it are two different jobs. Build first. You understand it by looking at what you built.
+SAY hesper pose=talk | Here is a short page from Marta's counter. For each part: one bubble for the thing it is about. Each sentence changes the bubble. Then a link to the bubble before.
+ARTICLE art.trade
+SECTION 1
+MOVE bubble teach stage=0 part=1
+SECTION 2
+MOVE bubble teach stage=0 part=2
+AFTER art.trade
+TAUGHT bubble
+
+PART keep | The move
+SHOT pond-dusk still cam=800,450,1 dark=.3 fade=.8
+ILLUS craft
+MOTHS 6
+ENTER hesper at=290,900 h=520 pose=glad in=.5
+HAND x=1474 up=.9 wait
+LAW | Bring up the concept. Stay on it. Say it out loud. Feel it change.
+HAND flare power=1
+SAY hesper pose=talk | Next time you read here, I will ask about the trade page before you look at anything. Go to the bubbles first.
+SAY hesper pose=base | The same move keeps numbers through a line that goes away: a bubble for each thing, and its number said out loud while you stay on it.
+END
+
+BLOCK again
+SAY hesper pose=base | That is the most common place to get stuck, and it has one cause: looking past the bubble during the link words.
+SAY hesper pose=talk | A learner in a live lesson said it felt like three separate balls. After about a minute on this one step, the same learner said it felt like hanging on to a chain.
+SAY hesper pose=base | Slowly this time. Bring up the promise. Now say "builds", and do not leave the promise until the word is over.
+DO gaze promise
+BUTTON | I stayed on it through "builds"
+SAY hesper pose=talk | Now land on trust. The link is already on it.
+DO gaze trust
+BUTTON | I landed on trust
+SAY hesper pose=base | The same again. Stay on trust all through "holds together". Then land on the friendship.
+DO gaze friendship
+BUTTON | I landed on the friendship
+DO gaze off
+SAY hesper pose=glad | For many people it turns into a chain after a few slow tries like that one. Go through it once more tonight if it is still loose.
+END

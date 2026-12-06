@@ -1,0 +1,86 @@
+LESSON read-1
+TITLE Before the First Line
+MENTOR wren
+ART company-library page-cave-1
+
+# How am I supposed to read? (Ted, 12/5.) The chapter: what a reader does in their head before, while and after
+# reading something on their own. Research: reports/Reading strategies for fifth graders.md. Design: LEARNING-DESIGN.md 31.
+# This lesson: the three moves before the first line, and the bar tested straight away on one part.
+#   bar    Set the bar: I have read it when I can answer it with the book closed
+#   look   Look it over: the title, the headings, the bold words
+#   ask    Ask before you read: turn a heading into a question
+#   read   one part read to answer; then the book closes
+# Every part starts with its own shot, so the light bulb can play one part by itself.
+
+PART bar | Set the bar
+SHOT company-library still cam=900,430,1.16 bars=1 dark=.4 fade=1.2
+ILLUS craft
+MOTHS 4
+CAM to=800,450,1 in=5 e=soft nowait
+ENTER wren from=left at=250,880 h=540 pose=base in=1.8
+SAY wren pose=talk | You know there is a way to learn that works, and a way that only feels like learning. Reading has both, too.
+SAY wren pose=base | Here is how most people read a page on their own.
+DO slip a at=900,240 w=540 size=30 rot=-1.5 tint=blue | Start at the first word. Go to the last word. "I read it."
+SAY wren pose=talk | Getting to the last line feels like having read it. Often, almost nothing has stayed.
+SAY wren pose=point | Readers who keep what they read do small things in their heads the whole way. Some before the first line. Some while they read. Some after the last line.
+SAY wren pose=base | This chapter teaches every one of them, by name. The first comes before you read a word. You set the bar.
+DO slip b at=1020,450 w=560 size=30 rot=1 tint=gold | I have read it when I can answer questions about it with the book closed.
+SAY wren pose=talk | That is the bar. Not "I got to the end."
+DO off a b
+ARTICLE art.cave quiet
+MOVE bar teach stage=0
+SAY wren pose=proud | That one sentence changes how you read everything after it. Now you are reading to be able to answer.
+
+PART look | Look it over
+SHOT company-library still cam=800,450,1 dark=.4 fade=.6
+ILLUS craft
+MOTHS 4
+ENTER wren at=250,880 h=540 pose=base in=.4
+SAY wren pose=talk | The second move, still before the first line. Look it over.
+DO slip t at=900,220 w=420 size=30 rot=-1 | The title.
+DO slip h at=1000,360 w=420 size=30 rot=1 | The headings.
+DO slip w at=900,500 w=420 size=30 rot=-1 | The words in bold.
+SAY wren pose=base | The title. The headings. The words in bold. It takes about ten seconds.
+SAY wren pose=point | It works like the picture on a puzzle box. Once you have seen the picture, every piece has somewhere to go.
+DO off t h w
+SAY wren pose=book | Here is an article from the Company's field book. Look it over. Do not read it yet.
+ARTICLE art.cave quiet
+MOVE look teach stage=0
+
+PART ask | Ask before you read
+SHOT company-library still cam=800,450,1 dark=.4 fade=.6
+ILLUS craft
+MOTHS 4
+ENTER wren at=250,880 h=540 pose=base in=.4
+SAY wren pose=talk | The third move. Take a heading, and turn it into a question.
+DO slip h at=900,250 w=460 size=30 rot=-1 | A heading: "Where honey comes from"
+DO slip q at=1040,450 w=520 size=30 rot=1 tint=gold | "Where does honey come from? How do bees make it?"
+DO thread h q
+SAY wren pose=base | A heading is an answer with its question taken off. Put the question back.
+SAY wren pose=talk | Now you are not only reading. You are looking for something, and you will know when you have found it.
+DO off h q
+ARTICLE art.cave quiet
+MOVE ask teach stage=0 part=1
+
+PART read | Read to answer
+SHOT company-library still cam=800,450,1 dark=.4 fade=.6
+ILLUS craft
+MOTHS 4
+ENTER wren at=250,880 h=540 pose=base in=.4
+SAY wren pose=talk | Now read the first part of the article. Only the first part. You are reading to answer, with the book closed.
+ARTICLE art.cave quiet
+SECTION 1
+AFTER art.cave plain
+SAY wren pose=proud | That is the whole loop, small. Set the bar. Look it over. Ask. Read. Close the book and answer.
+
+PART keep | Three moves
+SHOT company-library still cam=800,450,1 dark=.4 fade=.6
+ILLUS craft
+MOTHS 4
+ENTER wren at=250,880 h=540 pose=base in=.4
+HAND x=1474 up=.9 wait
+LAW | Set the bar. Look it over. Ask a question.
+HAND flare power=1
+SAY wren pose=wave | Three moves before the first line. Together they take half a minute. Next: what to do while you read.
+TAUGHT bar look ask close
+DONE

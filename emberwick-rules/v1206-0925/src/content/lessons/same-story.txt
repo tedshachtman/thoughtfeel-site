@@ -1,0 +1,210 @@
+LESSON same-story
+TITLE The Same Story
+MENTOR sola
+CRAFT same-story
+PHRASE Same story?
+IDEAS craft.same-story
+ART theater st-squirrel st-bear st-pantry st-barrel st-bulb st-squirrel-eat st-turtle st-armor st-castle st-frog
+
+# The lesson that introduces analogies. Ted's design (12/3): an analogy is two situations that one story
+# describes. So the kid is shown situations and searches for ONE SET OF WORDS that is true of both. Then a
+# new situation is hung up, some of the words break, and the kid stretches them until they fit again. That
+# is climbing from "a squirrel" to "someone": the abstraction tree, by hand.
+#
+# "The same story" is the kid's name for the same structure: who does what, and what it leads to.
+# Hints are never the answer. A hint is the same story told a third time, by one of Sola's puppets.
+# After the stage, a plain card steps out of the game and says what scientists found, so the kid knows
+# the lantern is a picture of something real.
+
+# ------------------------------------------------------------------ 1. two shows
+PART show | Two shows
+SHOT theater still cam=800,476,1.14 bars=1 dark=.46 fade=1.4
+ILLUS stage
+CAM to=800,450,1 in=5 e=soft nowait
+NARR | The green behind the bakery. Grandmother Sola's puppet stage, an hour after dark.
+LIGHT foot veil at=200,470 r=430 power=.8 in=.1
+ENTER sola from=left at=184,892 h=600 pose=base in=2.2
+SAY sola pose=base | Sit, lamplighter. You're my whole audience tonight, so you get the good bench.
+SAY sola pose=tell | The fox says the good bench has a splinter. The fox says a lot of things.
+SAY sola pose=base | Two shows tonight. Short ones. Here is the first.
+DO hang
+- st-squirrel = the squirrel
+SAY sola pose=tell | Fall. A squirrel finds more acorns than it can eat. It buries them. In winter, it digs them up.
+SAY sola pose=base | And the second show.
+DO hang add
+- st-bear = the bear
+SAY sola pose=both | Fall. A bear eats berries all day and gets very fat. In winter it sleeps, and lives on the fat.
+GUESS sola pose=listen key=same | A squirrel and a bear. Did I tell you two stories, or one story twice?
+- Two stories => The rabbit says so too. Keep that guess. We're going to test it.
+- One story, twice => The fox says so too. Keep that guess. We're going to test it.
+- I'm not sure => Good. Then we test it.
+
+# ------------------------------------------------------------------ 2. the idea, told plainly, and the test
+PART tell | One set of words
+SAY sola pose=base | Two things can look nothing alike and still go the same way.
+SAY sola pose=both | When they do, one set of words tells them both. That's the test. I'll start it.
+DO line | ? / ? / ? / in fall, / and uses it / in winter.
+SAY sola pose=tell | Who is the story about? The fox says: a squirrel.
+DO try slot=1 fits=a | A squirrel
+SAY sola pose=think | True of the first show. Not true of the second. There is no squirrel in the bear's show.
+SAY sola pose=base | So I let go of that word, and look for a wider one that holds them both.
+DO try slot=1 fits=ab | A forest animal
+SAY sola pose=proud | A forest animal. True of the squirrel. True of the bear. That one stays.
+LAW | Same story: one set of words, true of both.
+
+# ------------------------------------------------------------------ 3. the kid finds the words
+PART words | Find the words
+HAND x=1474 up=.9 power=0 wait
+SAY sola pose=listen | Your turn. Hold up a cold lantern. Every word you find that fits both goes into it.
+DO unseal
+DO pick slot=2 | What does the animal do with its food in fall? Find words true of both.
+- buries => a : The squirrel buries. The bear doesn't bury a thing.
+- gobbles up => b : The bear gobbles. The squirrel isn't eating its acorns. It's hiding them.
+* saves up
+- hint: Same story, with socks. All summer my grandmother knitted socks nobody wore. // Then the snow came, and out came the socks.
+DO pick slot=3 | It saves up what? Find a word true of both.
+- acorns => a : Acorns are only in the squirrel's show.
+- berries => b : Berries are only in the bear's show.
+* food
+- hint: Same story, with bees. All summer a bee makes honey. All winter it eats the honey. // Honey, acorns, berries. What is one word for all three?
+DO glow
+SAY sola pose=proud | Read it. A forest animal saves up food in fall, and uses it in winter.
+SAY sola pose=both | True of the squirrel. True of the bear. One story, in two costumes.
+SAY sola pose=base | Now check it part by part. In a same story, every part of one has a partner in the other.
+DO map pic=b from=a:890,735 | The squirrel's saved food is in the ground. Where is the bear's saved food?
+- 740,690 on the bush => Those berries aren't saved yet. They're still on the bush. Where do they go?
+* 1010,460 in its belly
+- 1170,130 in the sky => That's the first snow. Winter is coming. Look for where the berries went.
+SAY sola pose=tell | The fox says the bear is its own cupboard. For once, the fox is right.
+
+# ------------------------------------------------------------------ 4. stretch the words: up the tree
+PART stretch | Stretch it
+SAY sola pose=base | The rabbit wants to know how far one story can go. So. A third show.
+DO hang add
+- st-pantry = the pantry
+SAY sola pose=tell | Fall. A family cooks peaches and seals them in jars. In winter they open a jar.
+SAY sola pose=listen | It goes the same way. But one part of our words is not true of the pantry.
+DO stretch | Tap the part that is not true of the pantry.
+- 1: A family => c : True of the pantry. Now the squirrel and the bear don't fit.
+- 1: A furry animal => ab : Nobody in that kitchen is furry. I hope.
+* 1: Someone
+- hint 1: Same story, with pie. The fox knows who ate the pie, and won't say. // So the fox uses one word that fits anybody at all.
+SAY sola pose=proud | Someone. A squirrel is someone. A bear is someone. A family is someone. A wider word, and still true.
+SAY sola pose=base | One more show. This one breaks more of it.
+DO hang add
+- st-barrel = the rain barrel
+SAY sola pose=tell | Spring. Rain runs off the roof into a barrel. In the dry weeks of summer, the gardener waters the beans from it.
+DO stretch | Tap a part that is not true of the rain barrel.
+- 3: water => d : True of the barrel. Nobody else up there is saving water.
+- 3: something to eat => abc : You can't eat rain. The rabbit tried.
+* 3: something they need
+- hint 3: Same story, with string. I keep string in a drawer. I can't eat string. // But the day a puppet's arm falls off, I need it.
+- 4: in spring, => d : True of the barrel. The squirrel, the bear and the pantry all fill up in fall.
+- 4: on a rainy day, => d : True of the barrel. Nobody else up there is waiting for rain.
+* 4: when there is plenty,
+- hint 4: Same story, with bread. The baker bakes extra on the day the flour cart comes. // Why that day? That day there is a lot of flour.
+- 6: in summer. => d : True of the barrel. The other three run short in winter.
+- 6: on a dry day. => d : True of the barrel. Snow isn't dry.
+* 6: when there is little.
+- hint 6: Same story, with candles. I save candle ends all year, for the night the lamp oil runs out. // That night there isn't much light.
+DO glow
+SAY sola pose=proud | Someone saves up something they need when there is plenty, and uses it when there is little.
+SAY sola pose=both | A squirrel, a bear, a pantry, a rain barrel. Four shows. One story.
+LAW | A new one doesn't fit? Stretch the words.
+SAY sola pose=think | Careful, though. The rabbit once stretched a story all the way out to: something happens.
+SAY sola pose=tell | True of everything, and no use to anybody. Stretch as far as you have to. Then stop.
+
+# ------------------------------------------------------------------ 5. looks alike, goes differently
+PART trap | The fox's trick
+SAY sola pose=base | Now a trick. The fox has been waiting for this all night.
+DO hang
+- st-squirrel = the first squirrel
+- st-squirrel-eat = another squirrel
+SAY sola pose=tell | A squirrel sits on a branch and eats an acorn. Right now. The whole thing. Gone.
+ENTER pim over from=fly at=1420,214 h=160 pose=fly start=1700,40
+SAY pim pose=joy | Same story! It's a squirrel! With an acorn! It's the same kind of squirrel, even!
+SAY sola pose=listen | Pim says same story. Don't take Pim's word. Don't take mine. Read our words against it.
+DO ask | Is the second squirrel the same story as the first?
+* No. It isn't saving anything up
+- Yes. Both are squirrels with acorns => Read the words: "saves up". This squirrel is eating its acorn right now. Nothing gets saved.
+- Yes. Both are about food => Food is in both. But our story is "saves up" and "uses it later". Is anything saved here?
+DO seal fits=a
+SAY sola pose=think | Two squirrels, and not the same story. A squirrel and a rain barrel, and the same story.
+LAW | It doesn't have to look alike. It has to go alike.
+SAY pim pose=oops | So I check the words. Not the fur.
+SAY sola pose=proud | Check the words, not the fur. The fox wants that painted on a sign.
+EXIT pim
+
+# ------------------------------------------------------------------ 6. what it's for
+PART use | What it's for
+SAY sola pose=base | Here is why a same story is worth the trouble. One last show for it.
+DO hang
+- st-bulb = the tulip
+SAY sola pose=tell | All spring a tulip's leaves drink the sun. It packs the extra into a bulb under the ground. Then the leaves die.
+SAY sola pose=listen | You have never studied tulips. I know. Read our words anyway, and tell me the rest.
+DO ask | Early next spring the ground is cold, and the tulip has no leaves. What does it grow from?
+* From what it saved in the bulb
+- From the melting snow => Snow is only water. Read our words: it saved something up when there was plenty. Where did it put it?
+- From the sun on its leaves => It has no leaves yet. That's the hard time. What did it save for the hard time?
+DO glow
+SAY sola pose=proud | You never studied tulips. You knew the story, so you knew how it goes.
+SAY sola pose=base | That's what it's for. When a thing is new and strange, ask what it's the same story as.
+SAY sola pose=both | If you find one, you already know a great deal about the new thing.
+
+# ------------------------------------------------------------------ 7. out of the game
+PART real | Is this real?
+DO clear
+SCIENCE | Finding the same story is real
+- say: Outside Emberwick, this has a name: an *analogy*. Two things that look different and work the same way.
+- say: Scientists tested it on grown-up students. Each one got two stories with the same idea hidden inside. One group read the stories one at a time. The other group put them side by side and wrote down what was the same.
+- ask: Later, a new problem needed that idea. Which group used it more?
+- bar: Read them one at a time = 1 : some did
+* bar: Compared them side by side = 2.8 : nearly 3 times as many
+- then: Four-year-olds do it too. In another study, comparing two things helped them look past how the things looked.
+- game: In Emberwick, finding a same story warms your lantern. That's a picture of something real. Comparing two things is how a mind pulls out an idea it can use again.
+
+# ------------------------------------------------------------------ 8. the same thing, with less help
+PART solo | With less help
+SAY sola pose=base | Back to the stage. This time the fox and I say less.
+DO hang
+- st-turtle = the turtle
+- st-armor = the armor
+SAY sola pose=tell | A fox paws at a turtle. The turtle pulls in its head and its legs, and waits. The fox gives up.
+SAY sola pose=think | A different fox. Mine wants that understood.
+SAY sola pose=both | And a knight's armor. Steel all around, so that what's inside the steel comes home.
+DO line | ?
+DO pick slot=1 | Which words are true of both shows?
+- An animal hides from a fox => a : True of the turtle. There's no animal in the armor, and no fox.
+- Metal keeps a person from harm => b : True of the armor. A turtle isn't made of metal.
+* A hard outside keeps a soft inside safe
+- hint: Same story, with eggs. An egg has a shell all around, and the soft part sits safe in the middle.
+DO glow
+SAY sola pose=proud | A hard outside keeps a soft inside safe. Both shows. You needed no fox for that.
+DO hang add
+- st-castle = the walled town
+SAY sola pose=tell | Night. A wolf walks a circle around a town with a stone wall.
+DO ask | Do our words fit the walled town too? Or do they need stretching?
+* They fit as they are. The wall is the hard outside
+- They need stretching. A town isn't an animal => Our words never said "animal". Read them: a hard outside, a soft inside. What's the wall?
+- They don't fit. Nobody is wearing the wall => Nobody wears it. But is it hard? Is it on the outside? Is something soft inside it?
+DO seal
+SAY sola pose=proud | Not one word had to change. That's how you can tell the words were good ones.
+DO hang add
+- st-frog = the frog
+SAY sola pose=tell | The last one. A frog on a lily pad sees trouble coming, and jumps into the pond.
+DO ask | Is the frog the same story?
+* No. The frog has no hard outside. It gets away
+- Yes. The frog stays safe too => It does stay safe. But read the words: a hard outside. The frog hasn't got one. It leaves.
+DO seal fits=abc
+SAY sola pose=think | The frog's story is: get away fast. A different story, and a fine one. It has its own partners somewhere.
+
+# ------------------------------------------------------------------ 9. where it comes back, and home
+PART kindle | Take it home
+SAY sola pose=base | You'll meet this again in your own house. Some nights a problem comes with a second story laid beside it.
+SAY sola pose=tell | Dimes and quarters beside fractions. That's this. Somebody found the same story for you.
+SAY sola pose=listen | And the night nobody has? When a problem is strange, and you're stuck? You ask it yourself.
+LAW | Same story?
+HAND flare
+SAY sola pose=proud | There it goes. That light is yours. Take it home and give it a spot.
+BUTTON | Carry it home
+KINDLE craft.same-story

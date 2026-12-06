@@ -1,0 +1,61 @@
+LESSON craft-rule
+TITLE What's the Rule?
+MENTOR ines
+ART shop-clock
+
+# The strategy lesson for "What's the rule?": a skill is its rules, and a rule has two halves (Ted, 12/4).
+# Ines the clockmaker: every gear in a clock is a rule. When this one turns, that one turns.
+
+PART tell | Two halves
+SHOT shop-clock still cam=900,400,1.18 bars=1 dark=.34 fade=1.2
+ILLUS craft
+MOTHS 3
+CAM to=800,450,1 in=5 e=soft nowait
+ENTER ines from=left at=250,892 h=540 pose=base in=1.8
+SAY ines pose=talk | Every gear in a clock is a rule. When this one turns, that one turns.
+SAY ines pose=base | A skill is made of rules too. A rule has two halves: when I see something, I do something.
+DO slip see at=640,300 w=380 size=36 rot=-2 tint=blue | When I see // a red light,
+DO slip do at=1090,320 w=300 size=36 rot=2 tint=gold | I stop.
+DO thread see do sag=50
+SAY ines pose=talk | "When I see a red light, I stop." Two halves, tied together.
+
+PART build | Marta's rule
+HAND x=1474 up=.9 power=0 wait
+DO move see to=640,240 nowait
+DO move do to=1090,250
+BUILD ines low gain=.25 | Build the rule Marta used on the oil.
+- line: When I see [pieces of different sizes], I [rename them as pieces of one size] before I add or subtract.
+- bank: a big number / subtract the tops and the bottoms / guess
+- hint: When I see a quarter and a dime, I change both to pennies before I count.
+- walk: What Marta saw: fourths and thirds, two different sizes. What Marta did: renamed both as twelfths.
+DO off see do
+DO slip see at=600,300 w=420 size=34 rot=-2 tint=blue | When I see // pieces of different sizes,
+DO slip do at=1090,320 w=400 size=34 rot=2 tint=gold | I rename them as // pieces of one size.
+DO thread see do sag=50
+SAY ines pose=glad | That is the whole skill, in one line.
+SAY ines pose=talk | Saying the rule is what lets you use it on a problem you have never seen. The numbers change. The "when I see" stays the same.
+
+PART fit | When it does not fit
+DO write sum at=840,470 size=80 color=gold center back | 2/5 + 1/5
+SAY ines pose=base | A rule also tells you when it does not fit. Look at this one.
+BUILD ines low gain=.25 | {2/5} + {1/5}. Does Marta's rule fire? Build what you see.
+- line: These pieces are [the same size], so I [just add the tops].
+- bank: different sizes / rename them first
+- hint: Two dimes and one dime. Do you need pennies to count them?
+- walk: Both are fifths. Same size pieces already. Nothing to rename.
+DO dim see to=.35
+DO dim do to=.35
+SAY ines pose=glad | Right. The "when I see" was not there, so the rule stayed quiet.
+
+PART own | A rule of your own
+DO clear
+EXPLAIN ines low gain=.25 min=14 | Say a rule of your own, about anything at all. Start with "When I see".
+- need: when => Start with the words "When I see", name a thing, then say what you do.
+- hint: "When I see dark clouds, I take a coat."
+SAY ines pose=glad | A rule, and you made it. I may hang that one on the wall.
+
+PART keep | The move
+LAW | Say it as: When I see, I do. Check it against the problem. Ask what would make it not fit.
+HAND flare power=1
+SAY ines pose=talk | If you can say the rule, you own the skill.
+DONE

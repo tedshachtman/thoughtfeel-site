@@ -1,0 +1,60 @@
+LESSON craft-amount
+TITLE Same Amount?
+MENTOR marta
+ART scales-table
+
+# The strategy lesson for "Same amount?": a fraction can change its name and stay the same amount (Ted, 12/4).
+# Marta at the scales checks every renaming the way she checks every weight.
+
+PART tell | A new name
+SHOT scales-table still cam=800,500,1.14 bars=1 dark=.34 fade=1.2
+ILLUS craft
+MOTHS 4
+CAM to=800,450,1 in=5 e=soft nowait
+ENTER marta from=left at=150,944 h=600 pose=base in=1.8
+SAY marta pose=talk | A fraction can change its name and stay the same amount.
+DO jar a at=640,640 h=300 w=190 parts=2 level=1/2 | 1/2
+DO jar b at=1010,640 h=300 w=190 parts=4 level=1/2 | 2/4
+SAY marta pose=point | {1/2} of a jar and {2/4} of a jar. Different marks on the glass. The same oil inside.
+DO thread a b arch=70
+SAY marta pose=talk | So after any renaming, ask one thing: is it still the same amount?
+
+PART line | The mark does not move
+DO clear
+DO rope line at=440,290 w=860 parts=4 names
+DO pin line f=1/2 | 1/2
+SAY marta pose=point | Here is {1/2}, on a line cut into 4. The lantern hangs where {1/2} always is.
+DO slide line to=1/2 | 2/4
+SAY marta pose=talk | It hangs on the second knot of four, so its other name is {2/4}. The cuts changed. The lantern did not move.
+DO unpin line
+DO knots line cut=12
+HAND x=1474 up=.9 power=0 wait
+LINE marta low ticks=12 gain=.2 | This line is cut into 12. Put {3/4} on it. It goes where {3/4} always goes.
+- put: 3/4
+- hint: A dollar is 4 quarters. It is also 100 pennies. Three quarters is the same money as 75 pennies.
+- walk: Three fourths of the way along. Every 3 cuts is one fourth, so count 9 cuts from 0.
+DO pin line f=3/4 | 3/4
+TYPE marta low gain=.2 | Count the small cuts from 0 to the lantern. What is the new name?
+- fill: Three fourths = [9]/12
+- hint: Three quarters, counted in pennies.
+- walk: Count the small cuts from 0 up to the lantern.
+DO slide line to=3/4 | 9/12
+SAY marta pose=proud | Nine twelfths. A new name, and the lantern never moved.
+
+PART check | When the amount changes
+SAY marta pose=doubt | Now look at this. Pim renamed {3/4} as {3/12}.
+DO pin line f=3/12 color=moon | 3/12
+BUILD marta low gain=.2 | Same amount? Build the check.
+- line: Three twelfths is [much less than] three fourths, so the amount [changed] and something went wrong.
+- bank: the same as / stayed the same / more than
+- hint: Trading 3 quarters for 3 pennies. Is that the same money?
+- walk: On the line, {3/12} is only 3 small cuts from 0. {3/4} is 9. The mark moved, so the amount changed.
+DO spark line
+SAY marta pose=proud | You caught it by looking. The mark moved, so the renaming was wrong.
+
+PART keep | The move
+DO clear
+LAW | A new name. Same amount? The mark should not move.
+HAND flare power=1
+SAY marta pose=talk | Ask it every time a fraction changes its name.
+DONE

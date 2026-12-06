@@ -1,0 +1,225 @@
+LESSON ep-oil-night
+TITLE The Ferry Lamp
+MENTOR kofi
+IDEAS frac.add-unlike page.sandbar
+ART page-river
+
+# Tonight's episode for an ordinary January evening (LEARNING-DESIGN.md, section 9). Today's lesson in class
+# was adding fractions with different denominators (enVision 7-3). The episode has the five parts of every
+# night: a scene with somebody funny, today's idea in the world with real problems, a page from the science
+# unit said back, one new fact about the Beacon, and tomorrow's question as a guess.
+#
+# The idea, made into something you can pour: a half jar is marked in halves, a third jar in thirds. Different
+# size pieces can't be counted together. Give both jars the same marks, then count.
+# Kofi makes the classic mistake (tops and bottoms). Marta catches it with Kofi's own craft: Run It In Your Head.
+
+# ------------------------------------------------------------------ 1. the scene: a dark crossing
+PART scene | The ferry
+SHOT ferry-landing cam=420,560,1.42 bars=1 dark=.5 fade=1.4
+RUN landing
+CAM to=800,450,1 in=6 e=soft nowait
+NARR | The ferry landing, an hour after dark.
+ENTER kofi from=left at=330,886 h=540 pose=talk in=2.4
+SAY kofi pose=talk | There's my lamplighter. Good. I've got a ferry, a river, and no light to cross by.
+CAM to=1010,430,1.5 in=1.8
+SAY kofi pose=base | Six lamps on this crossing. One on the ferry. Five on the far bank. All dry.
+CAM to=800,450,1 in=1.6
+SAY kofi pose=oops | I meant to fill them at noon. But there's a duck that rides my ferry every day and never pays.
+SAY kofi pose=talk | I spent the afternoon teaching it about fares. The duck still owes me. Never mind the duck.
+
+# ------------------------------------------------------------------ 2. try first
+PART try | Guess
+SAY kofi pose=count | The ferry lamp's tank holds one jar of oil. I've got two jars, and neither one is full.
+SAY kofi pose=count | One is half full. One is a third full. I pour them both in.
+GUESS kofi pose=talk key=first | How full does the tank get? Take a guess. A guess costs nothing.
+- {2/5} of a tank => That's what I got too! Come on. Let's go show Marta.
+- {5/6} of a tank => Hm. I got something else. Let's ask Marta. She has a table.
+- {2/6} of a tank => Hm. I got something else. Let's ask Marta. She has a table.
+- A whole tank => Hm. I got less than that. Let's ask Marta. She has a table.
+
+# ------------------------------------------------------------------ 3. Marta's table: the mistake, and the tell
+SHOT scales-table cam=800,470,1.06 dark=.36 fade=.9
+LIGHT lamp at=338,300 r=420 power=.95 in=.1
+ILLUS jars
+ENTER marta at=124,944 h=610 pose=talk in=.5
+ENTER kofi flip at=1512,950 h=610 pose=base in=.5
+SAY marta pose=talk | Kofi. You're early, you're loud, and you've brought jars. What is it this time?
+DO show
+SAY kofi pose=count | Half a jar. A third of a jar. Watch me add them.
+DO count
+SAY kofi pose=cheer | One piece and one piece is two pieces. Two parts and three parts is five parts. Two fifths!
+PART tell | Marta's doubt
+SAY marta pose=doubt | Run it in your head, Kofi. That's your own craft.
+QUIZ marta pose=doubt | Lamplighter, help him. Is {2/5} more than a half, or less than a half?
+* Less than a half => Less. Half of five is two and a half, and he only has two.
+- More than a half => Look again. Half of five is two and a half. Two fifths is less than a half.
+- The same as a half => Close. Half of five is two and a half. Two fifths is a little less.
+SAY marta pose=point | So he starts with half a jar. He pours more in. And he ends with less than half a jar?
+SAY kofi pose=oops | When you say it like that, it sounds like my oil is leaking.
+DO uncount
+SAY marta pose=talk | Your oil is fine. Your pieces are the trouble. Look at the marks on the glass.
+SAY marta pose=point | This jar is cut in halves. That one is cut in thirds. A half is a big piece. A third is a smaller one.
+SAY marta pose=talk | A big piece and a small piece are not two of the same thing. You can't count them together.
+SAY marta pose=proud | So give both jars the same size marks first. Then count.
+
+# ------------------------------------------------------------------ 4. by hand
+PART hand | Your turn
+DO tank
+DO marks
+SAY marta pose=proud | Sixths. Three sixths in this jar, two sixths in that one. The same oil as before, with new marks.
+SAY marta pose=talk | Now the pieces are the same size. Before we pour, do what Kofi didn't.
+DO predict
+SAY marta pose=proud if=ok | You ran it in your head, and the oil agreed with you.
+SAY marta pose=talk unless=ok | Three sixths and two sixths. Count the pieces: five sixths. The oil doesn't argue.
+SAY marta pose=point | {1/2} + {1/3} = {5/6}. More than a half, the way it had to be.
+SAY kofi pose=cheer | Five sixths! Nearly a full tank. And I was about to tell the whole river two fifths!
+DO clear
+SAY marta pose=talk | It's the same story as coins. A quarter and a dime are two kinds of coin.
+SAY marta pose=talk | You don't call them "two coins" and stop. You change both to cents. Twenty-five and ten. Then you add.
+SAY marta pose=proud | Different size pieces: make them the same size first. Then count.
+
+# ------------------------------------------------------------------ 5. real problems: light the crossing
+PART lamps | Light the crossing
+ILLUS off
+SHOT ferry-landing cam=800,450,1 dark=.5 fade=.9
+RUN landing
+ENTER kofi at=330,886 h=540 pose=talk in=.1
+SFX kindle
+LIGHT ferry at=1424,338 r=380 power=1 in=1.6 wait
+SET ferry=1
+SAY kofi pose=cheer | Ha! There she goes. Five sixths of a tank, burning like a full one.
+SAY kofi pose=talk | Five more lamps on the far bank. Each tank takes two part-jars. And I am done guessing.
+HAND x=1474 up=.92 wait
+SAY kofi pose=base | Hold up a cold lantern for this. Every one you get right goes into it.
+SAY kofi pose=count | The first two come with the coin story laid beside them. Use it.
+ASK idea=frac.add-unlike level=1 gain=.25 | The first far lamp
+RUN lamp1 if=lit
+SAY kofi pose=cheer if=lit | One!
+SAY kofi pose=base unless=lit | That one stays dark for now. It'll come around again. They always do.
+ASK idea=frac.add-unlike level=1 gain=.25 | The second lamp
+RUN lamp2 if=lit
+SAY kofi pose=talk | Now the story is only named. You draw the lines from the coins to the jars yourself.
+ASK idea=frac.add-unlike level=2 gain=.25 | The third lamp
+RUN lamp3 if=lit
+ENTER pim over from=fly at=1010,300 h=160 pose=fly start=1700,40
+SAY pim pose=ask | I did one too! A quarter jar and a half jar. I got two sixths!
+QUIZ kofi pose=talk | Pim says {1/4} + {1/2} = {2/6}. What went wrong?
+* Pim counted different size pieces together => That's it. It's the mistake I made an hour ago, so I'd know.
+- Pim's adding slipped => The adding is fine. One and one is two. The trouble comes before that: fourths and halves are different sizes.
+- Nothing. {2/6} is right => Run it in your head. Pim started with a half and added more. Two sixths is less than a half.
+ORDER kofi hint=Start_with_what_is_wrong_with_the_pieces. | Pim needs it explained. Build it in three steps.
+- Fourths and halves are different size pieces.
+- So rename the half as two fourths.
+- Now count: one fourth and two fourths is three fourths.
+SAY pim pose=joy | Three fourths! Same size first, then count!
+RUN lamp4
+EXIT pim
+SAY kofi pose=count | Last lamp. No coins, no picture. Only you.
+ASK idea=frac.add-unlike level=3 gain=.25 | The last lamp
+RUN lamp5 if=lit
+HAND flare
+SAY kofi pose=cheer | Look at that river. You can see the far bank from here.
+
+# ------------------------------------------------------------------ 6. a page: the sandbar
+PART page | A page
+SAY kofi pose=talk | Now we can cross. Except for my sandbar. Every spring it's bigger, and every spring I run aground on it.
+SAY kofi pose=oops | I've tried shouting at it. It didn't help.
+SAY kofi pose=base | The Captain left her field book on my boat. There's a page in it about sand.
+SAY kofi pose=talk | New page, new lantern. Here. Cold, the way they all start.
+HAND power=0 in=.6
+BUTTON | Open the field book
+BOOK blank idea=page.sandbar
+NARR | Wren's field book. One page: why a sandbar grows.
+TAP at=1090,430 r=150 | Tap the picture to step inside the page.
+ENTERPAGE dark=.08
+DO flow
+READ 1
+GUESS kofi key=side | Here's a river going around a bend. Which side do you think runs faster?
+- The outside of the bend => We'll see. I brought leaves.
+- The inside of the bend => We'll see. I brought leaves.
+- Both sides the same => We'll see. I brought leaves.
+DO race
+DO labels
+SAY kofi | You said: [[side]]. And the outside leaf won by a mile.
+SAY kofi | Forty years on this river, and I never once thought to race a leaf.
+READ 2
+DO sand
+WAIT 2.6
+READ 3
+DO years
+SAY kofi | So that's who has been building my sandbar. The slow water. A little more every year.
+LEAVEPAGE
+SAY kofi | You know what the Captain says about a page you want to keep.
+SAYIT bar idea=page.sandbar
+HAND flare
+
+# ------------------------------------------------------------------ 7. the data: one fact about the Beacon
+PART beacon | The Beacon
+SHOT ferry-landing cam=800,450,1 dark=.44 fade=.9
+RUN landing
+RUN relit
+ENTER kofi at=330,886 h=540 pose=base in=.1
+SAY kofi pose=base | You'll be wondering about the Beacon. Everybody new does.
+CAM to=640,330,1.25 in=4 e=soft nowait
+SAY kofi pose=base | I was on the water the night it went dark. Forty years out here. I know what a snuffed lamp looks like.
+SAY kofi pose=talk | This wasn't that. It didn't go out. It went down. A little lower every night, for a month.
+SAY kofi pose=base | Nobody shouted. Nobody ran. By the end you had to squint to tell it had ever been lit.
+CAM to=800,450,1 in=2 nowait
+GUESS kofi key=beacon pose=talk | That's one fact. What do you make of it?
+- Someone put it out => Could be. But a hand puts a light out in one night, not thirty. Hold that guess loosely.
+- It ran out of something, slowly => That fits a month of fading. Out of what, though? Hold that guess loosely.
+- It faded the way any light does when nobody brings it back => Hm. You haven't been a lamplighter long, and you already think like one. Hold that guess loosely.
+- One fact isn't enough yet => Fair. Make a guess anyway. A guess you can change is worth more than no guess.
+SAY kofi pose=talk | Put it in your journal. Tomorrow there's another fact, and your guess gets to change.
+
+# ------------------------------------------------------------------ 8. the hook: tomorrow's question
+PART tomorrow | Tomorrow
+SAY kofi pose=count | One more thing. Tomorrow that tank will be {3/4} full, and one crossing burns {1/3} of a tank.
+GUESS kofi key=hook pose=count | After one crossing, will there be more than half a tank left, or less?
+- More than half => Hold on to that. Tomorrow we pour it and see.
+- Less than half => Hold on to that. Tomorrow we pour it and see.
+- No way to tell without the right marks => Ha! Now you sound like Marta. Tomorrow we pour it and see.
+SAY kofi pose=cheer | Go on home. Two new lights tonight. And if you see a duck, tell it what it owes me.
+BUTTON | Carry them home
+KINDLE frac.add-unlike page.sandbar
+
+# ------------------------------------------------------------------ the landing, as it stands
+BLOCK landing
+LIGHT win at=150,474 r=560 power=.85 core=.2
+LIGHT porch veil at=340,640 r=420 power=.75
+FOG region=420,1500,300,470 n=8 amount=.5
+MOTHS 4
+END
+BLOCK lamp1
+SFX kindle
+LIGHT f1 at=507,412 r=190 power=1 in=1.2 wait
+SET l1=1
+END
+BLOCK lamp2
+SFX kindle
+LIGHT f2 at=678,412 r=190 power=1 in=1.2 wait
+SET l2=1
+END
+BLOCK lamp3
+SFX kindle
+LIGHT f3 at=847,412 r=190 power=1 in=1.2 wait
+SET l3=1
+END
+BLOCK lamp4
+SFX kindle
+LIGHT f4 at=1008,412 r=190 power=1 in=1.2 wait
+SET l4=1
+END
+BLOCK lamp5
+SFX kindle
+LIGHT f5 at=1169,412 r=190 power=1 in=1.2 wait
+SET l5=1
+END
+BLOCK relit
+LIGHT ferry at=1424,338 r=380 power=1 in=.1
+LIGHT f1 at=507,412 r=190 power=1 in=.1 if=l1
+LIGHT f2 at=678,412 r=190 power=1 in=.1 if=l2
+LIGHT f3 at=847,412 r=190 power=1 in=.1 if=l3
+LIGHT f4 at=1008,412 r=190 power=1 in=.1 if=l4
+LIGHT f5 at=1169,412 r=190 power=1 in=.1 if=l5
+END

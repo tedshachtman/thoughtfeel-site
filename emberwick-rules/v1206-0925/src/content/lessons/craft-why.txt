@@ -1,0 +1,58 @@
+LESSON craft-why
+TITLE Stop and Say Why
+MENTOR ines
+ART shop-clock st-rock
+
+# The strategy lesson for "Stop and say why": a nod feels like learning and isn't (Ted, 12/4).
+# Ines the clockmaker never lets a gear go into a clock until she can say why it is there.
+
+PART tell | A nod is not a why
+SHOT shop-clock still cam=760,420,1.16 bars=1 dark=.34 fade=1.2
+ILLUS craft
+MOTHS 3
+CAM to=800,450,1 in=5 e=soft nowait
+ENTER ines from=left at=250,892 h=540 pose=base in=1.8
+SAY ines pose=talk | You can read a whole page, nod at every line, and keep none of it. Nodding feels like learning.
+SAY ines pose=base | The fix is small. At a line that matters, stop and say why.
+DO pic rock img=st-rock at=660,330 w=470 rot=-1.5 cx=.2 | just broken off a cliff
+DO slip line at=1090,250 w=420 size=30 rot=1 | A rock that just broke off a cliff has sharp corners.
+SAY ines pose=base | Here is a line from a book about rivers.
+DO slip nod at=1010,410 w=220 size=30 rot=-2 tint=blue | "Okay."
+SAY ines pose=talk | That is a nod. It goes straight through.
+DO off nod
+DO slip why at=1090,440 w=440 size=30 rot=-1 tint=gold | "Because it snapped, and nothing has rubbed against it yet."
+DO thread line why
+SAY ines pose=talk | That is a why. It ties the line to something you already know.
+SAY ines pose=base | A why can be wrong. That is fine. The next line fixes a wrong why. Nothing fixes a nod.
+
+PART say | Your why
+HAND x=1474 up=.9 power=0 wait
+DO off why line
+DO move rock to=820,300 nowait
+DO tag rock | after a year in the stream
+DO move rock in=1.6 nowait
+EXPLAIN ines low gain=.3 min=18 | Your turn. The line: "Rolling down a stream takes the corners off a rock first." Say why the corners would go first.
+- need: because|so|means|since|stick|hit|bump|edge|thin|point => Start with "because". What is different about a corner?
+- hint: A new bar of soap has sharp edges. After a week of washing, which part of it is gone first?
+DO glow rock
+SAY ines pose=glad | That is a why. The corners stick out, so they take every knock first.
+SAY ines pose=talk | A why nearly always has one of these in it: because, so, or that means.
+SAY ines pose=base | If you can't make one, you have found the part you don't get yet. Now you know where to look.
+
+PART math | One more, in math
+DO clear
+DO write step at=800,170 size=64 color=gold center back w=1000 | 3/4 − 1/3 // 9/12 − 4/12
+SAY ines pose=talk | One more, in math. To take {1/3} from {3/4}, Marta first renamed both as twelfths.
+EXPLAIN ines low gain=.3 min=18 | Say why Marta did that.
+- need: same|size|piece|kind|share|both|different|fit|match => Think about the pieces. What is true of fourths and thirds that is not true of twelfths and twelfths?
+- hint: You can't pay a dime out of a quarter until both are pennies.
+DO glow step
+SAY ines pose=glad | Yes. You can only take away pieces of the same size. Now that step is yours, and not just Marta's.
+
+PART keep | The move
+DO clear
+LAW | Stop at a key fact. Say why. Use "because".
+HAND flare power=1
+SAY ines pose=base | In a long reading, that is about once a part, not after every line. It takes longer than reading straight through, and it is worth it.
+SAY ines pose=talk | One gear at a time. The clock gets built the same way.
+DONE

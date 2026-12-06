@@ -1,0 +1,68 @@
+LESSON craft-cause
+TITLE What's the Data? What's the Cause?
+MENTOR hale
+ART study-hale st-dog st-bread
+
+# The strategy lesson for "What's the data? What's the cause?" (Ted, 12/4): first collect what you saw,
+# then find the one cause that explains all of it. Doctor Hale pins every clue to the board in the study.
+
+PART tell | Two jobs
+SHOT study-hale still cam=780,400,1.16 bars=1 dark=.32 fade=1.2
+ILLUS craft
+MOTHS 3
+CAM to=800,450,1 in=5 e=soft nowait
+ENTER hale from=left at=200,892 h=540 pose=base in=1.8
+SAY hale pose=talk | When something odd happens, there are two jobs, in this order.
+SAY hale pose=base | First: what did I see? That is the data. Then: what one cause explains all of it?
+
+PART dog | The kitchen floor
+DO slip d1 at=560,200 w=300 size=30 rot=-2 | The kitchen floor is wet.
+DO slip d2 at=560,330 w=300 size=30 rot=1 | The dog's bowl is upside down.
+DO slip d3 at=560,460 w=300 size=30 rot=-1 | The dog is hiding.
+SAY hale pose=talk | The data. The kitchen floor is wet. The dog's bowl is upside down. The dog is hiding.
+DO slip c1 at=980,200 w=260 size=32 rot=2 tint=blue | "It rained."
+DO thread c1 d1 sag=20 color=moon
+SAY hale pose=base | "It rained" explains the wet floor, and nothing else. Two slips are left hanging.
+DO shake c1
+DO off c1 th4
+DO slip c2 at=990,330 w=330 size=32 rot=-2 tint=gold | "The dog knocked over the bowl."
+DO thread c2 d1 sag=20
+DO thread c2 d2 sag=20
+DO thread c2 d3 sag=20
+SAY hale pose=talk | "The dog knocked over the bowl" explains all three. The best cause is the one that leaves nothing out.
+DO clear
+DO pic dog img=st-dog at=780,330 w=620 h=350 pop
+SAY hale pose=glad | And there is the patient, under the table.
+
+PART bread | Your turn
+DO clear
+HAND x=1474 up=.9 power=0 wait
+DO slip b1 at=560,200 w=320 size=30 rot=-2 | The bread did not rise.
+DO slip b2 at=560,330 w=320 size=30 rot=1 | The kitchen was cold all night.
+DO slip b3 at=560,460 w=320 size=30 rot=-1 | The yeast was fresh.
+EXPLAIN hale low gain=.3 min=15 | Your turn. The data: the bread did not rise. The kitchen was cold all night. The yeast was fresh. Say a cause that fits every piece.
+- need: cold|warm|heat|temperature|chill|freez => The yeast was fresh, so the yeast is not the cause. What is left in the data?
+- hint: A good seed in a frozen garden. The seed is fine. What is it waiting for?
+DO slip bc at=1000,330 w=330 size=32 rot=-2 tint=gold | The cold kept the yeast asleep.
+DO thread bc b1 sag=20
+DO thread bc b2 sag=20
+DO thread bc b3 sag=20
+SAY hale pose=glad | The cold. It fits every slip on the board, even the fresh yeast.
+
+PART check | What else should I see?
+SAY hale pose=talk | One more job. A cause makes other things happen too.
+SAY hale pose=base | Ask: if I am right, what else should I see? Then go and look.
+EXPLAIN hale low gain=.3 min=15 | If the cold was the cause, what could Marta try tomorrow, and what should happen then?
+- need: warm|stove|sun|fire|heat|oven|hot => Change the one thing you blamed. Where could the dough sit tomorrow?
+- hint: If the plant drooped for lack of water, you water it and watch.
+DO clear
+DO pic bread img=st-bread at=780,330 w=620 h=350 pop
+SAY hale pose=glad | Put the dough somewhere warm. If the cold was the cause, tomorrow's bread rises. That is how you check a cause.
+
+PART keep | The move
+DO clear
+LAW | List the data. Say one cause that fits all of it. Ask what else it would make happen, and check.
+HAND flare power=1
+SAY hale pose=talk | Data first. Then the cause. In that order, every time.
+SAY hale pose=base | These slips and threads are a causal model. Upstairs I keep one made of lamps, and you can light it yourself. Look for it on the shelf.
+DONE

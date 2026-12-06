@@ -1,0 +1,44 @@
+LESSON craft-story
+TITLE Make It a Story
+MENTOR june
+ART shop-sign st-river-oil
+
+# The strategy lesson for "Make it a story": bare numbers slide off, a story stays (Ted, 12/4).
+# June the sign painter shows it on the big blank board in her shop.
+
+PART tell | Numbers slide off
+SHOT shop-sign still cam=830,400,1.16 bars=1 dark=.28 fade=1.2
+ILLUS craft
+MOTHS 3
+CAM to=800,450,1 in=5 e=soft nowait
+ENTER june from=left at=210,896 h=540 pose=base in=1.8
+SAY june pose=talk | Watch what bare numbers do on a signboard.
+DO write nums at=600,290 size=110 color=ink | 3/4    1/3
+SAY june pose=base | The tank is {3/4} full. One crossing burns {1/3}. Two numbers. Nothing holding them up.
+DO move nums to=600,640 a=0 in=1.5 e=in
+DO off nums
+SAY june pose=talk | They slide right off. Your mind keeps stories. So put the numbers in a tiny story where something happens.
+
+PART show | Something happens
+DO pic river img=st-river-oil at=830,356 w=560 h=330 pop
+SAY june pose=talk | "The tank was three fourths full, until the river drank a third."
+DO write s1 at=830,592 size=40 color=gold center back w=1000 | three fourths full, until the river drank a third
+SAY june pose=base | One sentence. Both numbers in it. Something happens. A river with a straw is hard to forget.
+
+PART make | Your story
+HAND x=1474 up=.9 power=0 wait
+DO off s1
+DO move river to=830,300 s=.8
+EXPLAIN june low gain=.4 min=20 | Make your own. Marta has {2/5} of a pound of salt and {1/4} of a pound of pepper. One sentence, both numbers, something happens.
+- need: 2/5|two fifths|2 fifths => And the pepper? Put its number in the story too.
+- need: 1/4|one fourth|a fourth|one quarter|a quarter|1 fourth|1 quarter => And the salt? Put its number in the story too.
+- hint: A grocery list is hard to keep. "The dog ate the eggs and sat on the bread" is easy.
+DO spark river
+SAY june pose=glad | That one is yours. Nobody else in the valley has it. The stranger the story, the longer it stays.
+
+PART keep | The move
+DO clear
+LAW | One short sentence. Every number in it. Something happens.
+HAND flare power=1
+SAY june pose=talk | Now use it to keep numbers through a line that goes away.
+DONE

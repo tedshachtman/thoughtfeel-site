@@ -1,0 +1,110 @@
+LESSON craft-same
+TITLE Same Story?
+MENTOR sola
+ART theater st-coins st-tank st-cups st-fields
+
+# The strategy lesson for "Same story?": what an analogy is, and what to do with one (Ted, 12/4).
+# Opened from the light bulb, played over whatever the kid was doing, then folded away again.
+# Taught first, then used at once. Every checked answer is built or typed.
+
+# ------------------------------------------------------------------ 1. two shows
+PART tell | Two shows
+SHOT theater still cam=800,500,1.16 bars=1 dark=.44 fade=1.2
+ILLUS craft
+MOTHS 5
+CAM to=800,450,1 in=5 e=soft nowait
+LIGHT foot veil at=210,470 r=430 power=.8 in=.1
+LIGHT stage veil at=800,360 r=520 power=.55 in=.1
+ENTER sola from=left at=150,892 h=560 pose=base in=1.8
+SAY sola pose=tell | Two things can look nothing alike and still be the same story.
+SAY sola pose=base | They are the same story when one sentence is true of both. Watch.
+DO pic coins img=st-coins at=545,360 w=400 rot=-1.5 hang | the coins
+SAY sola pose=tell | One. You have a quarter, and you owe a dime. You can't tear a dime off a quarter.
+SAY sola pose=base | So you trade both for pennies first. Then you just count pennies.
+DO pic tank img=st-tank at=1015,360 w=400 rot=1.5 hang | the oil
+SAY sola pose=tell | Two. A lamp tank is marked in fourths. The measuring cup is marked in thirds.
+SAY sola pose=base | You can't take a third out of fourths. So you mark both in twelfths first.
+SAY sola pose=both | Coins and lamp oil. Nothing alike. Now find the one sentence that fits them both.
+
+# ------------------------------------------------------------------ 2. the one sentence
+PART sentence | One sentence
+HAND x=1474 up=.9 power=0 wait
+BUILD sola low gain=.3 | Build the one sentence that is true of the coins and true of the oil.
+- line: Two things come in [different kinds of pieces], so first you [change both] into [a piece they share].
+- bank: the same pieces / throw one away / a bigger piece
+- hint: Two friends speak different languages. Both of them know a third one. // What do they do before they can talk?
+- walk: A quarter and a dime are different pieces. Fourths and thirds are different pieces. What did both stories do first?
+DO thread coins tank arch=120
+DO glow coins
+DO glow tank
+SAY sola pose=proud | Read it once for the coins. Read it again for the oil. It fits both.
+DO write name at=800,96 size=70 color=gold center back | an analogy
+SAY sola pose=tell | That sentence has a name. It is an analogy: the one story that two different things are both telling.
+SAY sola pose=base | Once you have it, the story you already know does the thinking for the problem you don't know yet.
+
+# ------------------------------------------------------------------ 3. match the parts
+PART parts | Match the parts
+DO unglow coins
+DO unglow tank
+DO off name
+SAY sola pose=tell | Next, match the parts. Each part of the coin story has a partner in the oil story that does the same job.
+BUILD sola low gain=.25 | Match each part of the coin story to its partner in the oil story.
+- line: The quarter does the job of [the tank marked in fourths].
+- line: The dime does the job of [the cup marked in thirds].
+- line: The pennies do the job of [the twelfths].
+- bank: the ferry / the lamps
+- hint: A school play and a movie can both have a hero and a villain. Different people, the same jobs. // Who has the quarter's job in the oil story?
+- walk: The quarter is the big thing you start with: the tank. The dime is what gets taken away: the cup. The pennies are the small piece both turn into: twelfths.
+DO move coins to=400,250 s=.72 nowait
+DO move tank to=1200,250 s=.72
+DO slip q at=400,452 w=300 size=28 rot=-2 | the quarter
+DO slip t at=1200,452 w=330 size=28 rot=2 | the tank in fourths
+DO thread q t sag=26 in=.5
+DO slip d at=400,548 w=300 size=28 rot=1 | the dime
+DO slip c at=1200,548 w=330 size=28 rot=-1 | the cup in thirds
+DO thread d c sag=26 in=.5
+DO slip p at=400,644 w=300 size=28 rot=-1 | the pennies
+DO slip w at=1200,644 w=330 size=28 rot=1 | the twelfths
+DO thread p w sag=26 in=.5
+SAY sola pose=both | Every part has a partner. That is how you know it is the same story, and not two stories that only look alike.
+
+# ------------------------------------------------------------------ 4. take the move, not the answer
+PART move | Take the move
+SAY sola pose=think | Now the part people get wrong. The story never holds your answer.
+SAY sola pose=tell | Fifteen cents is not an amount of oil. The fox tried to pour fifteen cents into a lamp once.
+DO clear
+DO write move at=800,250 size=58 color=gold center back w=900 | trade for a shared piece, // then take away
+SAY sola pose=base | What the story gives you is the move. Trade for a shared piece. Then take away.
+TYPE sola low gain=.25 | Do the move on the oil. The tank is 9 twelfths. The cup takes out 4 twelfths.
+- fill: 9 twelfths − 4 twelfths = [5] twelfths
+- hint: 25 pennies take away 10 pennies. You just count pennies.
+- walk: Both are twelfths now, so count twelfths: 9 take away 4.
+DO glow move
+SAY sola pose=proud | Five twelfths. The coins never knew a thing about oil, and they still showed you how.
+
+# ------------------------------------------------------------------ 5. a new pair
+PART again | A new pair
+DO clear
+SAY sola pose=base | One more pair, so it is yours.
+DO pic cups img=st-cups at=545,360 w=400 rot=-1.5 hang | the recipe
+SAY sola pose=tell | One. A recipe is written in cups, and the only scoop in the kitchen is a spoon.
+DO pic fields img=st-fields at=1015,360 w=400 rot=1.5 hang | the fields
+SAY sola pose=tell | Two. Tomas measured one field in steps and the other in lengths of rope. He wants to know which is longer.
+BUILD sola low gain=.25 | Build the sentence that is true of the recipe and true of the fields.
+- line: The two are measured in [different units], so first you [put both in one unit], and then you [compare them].
+- bank: the same unit / pick the bigger number / guess
+- hint: It is the coins again. What did the quarter and the dime both have to become?
+- walk: Cups and spoons are different units. Steps and rope lengths are different units. Nothing can be compared until both are in one unit.
+DO thread cups fields arch=120
+DO glow cups
+DO glow fields
+SAY sola pose=proud | A kitchen and a field, and one sentence holds them both. You found an analogy by yourself.
+
+# ------------------------------------------------------------------ 6. the move, said once
+PART keep | The move
+DO clear
+LAW | Find the sentence true of both. Match the parts. Take the move, not the answer.
+HAND flare power=1
+SAY sola pose=both | When a hint tells you a story from somewhere else, that is what to do with it.
+SAY sola pose=base | Now go back and use it. The fox says good luck. The fox means it this time.
+DONE

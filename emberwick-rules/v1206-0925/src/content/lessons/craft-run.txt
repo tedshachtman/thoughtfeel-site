@@ -1,0 +1,70 @@
+LESSON craft-run
+TITLE Run It In Your Head
+MENTOR kofi
+ART ferry-landing
+
+# The strategy lesson for "Run it in your head" (Ted, 12/4): "how do I run it in my head? ... you literally
+# use your mind's eye, use your inner voice". Kofi the ferry pilot runs every crossing before he makes it.
+
+PART tell | A short film
+SHOT ferry-landing still cam=520,540,1.3 bars=1 dark=.42 fade=1.2
+ILLUS craft
+MOTHS 5
+CAM to=800,450,1 in=5 e=soft nowait
+ENTER kofi from=left at=300,890 h=540 pose=base in=1.8
+SAY kofi pose=talk | Before I cross, I cross once in my head. Running it in your head means playing what happens, like a short film, before you answer.
+SAY kofi pose=count | You have two tools for it. Your mind's eye shows it. Your inner voice says what is happening.
+
+PART eye | Your mind's eye
+DO cloud mind at=860,300 w=600 h=430 tail=420,470 | your mind's eye
+DO jar glass at=860,440 h=250 w=160 level=1
+SAY kofi pose=talk | Try your mind's eye. See a jar of lamp oil, full to the top.
+DO pour glass to=1/2 in=2.6
+SAY kofi pose=base | Now someone pours out half. Watch the oil go down.
+SAY kofi pose=talk | People are different here. Some see it clearly, some faintly, some not at all.
+DO waves voice at=1050,250 r=80
+DO write say at=1010,330 size=38 color=gold w=260 | "Full. // Now half."
+SAY kofi pose=count | If nothing shows, let your inner voice do the work. "Full. Now half." That runs it just as well.
+DO off voice say
+DO pour glass to=1 in=1.2
+HAND x=1474 up=.9 power=0 wait
+TYPE kofi low gain=.2 | Run this one. A jar is full. June pours out {1/4} of it. See it go down, or say it. How much is in the jar now?
+- fill: [3]/[4] of the jar
+- hint: A pizza cut into 4 slices. Someone eats one. How many slices are still in the box?
+- walk: Full is 4 fourths. One fourth goes. Count what is left.
+DO marks glass parts=4
+DO pour glass to=3/4 in=1.8 | 3/4
+SAY kofi pose=cheer | Three fourths. You ran it, and it came out the way the jar does.
+
+PART way | Which way it goes
+SAY kofi pose=talk | The film tells you things before you do any math.
+DO pour glass to=1/4 in=1.6 | burns: less
+SAY kofi pose=base | If oil burns, the film ends with less oil.
+DO pour glass to=1 in=1.6 | poured together: more
+SAY kofi pose=base | If two jars are poured together, it ends with more.
+SAY kofi pose=talk | So an answer that goes the wrong way is wrong, and you can know that in two seconds.
+DO pour glass to=3/4 in=1 | 3/4
+BUILD kofi low gain=.2 | I start with {3/4} of a tank and burn {1/3} of a tank. Say I tell you 2 whole tanks are left. Run it. Then build what the film shows.
+- line: Burning leaves [less] oil, so the answer has to be [smaller than] three fourths.
+- bank: more / bigger than / the same as
+- hint: You have 3 cookies and you eat one. Could you have 5 cookies now?
+- walk: Burning takes oil away. Less oil than {3/4} is a number smaller than {3/4}. Two whole tanks is far bigger.
+DO pour glass to=5/12 in=2 | less than 3/4
+SAY kofi pose=oops | Two whole tanks. From burning. I'd be the richest pilot on the river.
+
+PART voice | Your inner voice
+DO off glass mind
+DO waves voice at=470,470 r=120
+SAY kofi pose=talk | Now your inner voice. Like the announcer at a game: "She has the ball. She kicks. It is in."
+EXPLAIN kofi low gain=.3 min=24 | Marta has {1/2} of a sack of flour and bakes with {1/4} of a sack. Say the film out loud, one step at a time: what there is, what happens to it, about how much is left.
+- need: 1/2|half|one half|a half => Start the film at the beginning. How much flour is there at first?
+- need: 1/4|one fourth|a fourth|one quarter|a quarter|1 fourth|1 quarter => And what happens to it? How much gets baked?
+- hint: An announcer at a game says each thing as it happens: "She has the ball. She kicks. It is in."
+SAY kofi pose=cheer | That is a film, start to finish, and you were the one telling it.
+
+PART keep | The move
+DO clear
+LAW | Start with what there is. Do the thing to it, slowly. Look at what is left.
+HAND flare power=1
+SAY kofi pose=talk | See it or say it, whichever one works for you.
+DONE

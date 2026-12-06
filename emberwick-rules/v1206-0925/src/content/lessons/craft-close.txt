@@ -1,0 +1,49 @@
+LESSON craft-close
+TITLE Close the Book and Answer
+MENTOR wren
+ART company-library st-bees
+
+# The strategy lesson for "Close the book and answer": pulling an answer out of your own head is what makes it
+# stay (Ted, 12/4). Guided since 12/5 (the reading research): a question saved before the reading, the book
+# closed, the answer from memory, then the book opened to fix what was missed. Captain Wren, in the library.
+
+PART tell | Familiar is not known
+SHOT company-library still cam=900,430,1.16 bars=1 dark=.4 fade=1.2
+ILLUS craft
+MOTHS 4
+CAM to=800,450,1 in=5 e=soft nowait
+ENTER wren from=left at=250,880 h=540 pose=base in=1.8
+SAY wren pose=talk | Reading a page a second time feels like studying. The page looks familiar, and familiar feels like knowing.
+SAY wren pose=point | What makes an idea stay is pulling it out of your own head while the page is closed.
+SAY wren pose=base | The move has four steps. Have a question before you read. Close the book. Answer. Then open it, and fix what you missed.
+
+PART read | A question, then a short page
+DO slip q at=1090,170 w=470 size=28 rot=-1 tint=gold | How do bees make honey that keeps all winter?
+SAY wren pose=book | First, the question. It is saved before you read a word.
+DO pic bees img=st-bees at=640,360 w=420 rot=-1.5 | how bees keep honey
+DO slip page at=1090,440 w=440 size=28 rot=1 | Bees make honey from flower nectar. They fan it with their wings until most of the water is gone. Then they seal it in wax, and it keeps all winter.
+SAY wren pose=talk | Now the page. Read it once. You are reading to answer that question with the page closed.
+BUTTON | I read it. Close the page.
+
+PART say | Closed
+DO off page
+DO dim bees
+DARK .62 in=.8
+HAND x=1474 up=.9 power=0 wait
+EXPLAIN wren low gain=.5 min=20 | The page is closed. Answer the question: how do bees make honey that keeps all winter?
+- need: nectar|flower => What is honey made from? Say that part.
+- need: fan|wing|water|dry => What do the bees do to it with their wings? Say that part.
+- need: wax|seal|winter|keep => And how do they store it? Say that part.
+- hint: A friend asks, "What was that page about?" You wouldn't read it to them. You would tell them.
+DARK .4 in=.8
+DO undim bees
+DO slip page at=1090,440 w=440 size=28 rot=1 | Bees make honey from flower nectar. They fan it with their wings until most of the water is gone. Then they seal it in wax, and it keeps all winter.
+SAY wren pose=proud | Open again. Check your answer against the page, and fix what you missed.
+SAY wren pose=talk | Whatever you missed is the part to read again, and now you know which part it is. Reading the whole page again would not have told you.
+
+PART keep | The move
+DO clear
+LAW | Have a question. Close the book. Answer. Open it, and fix what you missed.
+HAND flare power=1
+SAY wren pose=wave | Close the book and answer. It is the oldest move the Company has.
+DONE

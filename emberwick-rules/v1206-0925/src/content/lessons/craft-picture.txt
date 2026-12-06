@@ -1,0 +1,70 @@
+LESSON craft-picture
+TITLE Picture It First
+MENTOR tomas
+ART shop-map
+
+# The strategy lesson for "Picture it first": a fraction's picture is a line from 0 to 1 (Ted, 12/4).
+# Tomas the mapmaker draws it on the big sheet in his shop, as a rope with lanterns hung on it.
+
+PART tell | A picture stays
+SHOT shop-map still cam=820,400,1.18 bars=1 dark=.3 fade=1.2
+ILLUS craft
+MOTHS 3
+CAM to=800,450,1 in=5 e=soft nowait
+ENTER tomas from=left at=236,892 h=540 pose=base in=1.8
+SAY tomas pose=talk | When someone hands you numbers, reading them isn't enough. They are gone by the next line.
+DO write gone at=640,330 size=76 color=ink | 3/4     1/3
+SAY tomas pose=base | See? Give them a minute.
+DO move gone to=640,520 a=0 in=1.4 e=in
+DO off gone
+SAY tomas pose=talk | A picture stays. For a fraction, the picture is a line from 0 to 1.
+DO rope line ink at=560,400 w=540 parts=1
+SAY tomas pose=base | I use rope. A mapmaker always has rope.
+DO knots line parts=2 mid=1
+DO pin line f=1/2 | 1/2
+SAY tomas pose=talk | Here is {1/2}. Halfway along the line.
+
+PART cut | Cut the line
+HAND x=1474 up=.9 power=0 wait
+TYPE tomas low gain=.2 | To find {3/4}, first cut the line into equal jumps. How many?
+- fill: [4] equal jumps
+- hint: A pizza cut for fourths. How many slices is that?
+- walk: The bottom number says how many equal jumps. For {3/4} the bottom number is 4.
+DO unpin line
+DO knots line parts=4 mid=0 names
+SAY tomas pose=glad | Four jumps. The bottom number told you.
+LINE tomas low ticks=4 gain=.2 | The line is cut into 4 jumps. Put {3/4} on it.
+- put: 3/4
+- hint: Three slices of a four-slice pizza. Count three jumps from 0.
+- walk: Start at 0. Jump once, twice, three times. Tap that cut.
+DO pin line f=3/4 | 3/4
+SAY tomas pose=talk | Three jumps of four. There it hangs.
+
+PART own | Cut it yourself
+LINE tomas low cut gain=.2 | Now {1/3}. Cut the line yourself first, then put it on.
+- put: 1/3
+- hint: A candy bar shared by 3 friends. How many pieces, and how many of them is yours?
+- walk: Press + until the line has 3 jumps. {1/3} is the first cut after 0.
+DO knots line parts=3 names
+DO pin line f=1/3 color=moon | 1/3
+SAY tomas pose=base | Look. I cut the rope a new way, and the first lantern stayed where it was.
+LINE tomas low cut gain=.2 | Two at once: {3/4} and {1/3}, on one line. You can change the cuts between them.
+- put: 3/4 1/3
+- hint: Two rulers, one in inches and one in centimeters, laid on the same table. Each is read with its own marks.
+- walk: Cut into 4 and place {3/4}. Then cut into 3 and place {1/3}. The first mark stays where it is.
+
+PART see | What the picture gives you
+DO knots line mid=1
+SAY tomas pose=talk | Now the middle is marked. This is what the picture gives you that the words didn't.
+TYPE tomas low gain=.2 | How many of the two lanterns are past the middle?
+- fill: [1] of them is past the middle
+- hint: Half of a dozen eggs is 6. Is 9 eggs more than half a dozen? Is 4?
+- walk: The middle is the cut halfway along. {3/4} hangs to the right of it. {1/3} hangs to the left.
+DO spark line
+SAY tomas pose=glad | One. You read that off a picture. No math at all.
+
+PART keep | The move
+LAW | Cut the line. Count the jumps. Put the mark.
+HAND flare power=1
+SAY tomas pose=talk | Now use it to keep numbers through a line that goes away.
+DONE

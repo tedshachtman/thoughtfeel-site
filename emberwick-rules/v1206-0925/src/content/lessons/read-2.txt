@@ -1,0 +1,78 @@
+LESSON read-2
+TITLE The Gist and the Shape
+MENTOR wren
+ART company-library st-bees page-cave-1 page-cave-2 page-cave-3
+
+# How am I supposed to read? Lesson 2: the two moves that hold a whole article together while you read it.
+#   gist    Gist it: at the end of a part, who or what it was about and the most important thing, in one sentence
+#   shape   Find the shape: cause and effect, a comparison, or a problem and its fix
+#   shut    the book closes on what was read today
+
+PART gist | Gist it
+SHOT company-library still cam=900,430,1.16 bars=1 dark=.4 fade=1.2
+ILLUS craft
+MOTHS 4
+CAM to=800,450,1 in=5 e=soft nowait
+ENTER wren from=left at=250,880 h=540 pose=base in=1.8
+SAY wren pose=talk | While you read, the page keeps handing you sentences. If you never stop, the sentences pile up, and the pile slides off.
+SAY wren pose=base | So at the end of each part, you stop for one breath, and you gist it.
+SAY wren pose=point | Who or what was the part about? What is the most important thing about that? One sentence.
+DO pic bees img=st-bees at=560,300 w=330 rot=-1.5 | a short part
+DO slip p at=1060,230 w=560 size=27 rot=1 | Bees make honey from flower nectar. They fan it with their wings until most of the water is gone. Then they seal it in wax, and it keeps all winter.
+SAY wren pose=book | Here is a short part. Watch two tries at its gist.
+DO slip g1 at=1000,500 w=440 size=28 rot=-1.5 tint=blue | "Bees fan nectar with their wings."
+SAY wren pose=think | That is true. It is also one detail. It is not what the whole part is about.
+DO off g1
+DO slip g2 at=1040,500 w=520 size=28 rot=1 tint=gold | "Bees turn nectar into honey that keeps all winter."
+DO thread p g2
+SAY wren pose=talk | That is a gist. Who: bees. The most important thing: bees turn nectar into honey that keeps.
+SAY wren pose=base | A gist is short on purpose. If yours runs past one sentence, you are retelling the part, not gisting it.
+DO clear
+SAY wren pose=book | Your turn, on the cave article. You read the first part last time. Read it once more, and gist it.
+ARTICLE art.cave quiet
+SECTION 1
+MOVE gist teach stage=0 part=1
+SAY wren pose=talk | Now a part that is new to you. This time I will not tell you what to do at the end. I will only ask.
+SECTION 2
+MOVE gist stage=1 part=2
+
+PART shape | Find the shape
+SHOT company-library still cam=800,450,1 dark=.4 fade=.6
+ILLUS craft
+MOTHS 4
+ENTER wren at=250,880 h=540 pose=base in=.4
+SAY wren pose=talk | An article is not a pile of facts. Somebody built it, and there are only a few ways to build one.
+DO slip c at=880,200 w=560 size=28 rot=-1 | Cause and effect: one thing makes the next thing happen.
+SAY wren pose=base | Cause and effect. One thing makes the next thing happen, and that makes the next.
+DO slip m at=1010,350 w=560 size=28 rot=1 | A comparison: two things, side by side.
+SAY wren pose=base | A comparison. Two things set side by side: how the two are alike, and how the two are different.
+DO slip f at=880,500 w=560 size=28 rot=-1 | A problem and its fix.
+SAY wren pose=base | A problem and its fix. Something was wrong, and here is what was done about it.
+SAY wren pose=point | A pile of bricks and a wall are the same bricks. In the wall, each brick has a place. Find the shape, and each new fact has a place to go.
+DO clear
+SAY wren pose=book | Read one more part of the cave. Then say which shape this article has.
+ARTICLE art.cave quiet
+SECTION 3
+MOVE gist stage=1 part=3
+MOVE shape teach stage=0 part=3
+
+PART shut | The bar
+SHOT company-library still cam=800,450,1 dark=.4 fade=.6
+ILLUS craft
+MOTHS 4
+ENTER wren at=250,880 h=540 pose=base in=.4
+SAY wren pose=talk | You set a bar for this article: answering with the book closed. Here it comes, for the parts you have read.
+ARTICLE art.cave quiet
+AFTER art.cave plain
+
+PART keep | Two moves
+SHOT company-library still cam=800,450,1 dark=.4 fade=.6
+ILLUS craft
+MOTHS 4
+ENTER wren at=250,880 h=540 pose=base in=.4
+HAND x=1474 up=.9 wait
+LAW | At the end of a part, gist it. Then find the shape.
+HAND flare power=1
+SAY wren pose=wave | A gist for each part, and a shape to hang the gists on. Next: the three places a good reader stops.
+TAUGHT gist shape
+DONE

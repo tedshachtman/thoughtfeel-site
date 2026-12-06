@@ -1,0 +1,213 @@
+LESSON first-light
+TITLE First Light
+MENTOR wren
+CRAFT close-the-book
+PHRASE Close the book and say it.
+IDEAS page.moth-light page.firefly craft.close-the-book
+ART moon moth-top firefly near-bough town valley-wide
+
+# The first lesson of the year. The kid arrives with a cold lantern and leaves with three lit ones.
+# What it teaches: reading a page again puts the light on the page. Closing the book and saying it
+# puts the light in you. (Section 7, idea 12; section 8 for the seven parts.)
+
+# ------------------------------------------------------------------ 1. why: a cold lantern
+PART need | Why
+SHOT valley-wide cam=600,650,1.55 bars=1 dark=.3 fade=1.6
+LIGHT moon veil at=1315,72 r=620 power=.9
+LIGHT w1 veil at=715,568 r=120
+LIGHT w2 veil at=1075,584 r=130
+LIGHT w3 veil at=1088,429 r=110
+
+FOG region=1000,1800,180,420 n=9 amount=.55
+CAM to=840,430,1.06 in=9 e=soft nowait
+NARR | In the valley of Emberwick, a thing you truly know gives off light.
+HAND up=1 wait
+NARR | This lantern is yours. Tap it.
+TAP hand r=120
+SFX dim
+NARR | Cold. Every lamplighter starts with a cold one.
+CAM to=935,330,1.6 in=5 e=soft nowait
+NARR | A year ago, the great Beacon went dark. A fog called the Dim rolled in.
+NARR | Now lights are going out all over the valley.
+CAM to=800,560,1.25 in=2.5 nowait
+TAP at=790,760 r=90 | Tap the road to walk down into town.
+
+# ------------------------------------------------------------------ 2. Lamp Street: try first
+SHOT town cam=1000,300,1.5 bars=1 dark=.52 fade=1.2
+RUN street
+CAM to=800,450,1 in=4.5 e=soft nowait
+ENTER wren from=left at=520,846 h=520 in=2.8
+SAY wren pose=wave | There you are. I'm Captain Wren. I light lamps.
+SAY wren pose=think | And that lantern of yours is stone cold.
+PART try | Guess
+GUESS wren pose=offer key=how | How do you think a lantern gets lit in Emberwick?
+- With a match => A match makes fire. Fire is out by morning. This is a different kind of light.
+- By reading a page again and again => Most people think so. Tonight we test it.
+- By saying what you know, without looking => Ha. You've been listening at doors. Tonight we test it.
+- No idea yet => Good. Then tonight you find out.
+POSE wren point
+CAM to=930,250,1.55 in=1.6
+SAY wren | That's the Beacon. It ran on everything this town knew.
+CAM to=1300,470,1.3 in=1.8
+SAY wren | And that fog is the Dim. It comes in wherever a light goes out.
+CAM to=800,450,1 in=1.5
+SAY wren pose=book | We push it back one lantern at a time. Here. My field book.
+TAP at=598,543 r=80 | Tap the field book to open it.
+
+# ------------------------------------------------------------------ 3. the page, alive
+PART tell | The page
+BOOK blank idea=page.moth-light
+NARR | Wren's field book. One page: why moths circle a lamp.
+TAP at=1090,430 r=150 | Tap the picture to step inside the page.
+ENTERPAGE
+DO moon
+READ 1
+SAY wren | See how straight it flies? It keeps its back to the sky.
+READ 2
+QUIZ wren key=predict | Now I light the porch lamp. What will the moth do?
+* Turn, and fly around the lamp => Watch.
+- Fly on, straight past it => Let's see. Watch.
+- Fly away from the light => Let's see. Watch.
+TAP at=1212,640 r=80 | Tap the porch lamp to light it.
+DO lamp
+WAIT 3.2
+READ 3
+DO play
+SAY wren | The moth isn't in love with the lamp. The lamp is tricking it.
+LEAVEPAGE
+
+# ------------------------------------------------------------------ the two ways
+PART hand | Two ways
+SAY wren | That's the whole page. Now. You want to keep it.
+GUESS wren key=way | People try two ways. Which one do you think lights a lantern?
+- Read the page again => We'll try that one first.
+- Close the book and say it => We'll try that one second. First, the other way.
+- I'm not sure => Then we try both.
+SAY wren | Way one. Read it again.
+REREAD
+SAY wren | Look at that. The page is glowing. It feels like you know it.
+TAP hand r=120 | Now check your lantern. Tap it.
+SFX dim
+SAY wren | Still cold. The light is on the page. None of it is in you yet.
+SAY wren | Way two. Close the book, and say what the page said.
+SAYIT idea=page.moth-light
+HAND flare
+SHOT town cam=1180,560,1.45 bars=1 dark=.52 fade=.8
+RUN street
+ENTER wren at=520,846 h=520 pose=proud in=.1
+SFX kindle
+LIGHT post2 at=1184,520 r=330 power=1 in=1.4 wait
+CAM to=800,450,1 in=2.4
+SAY wren pose=proud | There. A street lamp just caught from yours. That light came out of you.
+LAW | A light has to come from you.
+SAY wren pose=talk | [[way]]. That was your guess. Now you've seen both.
+SAY wren | Here's what the Company says, any time there's something to keep:
+LAW | Close the book and say it.
+
+# Out of the game: the lantern is a picture of something real, and the kid is told so in plain words.
+SCIENCE | Saying it back is real
+- say: Outside Emberwick, scientists have a name for this: *retrieval practice*. It means pulling something back out of your own head.
+- say: They tested it. One group of students read a page four times. Another group read it once, then closed it and wrote down what they remembered, three times.
+- ask: A week later, which group remembered more of the page?
+- bar: Read it four times = 4 : about 4 in 10 ideas
+* bar: Read it once, said it back = 6 : about 6 in 10 ideas
+- then: Those were college students. It has been tested with kids in elementary school too, and it worked.
+- game: In Emberwick, your lantern lights when you say a page back. That's a picture of something real. Every time you pull an idea out of your own head, it gets easier to find again.
+
+# ------------------------------------------------------------------ 4. by hand, with the steps
+PART fade | Your turn
+SAY wren pose=offer | A new page needs a new lantern. Here. Cold, like your first one was.
+HAND power=0 in=.6
+SAY wren pose=book | One more page. This time you run it. I'll only call the steps.
+TAP at=598,543 r=80 | Tap the field book.
+BOOK blank idea=page.firefly
+BAR on | Step 1. Read the page. Tap the picture to step inside.
+TAP at=1090,430 r=150
+ENTERPAGE
+BAR on | Step 1. Read the page.
+DO meadow
+READ 1
+DO closeup
+DO mix
+READ 2
+QUIZ wren | A candle is hot. You touch this glowing tail. What do you feel?
+* Nothing warm => Right. A firefly wastes almost none of its light as heat.
+- A little heat, like a spark => It looks like it should. But this light is cold. Almost none of it is heat.
+- A burn => A candle would burn you. This light is cold. Almost none of it is heat.
+DO away
+READ 3
+DO callers
+DO match
+SAY wren | One long glow, answered by one long glow. That's its own kind.
+LEAVEPAGE
+SAYIT bar idea=page.firefly
+HAND flare
+SHOT town cam=800,450,1 bars=0 dark=.5 fade=.8
+RUN street
+LIGHT post2 at=1184,520 r=330 power=1 in=.1
+ENTER wren at=520,846 h=520 pose=proud in=.1
+SFX kindle
+LIGHT post3 at=1331,596 r=260 power=1 in=1.4 wait
+SAY wren pose=proud | Two pages. Two lights. And I never told you the steps twice.
+
+# ------------------------------------------------------------------ 5. it fades, and comes back
+PART back | Bring it back
+SAY wren pose=think | Now the part nobody likes. Watch your first light.
+HAND power=.22 in=2.6
+LIGHT post2 at=1184,520 power=.25 in=2.6 wait
+SAY wren | A light you don't use goes dim. That's not bad. That's how lights are.
+SAY wren pose=offer | You don't get it back by reading. You get it back the same way you lit it.
+ASK idea=page.moth-light level=2 | Bring it back
+HAND power=1
+LIGHT post2 at=1184,520 power=1 in=1 wait
+SAY wren pose=proud | And here's the secret. A light you bring back burns longer than it did before.
+SAY wren pose=talk | One more, in a shape you haven't seen. Knowing it means it still works when the question changes.
+ASK idea=page.moth-light level=4 | A new shape
+
+# ------------------------------------------------------------------ 6. teach Pim
+PART pim | Teach Pim
+ENTER pim over from=fly at=1200,420 h=170 pose=fly start=1750,60
+ORBIT pim hand r=190 w=2.3
+SAY wren pose=talk | Ah. That's Pim. Always late.
+QUIZ wren | Pim is flying circles around your lantern. You know why. Why?
+* Pim keeps turning its back to the brightest light => That's the page, used on a real moth. You own that one.
+- Pim loves your lantern => It looks like love. It's a trick of the light. Pim keeps turning its back to the brightest thing.
+- Pim is cold => Close. But it's the light, not the heat. Pim keeps turning its back to the brightest thing.
+ORBIT pim off at=1040,470
+SAY pim pose=oops | I read my page five times! Five! And my lantern is still cold.
+ORDER wren hint=Start_with_what_reading_again_does. | Pim needs it explained. Build it in three steps.
+- When you read it again, the light is on the page.
+- When you say it without looking, the light has to come from you.
+- So close the book and say it.
+SAY pim pose=ask | So... I should read it a sixth time?
+QUIZ wren | What do you tell Pim?
+* No. Close it and say what you remember => Kind, and true.
+- Yes. Six might be enough => Six gives a brighter page and a cold lantern. Tell Pim to close it and say it.
+- Read it slower this time => Slow or fast, the light stays on the page. Tell Pim to close it and say it.
+SAY pim pose=ask | I tried saying it once. It felt hard. That means I'm doing it wrong. Right?
+QUIZ wren | Is Pim right?
+* No. Hard means it's working => Yes. Pulling it out is the work. Easy is how reading it again feels.
+- Yes. Hard means stop => Other way round. Hard is the feel of a light coming out of you. Easy is the feel of a glowing page.
+SAY pim pose=joy | Hard means it's working! Close the book and say it! I'm going to go try!
+EXIT pim
+
+# ------------------------------------------------------------------ 7. kindle
+PART kindle | Take them home
+SAY wren pose=proud | Three lights tonight. Two pages, and the craft that lit them.
+SAY wren pose=point | They'll go dim again. Tonight, tomorrow, next week. Each time, you bring them back.
+SAY wren pose=wave | Go on. Take them home and give each one a spot. Welcome to the Company.
+BUTTON | Carry them home
+KINDLE page.moth-light page.firefly craft.close-the-book
+
+# ------------------------------------------------------------------ Lamp Street, as it stands tonight
+BLOCK street
+LIGHT a veil at=170,205 r=190
+LIGHT b veil at=213,592 r=220
+LIGHT c veil at=627,600 r=170
+LIGHT d veil at=520,408 r=150
+LIGHT e veil at=976,598 r=150
+LIGHT f veil at=1216,700 r=110
+LIGHT g veil at=893,112 r=80 power=.25
+FOG region=1080,1800,240,760 n=11 amount=.7
+MOTHS 5
+END

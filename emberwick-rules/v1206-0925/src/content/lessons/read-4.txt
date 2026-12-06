@@ -1,0 +1,84 @@
+LESSON read-4
+TITLE A New Word, and a Teacher's Question
+MENTOR wren
+ART company-library page-light-1 page-light-2 page-cave-1 page-cave-2 page-cave-3 page-cave-4
+
+# How am I supposed to read? Lesson 4: a new article, read with the moves so far (asked, not named), and two new ones.
+#   word   New word: stop or go? Only a key word is worth a stop. Find the text's own explanation and jot the word down.
+#   tq     Make a teacher's question: one how or why question a part, saved for when the book is closed
+#   drill  "What do you do here?" across both articles
+#   shut   the book closes on the two parts read
+
+PART word | New word: stop or go?
+SHOT company-library still cam=900,430,1.16 bars=1 dark=.4 fade=1.2
+ILLUS craft
+MOTHS 4
+CAM to=800,450,1 in=5 e=soft nowait
+ENTER wren from=left at=250,880 h=540 pose=base in=1.8
+SAY wren pose=talk | What do you do at a word you do not know?
+SAY wren pose=base | Some readers stop at every one, and never get to the end of the page. Some skip every one, and miss what the page was about.
+SAY wren pose=point | The answer is one question. Is it a key word?
+DO slip k at=960,240 w=600 size=29 rot=-1 tint=gold | A key word is in the title, in a heading, in bold, or said again and again.
+SAY wren pose=base | A key word is in the title, in a heading, in bold, or said again and again. The article is about it.
+DO slip go at=880,430 w=520 size=27 rot=1 tint=blue | Not a key word: guess from the words around it, and keep reading.
+SAY wren pose=talk | If it is not a key word, guess from the words around it, and keep reading. You will follow the page anyway.
+DO slip stop at=1080,570 w=560 size=27 rot=-1 tint=gold | A key word: find the text's own explanation. Jot the word down. Keep reading.
+SAY wren pose=talk | If it is a key word, find the text's own explanation. It is nearly always right beside the word. Jot the word in your notebook, and keep reading.
+SAY wren pose=base | Do not stop to memorize it in the middle of the page. A word is made to stick after the reading. That is in the next lesson.
+DO clear
+SAY wren pose=book | A new article. Do your three moves first. I will only ask.
+ARTICLE art.light quiet
+MOVE bar stage=1
+MOVE look stage=1
+MOVE ask stage=1
+SECTION 1
+MOVE any part=1
+SECTION 2
+MOVE word teach stage=0 part=2
+
+PART tq | Make a teacher's question
+SHOT company-library still cam=800,450,1 dark=.4 fade=.6
+ILLUS craft
+MOTHS 4
+ENTER wren at=250,880 h=540 pose=base in=.4
+SAY wren pose=talk | Before you read, you turned a heading into a question. You can make questions while you read, too.
+SAY wren pose=base | At the end of a part, think like a teacher. If a teacher wrote one question about this part, what would it be?
+DO slip bad at=880,260 w=520 size=29 rot=-1 tint=blue | "What year was the lens built?"
+SAY wren pose=think | That question has a one-word answer. It checks one small fact.
+DO slip good at=1030,450 w=560 size=29 rot=1 tint=gold | "How did the lens send more light out to sea?"
+SAY wren pose=talk | To answer that one, you have to understand the part. Write that kind. A good one starts with how or why.
+SAY wren pose=base | The question goes in your notebook, and you answer it when the book is closed.
+DO clear
+ARTICLE art.light quiet
+MOVE tq teach stage=0 part=2
+SAY wren pose=point | The notebook lies beside every page you read here. You can add a question or a word at any time. Nobody has to tell you to.
+
+PART drill | What do you do here?
+SHOT company-library still cam=800,450,1 dark=.4 fade=.6
+ILLUS craft
+MOTHS 4
+ENTER wren at=250,880 h=540 pose=base in=.4
+SAY wren pose=talk | Places from both articles now, mixed. You tell me what you do at each one.
+ARTICLE art.light quiet
+DRILL art.light art.cave n=6
+
+PART shut | The bar
+SHOT company-library still cam=800,450,1 dark=.4 fade=.6
+ILLUS craft
+MOTHS 4
+ENTER wren at=250,880 h=540 pose=base in=.4
+SAY wren pose=talk | Two parts of the lighthouse article are read. The last part is for next time. The bar, for what you have read.
+ARTICLE art.light quiet
+AFTER art.light plain
+
+PART keep | Two moves
+SHOT company-library still cam=800,450,1 dark=.4 fade=.6
+ILLUS craft
+MOTHS 4
+ENTER wren at=250,880 h=540 pose=base in=.4
+HAND x=1474 up=.9 wait
+LAW | A key word: find its explanation, and jot it down. Any other new word: guess, and go.
+HAND flare power=1
+SAY wren pose=wave | And one teacher's question a part. Next: what you do after the last line.
+TAUGHT word tq
+DONE

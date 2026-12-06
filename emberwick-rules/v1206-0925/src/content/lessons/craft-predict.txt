@@ -1,0 +1,61 @@
+LESSON craft-predict
+TITLE Predict, Then Check
+MENTOR mirabel
+ART tower-weather moon-ground feather hammer
+
+# The strategy lesson for "Predict, then check": guess before you are shown (Ted, 12/4).
+# Mirabel the weather-watcher guesses the weather every morning and writes down when she is wrong.
+# A guess is never marked. The surprise is the point.
+
+PART tell | Guess first
+SHOT tower-weather still cam=700,520,1.2 bars=1 dark=.3 fade=1.2
+ILLUS craft
+MOTHS 3
+CAM to=800,450,1 in=5 e=soft nowait
+ENTER mirabel from=left at=330,890 h=540 pose=base in=1.8
+SAY mirabel pose=talk | Every morning I guess the weather before I look at one instrument. Then I look.
+SAY mirabel pose=base | Before you are shown something, guess. An honest guess, typed or said.
+SAY mirabel pose=talk | Waiting feels safer. But if you never guessed, you can never be surprised, and surprise is the moment your mind changes.
+
+PART moon | A feather and a hammer
+SHOT moon-ground still cam=800,470,1.08 bars=1 dark=0 fade=1.2
+ILLUS craft
+PROP feather img=feather at=620,250 h=170 idle=sway over fade=.6
+PROP hammer img=hammer at=1000,260 h=150 rot=-.5 over fade=.6
+NARR | The Moon. No air at all. A feather and a hammer, held at the same height.
+PREDICT mirabel key=moon | Guess now. They are dropped at the same moment. What happens?
+BUTTON | Let go
+SFX tap
+MOVE feather to=620,668 in=2.3 e=in nowait
+MOVE hammer to=1000,662 in=2.3 e=in
+SFX dim
+DO write land at=800,150 size=62 color=gold center back | they land together
+NARR | They land together. An astronaut tried it on the Moon in 1971.
+SAY mirabel | If you guessed the hammer would win, you just felt the surprise. That feeling is your mind fixing its picture.
+SAY mirabel | Air is what slows a feather down, and the Moon has no air.
+SAY mirabel | If you guessed right, your picture held, and now you know it holds.
+
+PART after | What would have told me?
+SHOT tower-weather still cam=800,450,1 bars=1 dark=.3 fade=.9
+ILLUS craft
+ENTER mirabel at=330,890 h=540 pose=talk in=.2
+SAY mirabel pose=talk | A guess that turns out wrong is the useful kind. Ask one thing after it: what would have told me?
+HAND x=1474 up=.9 power=0 wait
+DO write q at=800,120 size=84 color=gold center back | 1/2 + 1/3
+PREDICT mirabel key=sum min=10 | The whole move. Guess first: is {1/2} + {1/3} more than 1 whole, or less? Type your guess and one reason.
+- any: more|less|bigger|smaller|under|over|equal|same
+DO off q
+DO rope sum at=540,250 w=760 parts=6 names
+DO pin sum f=1/2 | 1/2
+SAY mirabel pose=base | Now look. Here is one half.
+DO slide sum to=5/6 in=1.8 | 5/6
+SAY mirabel pose=talk | Add a third, and it stops at {5/6}. A little less than 1.
+SAY mirabel pose=base | What would have told you? A half needs another whole half to reach 1, and a third is smaller than a half.
+HAND power=.7
+
+PART keep | The move
+DO clear
+LAW | Guess before you look. Look. If you were off, ask what would have told you.
+HAND flare power=1
+SAY mirabel pose=glad | Be wrong out loud, and often. It is the fastest way I know to get the weather right.
+DONE
