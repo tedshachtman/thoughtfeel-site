@@ -6,8 +6,8 @@
 //   2  a plain situation from the practice bank. Name the rule; say what it gives here.
 //   3  any situation, the disguised ones too, and look-alikes whose lure is a rule already held.
 //   4  a chain: a puzzle that strings this rule with others already held. Say the plan, rule by rule.
-// A typed name is checked (a robot that taps through gets nothing). What it gives here is said out loud and
-// checked against the book by the player, the "close the book and say it" kind of answer (section 6).
+// Ted's copy is said out loud (Ted, 12/6): the rule and what it gives here are said, then checked against the book
+// by the player, the "close the book and say it" kind of answer (section 6). The kids' game always takes an entry.
 
 import DATA from './rules-data.mjs';
 
@@ -70,28 +70,23 @@ function fresh(me, r, kind, count, R) {
 
 // the hint is a case the player has seen: Ines's second case for a rule she taught, the November case for the rest
 let seenCase = () => false;
+// Said out loud (Ted, 12/6): nothing is typed, so check() only lets the page go on. The player sees the book's rule and
+// its move here, and says whether they had it (parts/ask.mjs, hereCheck). A look-alike shows its lure and why.
 function spot(r, s, level, extra = {}) {
-  const name = r.name, two = r.case2 && !seenCase(r);
+  const two = r.case2 && !seenCase(r);
   return {
-    part: 'rule', level, target: r.n, ask: lined(s.s), here: s.here, sub: 'Which rule? Say its first move here out loud, then type a word or two of its name, or leave it blank to see it.',
+    part: 'rule', level, target: r.n, ask: lined(s.s), here: s.here, sub: 'Which rule? Say it out loud, and its first move here. Then light it.',
     hint: two ? { case: r.case2, solved: r.solved2 } : { case: r.case, solved: r.solved },
-    check(v) {
-      if (v.n === r.n) return { ok: true, note: `Yes: ${name}.` };
-      if (!v.n && v.typed) return { ok: false, tag: 'faded', unread: true };
-      const said = BY_N.get(v.n);
-      if (extra.lure && v.n === extra.lure.n) return { ok: false, tag: 'wrong-story', why: `That's the look-alike, <b>${extra.lure.name}</b>. This one is <b>${name}</b>. ${extra.why}` };
-      if (said) return { ok: false, tag: 'wrong-story', why: `You named <b>${said.name}</b>. This one is <b>${name}</b>.<br>Here: ${s.here}` };
-      return { ok: false, tag: 'faded', why: `It's <b>${name}</b>.<br>Here: ${s.here}` };
-    },
+    check: () => ({ ok: true }),
     ...extra,
   };
 }
 
 function keyCard(r) {
   return {
-    part: 'rule', level: 1, target: r.n, ask: lined(r.key), sub: 'Which rule fits this kind of situation? Say its move out loud, then type a word or two of its name, or leave it blank to see it.',
+    part: 'rule', level: 1, target: r.n, ask: lined(r.key), sub: 'Which rule fits this kind of situation? Say it and its move out loud. Then light it.',
     here: r.lines.join(' '), hint: { case: r.case, solved: r.solved },
-    check(v) { return v.n === r.n ? { ok: true, note: `Yes: ${r.name}.` } : !v.n && v.typed ? { ok: false, tag: 'faded', unread: true } : { ok: false, tag: v.n ? 'wrong-story' : 'faded', why: `It's <b>${r.name}</b>. ${r.lines.join(' ')}` }; },
+    check: () => ({ ok: true }),
   };
 }
 
@@ -114,7 +109,6 @@ export function chainProblem(c, r) {
     part: 'say', level: 4, chain: c.id, ask: lined(c.text),
     sub: 'Say the plan out loud, rule by rule: each rule, and what it gives here. No arithmetic needed.',
     points: c.steps.map((s) => (s.n ? `<b>${BY_N.get(s.n).name}:</b> ${s.gives}` : s.gives) + (s.more.length ? `<small>${s.more.join(' ')}</small>` : '')),
-    probe: r ? (r.spots.length ? spot(r, r.spots[0], 2) : keyCard(r)) : undefined,
   };
 }
 

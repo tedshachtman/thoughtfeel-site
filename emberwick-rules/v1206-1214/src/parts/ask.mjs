@@ -67,35 +67,29 @@ const PARTS = {
       fill(right) { const k = order.findIndex((o) => !!o.ok === right); btns[k < 0 ? 0 : k].click(); },
     };
   },
-  // Name the rule (Ted's rules copy, content/rules.mjs). The typed words are checked against the rule's name and
-  // its handles. The hint is an analogy, for everyone (Classroom DNA, 12/5): an earlier case of the same rule, and the
-  // question of what story both tell.
-  // Ted, 12/6: a box for free words never requires a certain string, or a certain feature in the answer. Nothing here
-  // blocks the button. Blank shows the answer. Words that fit no rule (or two rules) are never marked wrong for it:
-  // the answer is shown and the player says whether they had it. Only naming a different rule is a miss.
+  // Name the rule (Ted's rules copy, content/rules.mjs), out loud. Ted, 12/6: "I don't have to like enter something to
+  // light it, because I'm just talking out loud... I should just be able to press like next." So there is no box: he
+  // says the rule and its first move, lights it, sees the book's answer, and says whether he had it (hereCheck).
+  // The kids' game is not like this: a kid enters something to light it.
+  // The hint is an analogy, for everyone (Classroom DNA, 12/5): an earlier case of the same rule, and the question
+  // of what story both tell. Its box is optional; opening the hint is what keeps the rule on its step.
   rule(p, changed) {
-    const c = el('input', { class: 'cell rulein', autocomplete: 'off', autocapitalize: 'off', autocorrect: 'off', spellcheck: 'false', placeholder: 'the rule, in a word or two', 'aria-label': 'which rule' });
-    c.addEventListener('input', () => changed());
     let box = null;
     const hintBtn = p.hint ? el('button', { class: 'ghost dark hintbtn', text: 'Same story? A hint', onclick: () => openHint() }) : null;
     function openHint() {
       if (box) return;
       hintBtn.remove();
-      // opening the hint is the help, so the rule stays on its step whatever is written; the box itself is optional
       const ta = el('textarea', { class: 'hintta', placeholder: 'Say it out loud, or write it here if you like', 'aria-label': 'the story both share' });
       box = el('div', { class: 'hintbox' }, el('b', { text: 'A case you have seen. ' }), el('span', { html: rich(lines(p.hint.case)) }), el('div', { class: 'solved', html: rich(lines(p.hint.solved)) }),
-        el('p', { class: 'sub', text: 'What story do this case and the one above both tell? Say it in story words, so it fits both. Then name the rule below.' }), ta);
+        el('p', { class: 'sub', text: 'What story do this case and the one above both tell? Say it in story words, so it fits both. Then light it.' }), ta);
       wrap.insertBefore(box, wrap.firstChild); p._hinted = true; p._hintTa = ta; changed();
-      setTimeout(() => ta.focus(), 60);
     }
-    const idea = IDEAS[p.idea];   // the rules pack is only loaded on its own page, so its tools come through the idea
-    const wrap = el('div', { class: 'ruleask' }, el('div', { class: 'fracin' }, c), hintBtn);
+    const wrap = el('div', { class: 'ruleask', tabindex: '-1' }, hintBtn);
     return {
       el: wrap,
-      label: () => (c.value.trim() ? null : 'Show me'),
-      get: () => { const typed = c.value.trim(); return { typed, n: typed ? idea.match(typed, p.target) : 0 }; },
-      focus: () => c.focus(), lock() { c.readOnly = true; hintBtn?.remove(); if (p._hintTa) p._hintTa.readOnly = true; }, mark(ok) { c.classList.add(ok ? 'ok' : 'no'); },
-      fill(right) { c.value = right ? idea.nameOf(p.target) : 'zzz'; changed(); },
+      get: () => ({ said: true }),
+      focus: () => wrap.focus({ preventScroll: true }), lock() { hintBtn?.remove(); if (p._hintTa) p._hintTa.readOnly = true; }, mark() {},
+      fill() {},
     };
   },
   // Close the book and say it: say or type it, then tick which key points you said
@@ -324,12 +318,10 @@ export async function ask(id, level, me, { sureProbe = false, kicker, mend: doMe
   if (p.part === 'rule') {
     // a rule named with the hint open stays where it is on the ladder: the hint did part of the finding
     if (p._hinted) { out.sure = 'guess'; out.fast = false; out.hinted = true; out.text = p._hintTa?.value.trim() || null; }
-    if (res.unread) {
-      // words the page couldn't read as a rule: show the answer, and the player says whether they had it
-      const had = await hereCheck(res, p, true);
-      out.fast = false;
-      if (had) { out.ok = res.ok = true; out.tag = null; } else { res.why = `It's <b>${IDEAS[p.idea].nameOf(p.target)}</b>.` + (p.here ? `<br>Here: ${p.here}` : ''); }
-    } else if (res.ok && !(await hereCheck(res, p))) { out.ok = false; out.tag = 'faded'; res.ok = false; res.note.classList.remove('good'); res.why = `The rule was right. Its move here: ${p.here}`; }
+    // the book's answer is shown, and the player says whether they had it
+    await saidCheck(res, p);
+    out.ok = res.ok; out.tag = res.tag;
+    if (!res.ok) out.fast = false;
   }
   if (res.ok) {
     // a say-it that was ticked in full is sometimes checked with a quick probe (calibration)
@@ -359,23 +351,33 @@ export async function ask(id, level, me, { sureProbe = false, kicker, mend: doMe
   return out;
 }
 
-// A rule named right: the move it makes here is shown, and the player says whether they had it (they said it
-// out loud before pressing Enter). One tap. Resolves true when they had it.
-// unread: the typed words fit no one rule, so the rule is shown too, and the player says whether they had both.
-function hereCheck(res, p, unread = false) {
+// After a rule said out loud: shows the book's answer, takes the player's word, and sets res.ok, res.tag and res.why.
+async function saidCheck(res, p) {
+  const had = await hereCheck(res, p);
   const name = IDEAS[p.idea].nameOf(p.target);
-  res.note.innerHTML = rich((unread ? `The rule: <b>${name}</b>.` : `Yes: <b>${name}</b>.`) + (p.here ? `<span class="here">Here: ${p.here}</span>` : ''));
-  res.note.classList.remove('hide'); res.note.classList.toggle('good', !unread); if (!unread) sfx.line();
-  if (!p.here && !unread) return Promise.resolve(true);
+  res.ok = had === 'had';
+  res.tag = res.ok ? null : had === 'move' ? 'faded' : p.lure ? 'wrong-story' : 'faded';
+  if (!res.ok) res.why = (had === 'move' ? `The rule was right: <b>${name}</b>.` : `The rule: <b>${name}</b>.`) + (p.here ? `<br>Here: ${p.here}` : '') + (p.lure ? `<br>Look-alike: ${p.lure.name}. ${p.why}` : '');
+  return had;
+}
+
+// The rule said out loud: the book's rule and its move here are shown, and the player says how much they had.
+// Resolves 'had' (the rule and its move), 'move' (the rule, not its move here), or 'missed' (not the rule).
+function hereCheck(res, p) {
+  const name = IDEAS[p.idea].nameOf(p.target);
+  res.note.innerHTML = rich(`The rule: <b>${name}</b>.` + (p.here ? `<span class="here">Here: ${p.here}</span>` : '') + (p.lure ? `<span class="here">Look-alike: ${p.lure.name}. ${p.why}</span>` : ''));
+  res.note.classList.remove('hide', 'good');
   return new Promise((resolve) => {
-    const yes = el('button', { class: 'btn small', text: unread ? 'I had it' : 'I had that move', onclick: () => done(true) });
-    const no = el('button', { class: 'ghost dark', text: unread ? 'I didn\'t' : 'Not that move', onclick: () => done(false) });
-    const row = el('div', { class: 'foot herefoot' }, el('span', { class: 'sp' }), no, yes);
+    const t0 = performance.now(), ready = () => performance.now() - t0 > 450;   // a second Enter isn't an answer
+    const yes = el('button', { class: 'btn small', text: 'I had it', onclick: () => done('had') });
+    const half = el('button', { class: 'ghost dark', text: p.here ? 'Right rule, not the move' : 'Close, not quite', onclick: () => done('move') });
+    const no = el('button', { class: 'ghost dark', text: 'Missed it', onclick: () => done('missed') });
+    const row = el('div', { class: 'foot herefoot' }, el('span', { class: 'sp' }), no, half, yes);
     res.go.classList.add('hide'); res.page.appendChild(row);
-    const key = (e) => { if (e.key === 'Enter') { e.preventDefault(); done(true); } };
+    const key = (e) => { if (e.key === 'Enter' && e.target.tagName !== 'TEXTAREA') { e.preventDefault(); if (ready()) done('had'); } };
     res.page.addEventListener('keydown', key, true);
-    function done(v) { res.page.removeEventListener('keydown', key, true); row.remove(); resolve(v); }
-    setLive((right) => done(right)); setTimeout(() => yes.focus({ preventScroll: true }), 60);
+    function done(v) { if (!ready()) return; res.page.removeEventListener('keydown', key, true); row.remove(); if (v === 'had') sfx.line(); resolve(v); }
+    setLive((right) => { setTimeout(() => done(right ? 'had' : 'missed'), 500); }); setTimeout(() => yes.focus({ preventScroll: true }), 60);
     if (res.page.scrollHeight > res.page.clientHeight + 4) res.page.scrollTop = res.page.scrollHeight;
   });
 }
@@ -479,6 +481,7 @@ async function mend(p, id, me, kicker, rec) {
   if (twin.part === 'say') twin = problem(id, 2, me);
   twin.level = 3; delete twin.which;
   const t = await one(twin, { kicker: 'Now one on your own', button: 'Light it' });
+  if (twin.part === 'rule') await saidCheck(t, twin);   // said out loud: the player's word decides (Ted's rules copy)
   if (t.ok) { sfx.line(); t.note.textContent = 'That\'s the one.'; t.note.classList.add('good'); }
   else { sfx.dim(); t.note.innerHTML = rich(t.why || `Not yet. It's ${answerText(twin)}. It will come back later tonight.`); }
   t.note.classList.remove('hide');
