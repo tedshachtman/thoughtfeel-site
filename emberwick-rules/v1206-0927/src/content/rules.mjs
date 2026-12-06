@@ -32,7 +32,7 @@ function slip(a, b) { // within one typo
   while (i < a.length && j < b.length) { if (a[i] === b[j]) { i++; j++; continue; } if (++n > 1) return false; if (a.length > b.length) i++; else if (a.length < b.length) j++; else { i++; j++; } }
   return n + (a.length - i) + (b.length - j) <= 1;
 }
-// Which rule did the player name? Returns the rule's number, or 0 when the words fit no rule (or fit two equally).
+// Which rule did the player name? Returns the rule's number, 0 when the words fit no rule, -1 when they fit two equally.
 export function matchRule(typed) {
   const t = norm(typed); if (!t) return 0;
   const exact = DATA.rules.filter((r) => norm(r.name) === t || r.handles.some((h) => norm(h) === t));
@@ -46,10 +46,12 @@ export function matchRule(typed) {
     const nw = new Set([...words(r.name), ...r.handles.flatMap(words)]);
     // a word spelled right counts more than one a typo away ("price" is not "prime")
     const hit = tw.reduce((a, w) => a + (nw.has(w) ? 1 : [...nw].some((x) => slip(w, x)) ? 0.6 : 0), 0);
-    score = Math.max(score, hit ? 2 + 3 * hit / tw.length + hit * 0.5 : 0);
+    // words from the rule's own name break a tie ("both ways" is rule 8's name, and only an echo of rule 17's)
+    const own = new Set(words(r.name)), named = tw.filter((w) => own.has(w)).length;
+    score = Math.max(score, hit ? 2 + 3 * hit / tw.length + hit * 0.5 + named * 0.25 : 0);
     if (score > bestScore) { best = r.n; bestScore = score; tie = false; } else if (score && score === bestScore) tie = true;
   }
-  return bestScore >= 3 && !tie ? best : 0;
+  return bestScore >= 3 ? (tie ? -1 : best) : 0;   // -1: the words fit two rules equally, so ask for a word more
 }
 
 // ---------- making a problem ----------

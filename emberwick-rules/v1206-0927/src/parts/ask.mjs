@@ -72,7 +72,9 @@ const PARTS = {
   // opening it asks for the story both share, written in a few words, before going on.
   rule(p, changed) {
     const c = el('input', { class: 'cell rulein', autocomplete: 'off', autocapitalize: 'off', autocorrect: 'off', spellcheck: 'false', placeholder: 'the rule, in a word or two', 'aria-label': 'which rule' });
-    c.addEventListener('input', changed);
+    // words that fit two rules equally aren't graded: the player is asked for a word more
+    const more = el('p', { class: 'more hide', text: 'Those words fit more than one rule. Add a word.' });
+    c.addEventListener('input', () => { more.classList.toggle('hide', !(c.value.trim() && idea.match(c.value) === -1)); changed(); });
     let box = null;
     const hintBtn = p.hint ? el('button', { class: 'ghost dark hintbtn', text: 'Same story? A hint', onclick: () => openHint() }) : null;
     function openHint() {
@@ -86,11 +88,11 @@ const PARTS = {
       wrap.insertBefore(box, wrap.firstChild); p._hinting = true; changed();
       setTimeout(() => ta.focus(), 60);
     }
-    const wrap = el('div', { class: 'ruleask' }, el('div', { class: 'fracin' }, c), hintBtn);
     const idea = IDEAS[p.idea];   // the rules pack is only loaded on its own page, so its tools come through the idea
+    const wrap = el('div', { class: 'ruleask' }, el('div', { class: 'fracin' }, c), more, hintBtn);   // the rules pack is only loaded on its own page, so its tools come through the idea
     return {
       el: wrap,
-      get: () => (c.value.trim() && !(p._hinting && !p._hinted) ? { typed: c.value.trim(), n: idea.match(c.value), hinted: p._hinted || null } : null),
+      get: () => { if (!c.value.trim() || (p._hinting && !p._hinted)) return null; const n = idea.match(c.value); return n === -1 ? null : { typed: c.value.trim(), n, hinted: p._hinted || null }; },
       focus: () => c.focus(), lock() { c.readOnly = true; hintBtn?.remove(); }, mark(ok) { c.classList.add(ok ? 'ok' : 'no'); },
       fill(right) { c.value = right ? idea.nameOf(p.target) : 'zzz'; changed(); },
     };

@@ -853,3 +853,4 @@ body:has(.fpanel.make:not(.low):not(.page)) .bulb .lab, body:has(.bookleft:not(.
 .points .point small { display: block; font-size: .82em; color: var(--ink-soft); margin-top: 4px; font-weight: 400; }
 .say .when, .leaf .say .when { font-size: .78em; color: var(--ink-soft); font-weight: 400; }
 .cases.one { grid-template-columns: 1fr; }
+.ruleask .more { margin: 0; font-size: 22px; color: var(--amber-deep); font-weight: 600; }
